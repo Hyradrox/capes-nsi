@@ -1,0 +1,48 @@
+name: Vérifier et déployer sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contenu valide, corrections exécutées, fichiers générés à jour
+        run: python tools/prepare.py --check
+      - name: Tests dans Chrome sans fenêtre (avec Python réel)
+        run: python tools/run_tests.py --python --browser "$(command -v google-chrome)"
+      - name: Préparer le site
+        run: python tools/prepare.py --dist _site --skip-exec
+      - name: Publier l'artefact Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deployer:
+    if: github.event_name != 'pull_request'
+    needs: verifier
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4
