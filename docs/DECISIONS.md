@@ -52,6 +52,34 @@ Le tableau de la section 7 a été complété d'après le programme publié en j
 
 L'import refuse le fichier entier au moindre enregistrement invalide et ne garde que les champs connus. **Fusionner** : union par identifiant, la version la plus récente gagne, réglages locaux conservés. **Remplacer** : après confirmation, en une seule transaction. Rappel d'export après 7 jours sans sauvegarde.
 
-## 8. Pas encore fait
+## 8. Base de données en ligne et connexion (décembre 2026)
 
-- Import de contenu depuis l'interface (v2, point 7), planning hebdomadaire (v2, point 4), cartes de révision (v2, point 3), synchronisation automatique (v2, point 5).
+Demande : une vraie base de données, une page de connexion qui protège les données, sans avoir à exporter de sauvegarde, avec un hébergement gratuit.
+
+| Question | Choix | Raison |
+| --- | --- | --- |
+| Hébergement de la base | **Supabase**, offre Free (PostgreSQL + authentification) | gratuit sans carte bancaire, région Paris possible, fonctionne avec un site statique : GitHub Pages reste l'hébergeur du site |
+| Protection des données | **RLS** sur chaque table (`user_id = auth.uid()`), aucun droit pour `anon`, inscriptions fermées | la clé publique est visible dans le site : c'est la base elle-même qui filtre chaque requête |
+| Copie locale | **conservée** (Dexie) : l'application reste hors ligne | les écrans lisent toujours IndexedDB ; la base en ligne est la référence partagée |
+| Synchronisation | boîte d'envoi (`outbox`) écrite dans la même transaction que la donnée ; envoi par `upsert` ; réception par curseur (horodatage serveur, clé) avec 2 minutes de recouvrement ; suppression = ligne marquée `deleted` | aucune perte hors ligne, rien de sauté même si plusieurs lignes ont le même horodatage ; une modification locale en attente n'est jamais écrasée |
+| Conflits | la modification locale en attente gagne ; sinon la dernière version reçue | usage par une seule personne sur quelques appareils : simple et prévisible |
+| Première connexion | les données déjà présentes sur l'appareil sont envoyées | passage du mode local au mode connecté sans perte |
+| Déconnexion | envoi de ce qui reste, puis effacement de la copie locale | appareil partagé ; demande de confirmation si des changements n'ont pas pu partir |
+| Mot de passe oublié | flux PKCE de Supabase (`?code=` dans l'adresse) | compatible avec le routage par fragment `#/…` de GitHub Pages |
+| Tables | une table typée par donnée (`attempts`, `errors`, `exam_sessions`, `lesson_reads`, `reviews`, `settings`), contraintes de domaine | lisible dans le Table Editor ; correspondance unique dans `src/cloud/mapping.ts` |
+| Mode local | conservé quand les variables ne sont pas définies | le site fonctionne avant la configuration de Supabase, et les tests de bout en bout en mode local restent valables |
+| Tests | schéma et RLS exécutés dans **PGlite** (PostgreSQL en WebAssembly) ; moteur testé avec une base simulée ; parcours de connexion testé dans le navigateur avec une fausse API | vérifier la sécurité réellement, sans serveur ni compte de test |
+
+Réglages synchronisés : seulement la date des écrits. La dernière page ouverte et la date du dernier export restent propres à chaque appareil.
+
+## 9. Aide à la compréhension (décembre 2026)
+
+- Leçon « Partir de zéro » pour un profil développeur sans bagage algorithmique, encadrés « En partant de zéro » et « À faire avec Python » dans les leçons d'algorithmique et de structures de données.
+- **Animations pas à pas** écrites dans l'application (`src/viz/steps.ts`, fonctions pures testées) plutôt qu'intégrées depuis un site tiers : fonctionnent hors ligne, sans pistage, synchronisées avec le code Python affiché.
+- **Bac à sable** Python et SQL, bouton « ▶ Essayer dans Python » sous chaque exemple de leçon.
+- Ressources externes (`content/resources.json`) : liens vérifiés (vidéos YouTube par oEmbed, autres pages par requête HTTP), ouverts dans un nouvel onglet ; aucune vidéo intégrée, pour ne rien charger depuis un tiers sans action de l'utilisateur.
+
+## 10. Pas encore fait
+
+- Import de contenu depuis l'interface (v2, point 7), planning hebdomadaire (v2, point 4), cartes de révision (v2, point 3).
+- Double authentification (TOTP, possible avec Supabase) : non activée pour garder la connexion simple.
