@@ -1,0 +1,78 @@
+{
+  "topicId": "algo",
+  "questions": [
+    {
+      "id": "algo-ech01",
+      "kind": "code",
+      "title": "Échauffement 1 : somme d'une liste",
+      "difficulty": 1,
+      "tags": ["boucle", "débutant"],
+      "validated": false,
+      "prompt": "Écrivez `somme(t)` qui renvoie la somme des nombres de la liste `t`, **sans** utiliser la fonction `sum`.\n\n```python\n>>> somme([4, 7, 2])\n13\n>>> somme([])\n0\n```\n\n**Méthode** : une variable `s` qui vaut 0 au départ ; une boucle qui ajoute chaque nombre à `s` ; on renvoie `s`. Revoyez le tableau de suivi de la leçon « Partir de zéro ».",
+      "starter": "def somme(t):\n    s = 0\n    # À compléter : ajouter chaque élément de t à s\n    return s\n",
+      "solution": "def somme(t):\n    s = 0\n    for x in t:\n        s = s + x\n    return s\n",
+      "explanation": "Une boucle, un accumulateur. La boucle fait un tour par élément : complexité linéaire. La liste vide donne 0, car la boucle ne fait aucun tour.",
+      "tests": [
+        { "name": "exemple", "code": "assert somme([4, 7, 2]) == 13, f\"somme([4, 7, 2]) renvoie {somme([4, 7, 2])} au lieu de 13\"\n" },
+        { "name": "liste vide", "code": "assert somme([]) == 0\n" },
+        { "name": "nombres négatifs", "code": "assert somme([-3, 5, -2]) == 0\n" },
+        { "name": "sans sum()", "code": "def _interdit(*a):\n    raise AssertionError(\"sum() est interdit : écrivez la boucle vous-même\")\nsum = _interdit\ntry:\n    assert somme([1, 2, 3]) == 6\nfinally:\n    del sum\n" }
+      ]
+    },
+    {
+      "id": "algo-ech02",
+      "kind": "code",
+      "title": "Échauffement 2 : le plus grand élément",
+      "difficulty": 1,
+      "tags": ["boucle", "condition", "débutant"],
+      "validated": false,
+      "prompt": "Écrivez `maximum(t)` qui renvoie le plus grand élément de la liste **non vide** `t`, **sans** utiliser `max`.\n\n```python\n>>> maximum([4, 9, 2, 7])\n9\n>>> maximum([-5, -1, -8])\n-1\n```\n\n**Piège** : ne partez pas de `meilleur = 0` (que se passe-t-il si tous les nombres sont négatifs ?). Partez du premier élément.",
+      "starter": "def maximum(t):\n    meilleur = 0\n    for x in t:\n        if x > meilleur:\n            meilleur = x\n    return meilleur\n",
+      "solution": "def maximum(t):\n    meilleur = t[0]\n    for x in t:\n        if x > meilleur:\n            meilleur = x\n    return meilleur\n",
+      "explanation": "Le code de départ part de 0 : il est faux dès que tous les nombres sont négatifs. C'est une erreur très fréquente chez les élèves, à connaître pour l'oral. Invariant : après avoir vu les k premiers éléments, `meilleur` est le maximum de ces k éléments.",
+      "tests": [
+        { "name": "exemple", "code": "assert maximum([4, 9, 2, 7]) == 9\n" },
+        { "name": "tous négatifs", "code": "assert maximum([-5, -1, -8]) == -1, \"avec des nombres négatifs, le résultat ne doit pas être 0\"\n" },
+        { "name": "un seul élément", "code": "assert maximum([42]) == 42\n" },
+        { "name": "maximum à la fin", "code": "assert maximum([1, 2, 3, 10]) == 10\n" },
+        { "name": "sans max()", "code": "def _interdit(*a):\n    raise AssertionError(\"max() est interdit : écrivez la boucle vous-même\")\nmax = _interdit\ntry:\n    assert maximum([3, 1, 2]) == 3\nfinally:\n    del max\n" }
+      ]
+    },
+    {
+      "id": "algo-ech03",
+      "kind": "code",
+      "title": "Échauffement 3 : compter les apparitions",
+      "difficulty": 1,
+      "tags": ["boucle", "condition", "débutant"],
+      "validated": false,
+      "prompt": "Écrivez `compte(t, x)` qui renvoie le nombre de fois où `x` apparaît dans la liste `t`, **sans** utiliser la méthode `count`.\n\n```python\n>>> compte([1, 3, 1, 2, 1], 1)\n3\n>>> compte([1, 3], 5)\n0\n```",
+      "starter": "def compte(t, x):\n    n = 0\n    # À compléter\n    return n\n",
+      "solution": "def compte(t, x):\n    n = 0\n    for y in t:\n        if y == x:\n            n = n + 1\n    return n\n",
+      "explanation": "Un compteur `n`, augmenté de 1 à chaque élément égal à `x`. Attention à la différence entre `=` (affectation) et `==` (comparaison).",
+      "tests": [
+        { "name": "exemple", "code": "assert compte([1, 3, 1, 2, 1], 1) == 3\n" },
+        { "name": "absent", "code": "assert compte([1, 3], 5) == 0\n" },
+        { "name": "liste vide", "code": "assert compte([], 1) == 0\n" },
+        { "name": "chaînes", "code": "assert compte([\"a\", \"b\", \"a\"], \"a\") == 2\n" }
+      ]
+    },
+    {
+      "id": "algo-ech04",
+      "kind": "code",
+      "title": "Échauffement 4 : inverser une liste",
+      "difficulty": 1,
+      "tags": ["listes", "indices", "débutant"],
+      "validated": false,
+      "prompt": "Écrivez `inverse(t)` qui renvoie une **nouvelle** liste contenant les éléments de `t` dans l'ordre inverse. La liste `t` ne doit pas être modifiée. N'utilisez ni `reversed`, ni `t[::-1]`, ni `.reverse()`.\n\n```python\n>>> inverse([1, 2, 3])\n[3, 2, 1]\n```\n\n**Indice** : parcourez les indices de la fin vers le début avec `range(len(t) - 1, -1, -1)`, ou ajoutez chaque élément **au début** d'une nouvelle liste.",
+      "starter": "def inverse(t):\n    res = []\n    # À compléter\n    return res\n",
+      "solution": "def inverse(t):\n    res = []\n    for i in range(len(t) - 1, -1, -1):\n        res.append(t[i])\n    return res\n",
+      "explanation": "`range(len(t) - 1, -1, -1)` donne les indices n−1, n−2, …, 0 (le 2e paramètre est exclu, d'où −1). Ajouter en fin avec `append` coûte O(1) : la fonction est linéaire. Ajouter au début avec `insert(0, x)` marcherait aussi, mais en O(n) par ajout, donc O(n²) au total.",
+      "tests": [
+        { "name": "exemple", "code": "assert inverse([1, 2, 3]) == [3, 2, 1]\n" },
+        { "name": "liste vide", "code": "assert inverse([]) == []\n" },
+        { "name": "la liste de départ n'est pas modifiée", "code": "t = [1, 2]\ninverse(t)\nassert t == [1, 2], \"la liste de départ a été modifiée\"\n" },
+        { "name": "sans raccourci", "code": "class L(list):\n    def reverse(self):\n        raise AssertionError(\"reverse() est interdit\")\n    def __reversed__(self):\n        raise AssertionError(\"reversed() est interdit\")\n    def __getitem__(self, i):\n        if isinstance(i, slice):\n            raise AssertionError(\"les tranches t[::-1] sont interdites\")\n        return list.__getitem__(self, i)\nassert inverse(L([1, 2, 3])) == [3, 2, 1]\n" }
+      ]
+    }
+  ]
+}

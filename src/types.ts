@@ -53,6 +53,14 @@ export interface QuestionBatch {
   questions: (Omit<Question, 'topicId'> & { topicId?: string })[];
 }
 
+export interface Resource {
+  type: string;
+  lang: 'fr' | 'en';
+  title: string;
+  url: string;
+  note?: string;
+}
+
 export interface Lesson {
   id: string;
   topicId: string;

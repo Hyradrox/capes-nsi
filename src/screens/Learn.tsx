@@ -8,7 +8,19 @@ import { plural } from '../ui/format';
 export default function Learn() {
   const content = useContent();
   const progress = useProgress();
-  const header = <PageHeader title="Apprendre" subtitle="Les thèmes du programme 2027 : leçons, QCM et exercices." />;
+  const header = (
+    <>
+      <PageHeader title="Apprendre" subtitle="Les thèmes du programme 2027 : leçons, QCM et exercices." />
+      <div className="notice python-notice">
+        <p>
+          <strong>Débutant en algorithmique ?</strong> Commencez par la leçon <Link to="/lecon/algo-0-partir-de-zero">« Partir de zéro »</Link> : animations pas à pas, exemples à exécuter, vidéos conseillées.
+        </p>
+        <p>
+          <span aria-hidden="true">🐍 </span>Pour pratiquer Python ou SQL librement : le <Link to="/bac-a-sable">bac à sable</Link> (rien à installer).
+        </p>
+      </div>
+    </>
+  );
   if (!progress) return <>{header}<Loading /></>;
   const mastery = masteryByTopic(content.topics, content.questions, progress.attempts);
   const read = new Set(progress.lessonReads.map((r) => r.lessonId));

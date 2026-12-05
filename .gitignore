@@ -13,3 +13,5 @@ Thumbs.db
 
 # Sauvegardes personnelles exportées depuis l'application
 capes-nsi-sauvegarde-*.json
+__pycache__/
+*.pyc

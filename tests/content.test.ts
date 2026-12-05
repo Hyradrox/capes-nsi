@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import topicsFile from '../content/topics.json';
 import { buildContent, lessonFiles, questionFiles } from '../src/content/data';
 import { parseFrontMatter } from '../src/content/frontmatter';
-import { renderMarkdown } from '../src/ui/markdown';
+import { renderMarkdown, splitDirectives } from '../src/ui/markdown';
+import { VIZ } from '../src/viz/steps';
 
 const content = buildContent();
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
@@ -125,5 +126,49 @@ describe('volume du MVP (section 7 du cahier des charges)', () => {
     expect(content.questions.filter((q) => q.kind === 'sql').length).toBeGreaterThanOrEqual(5);
     expect(content.exams.filter((e) => e.kind === 'ecrit1').length).toBeGreaterThanOrEqual(1);
     expect(content.exams.filter((e) => e.kind === 'ecrit2').length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('aides à la compréhension', () => {
+  const routes = (url: string): boolean => {
+    const [path] = url.slice(1).split('?');
+    const [, first, second] = path.split('/');
+    if (first === 'lecon') return content.lessonById.has(second);
+    if (first === 'apprendre' || first === 'qcm') return !second || content.topicById.has(second);
+    if (first === 'exercice') return content.questionById.has(second);
+    return ['bac-a-sable', 'entrainement', 'examens', 'erreurs', 'bilan', 'reglages', ''].includes(first);
+  };
+
+  it('chaque animation [[pasapas:…]] existe', () => {
+    for (const l of content.lessons) {
+      for (const seg of splitDirectives(l.body)) {
+        if (seg.kind === 'viz') expect(VIZ[seg.id], `${l.id} : animation ${seg.id}`).toBeDefined();
+      }
+    }
+  });
+
+  it('les liens internes des leçons mènent à une page existante', () => {
+    for (const l of content.lessons) {
+      for (const m of l.body.matchAll(/\]\((#\/[^)\s]*)\)/g)) expect(routes(m[1]), `${l.id} : ${m[1]}`).toBe(true);
+    }
+  });
+
+  it('ressources : thème connu, type, langue, adresse https ou interne', () => {
+    for (const [topicId, list] of Object.entries(content.resources)) {
+      expect(content.topicById.has(topicId), topicId).toBe(true);
+      expect(list.length, topicId).toBeGreaterThan(0);
+      for (const r of list) {
+        expect(r.title.trim() && r.type.trim(), `${topicId} : ${r.title}`).toBeTruthy();
+        expect(['fr', 'en']).toContain(r.lang);
+        expect(r.url.startsWith('https://') || routes(r.url), `${topicId} : ${r.url}`).toBe(true);
+      }
+    }
+  });
+
+  it('la leçon « Partir de zéro » existe et ouvre le thème Algorithmique', () => {
+    const l = content.lessonById.get('algo-0-partir-de-zero');
+    expect(l?.topicId).toBe('algo');
+    const algo = content.lessons.filter((x) => x.topicId === 'algo').sort((a, b) => a.order - b.order);
+    expect(algo[0].id).toBe('algo-0-partir-de-zero');
   });
 });

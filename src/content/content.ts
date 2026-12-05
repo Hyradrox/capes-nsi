@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { Exam, Lesson, Question, Topic } from '../types';
+import type { Exam, Lesson, Question, Resource, Topic } from '../types';
 
 export interface Content {
   topics: Topic[];
@@ -8,6 +8,8 @@ export interface Content {
   exams: Exam[];
   /** Scripts SQL (création et remplissage) des bases d'exercices, par nom. */
   sqlDatabases: Record<string, string>;
+  /** Vidéos, animations, cours et exercices externes, par thème. */
+  resources: Record<string, Resource[]>;
   topicById: Map<string, Topic>;
   lessonById: Map<string, Lesson>;
   questionById: Map<string, Question>;

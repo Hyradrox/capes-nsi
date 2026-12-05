@@ -42,6 +42,29 @@ export default function TopicPage() {
         </details>
       ) : null}
 
+      {content.resources[topic.id]?.length ? (
+        <details className="card resources" open={topic.priority === 'très haute'}>
+          <summary>Pour bien comprendre : vidéos, animations, exercices ({content.resources[topic.id].length})</summary>
+          <ul className="resource-list">
+            {content.resources[topic.id].map((r) => (
+              <li key={r.url + r.title}>
+                <span className={`badge badge-${r.type === 'vidéo' || r.type === 'MOOC' ? 'danger' : r.type === 'animation' || r.type === 'outil' ? 'ok' : 'info'}`}>{r.type}</span>{' '}
+                {r.url.startsWith('#/') ? (
+                  <Link to={r.url.slice(1)}>{r.title}</Link>
+                ) : (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer">
+                    {r.title}
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                )}
+                {r.lang === 'en' ? <span className="small muted"> · en anglais</span> : null}
+                {r.note ? <span className="small muted"> · {r.note}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+
       <h2>Leçons</h2>
       {lessons.length ? (
         <ul className="item-list">
@@ -51,7 +74,8 @@ export default function TopicPage() {
               <li key={l.id}>
                 <Link className="item" to={`/lecon/${l.id}`}>
                   <span className="item-main">
-                    {l.title} <UnvalidatedBadge validated={l.validated} />
+                    {l.title} {/\[\[pasapas:/.test(l.body) ? <span className="badge badge-ok">▶ Animations</span> : null}{' '}
+                    {/```python/.test(l.body) ? <span className="badge badge-info">🐍 Python à tester</span> : null} <UnvalidatedBadge validated={l.validated} />
                   </span>
                   <span className="item-meta">{r ? <Verdict ok>Lue le {formatDate(r.readAt)}</Verdict> : `${l.minutes} min de lecture`}</span>
                 </Link>
@@ -80,6 +104,12 @@ export default function TopicPage() {
       )}
 
       <h2>Exercices</h2>
+      {practice.length ? (
+        <p className="small muted">
+          Les exercices <strong>Python</strong> et <strong>SQL</strong> s’exécutent dans votre navigateur (rien à installer) : vous écrivez le code, l’application lance les tests et donne le verdict. Pour essayer librement : le{' '}
+          <Link to="/bac-a-sable">bac à sable</Link>.
+        </p>
+      ) : null}
       {practice.length ? (
         <ul className="item-list">
           {practice.map((q) => {

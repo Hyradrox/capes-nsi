@@ -94,3 +94,32 @@ test('sauvegarde : export puis import par fusion', async ({ page }) => {
   await page.getByLabel('Importer une sauvegarde').setInputFiles({ name: 'faux.json', mimeType: 'application/json', buffer: Buffer.from('{"schema":"autre"}') });
   await expect(page.getByText(/Fichier invalide : import refusé/)).toBeVisible();
 });
+
+test('leçon pour débutant : animation pas à pas, puis exemple exécuté dans le bac à sable', async ({ page }) => {
+  test.setTimeout(120_000);
+  await open(page, '/lecon/algo-0-partir-de-zero');
+  await expect(page.getByText(/Cette leçon contient des exemples Python/)).toBeVisible();
+
+  const viz = page.locator('section.viz').first();
+  await expect(viz.getByRole('heading', { name: /Recherche dichotomique/ })).toBeVisible();
+  await expect(viz.getByText(/^Étape 1 \//)).toBeVisible();
+  await viz.getByRole('button', { name: 'Suivant ▶' }).click();
+  await expect(viz.getByText(/^Étape 2 \//)).toBeVisible();
+  await expect(viz.locator('.viz-text')).toContainText('on regarde le milieu');
+  await viz.getByRole('combobox').selectOption({ label: 'Chercher 10 (absent)' });
+  await expect(viz.getByText(/^Étape 1 \//)).toBeVisible();
+
+  await page.getByRole('button', { name: /Essayer dans Python/ }).first().click();
+  await expect(page.locator('main h1')).toHaveText('Bac à sable');
+  await expect(page.locator('.cm-content')).toContainText('def plus_grand(t):');
+  await page.getByRole('button', { name: 'Exécuter' }).click();
+  await expect(page.locator('.stdout pre')).toHaveText('9', { timeout: 90_000 });
+
+  // Le code reste dans le bac à sable après un rechargement.
+  await page.reload();
+  await expect(page.locator('.cm-content')).toContainText('def plus_grand(t):');
+
+  await page.getByRole('link', { name: 'SQL', exact: true }).click();
+  await page.getByRole('button', { name: 'Exécuter' }).click();
+  await expect(page.getByRole('region', { name: 'Résultat de la requête' })).toBeVisible();
+});

@@ -115,6 +115,14 @@ g = {"A": ["B", "C"], "B": ["A", "D"], "C": ["A", "D"], "D": ["B", "C"]}
 
 ### Parcours en largeur et en profondeur
 
+> **En partant de zéro**
+> Un graphe, c'est un plan de métro : des stations (les **sommets**) reliées par des lignes (les **arêtes**). Parcourir le graphe, c'est visiter toutes les stations atteignables, sans passer deux fois par la même. Deux stratégies : en **largeur**, on visite d'abord toutes les stations à 1 arrêt, puis à 2 arrêts… (on range les stations à visiter dans une **file**) ; en **profondeur**, on fonce le plus loin possible dans une direction avant de revenir en arrière (on utilise une **pile**). Comparez les deux animations sur le même graphe.
+
+[[pasapas:largeur]]
+
+[[pasapas:profondeur]]
+
+
 ```python
 from collections import deque
 

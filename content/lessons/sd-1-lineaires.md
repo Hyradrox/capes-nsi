@@ -56,6 +56,11 @@ liste = Cellule(3, Cellule(1, Cellule(4)))   # 3 -> 1 -> 4
 | Ajout en fin | O(1) amorti | O(n), ou O(1) si on garde la queue |
 | Insertion après une cellule connue | O(n) | O(1) |
 
+> **En partant de zéro**
+> Une **pile**, c'est une pile d'assiettes : on pose et on reprend toujours **en haut**. Une **file**, c'est la file d'attente à la boulangerie : on entre **à la fin**, on sert **le premier** arrivé. Les deux structures ont les mêmes opérations (ajouter, retirer, tester si c'est vide) ; seule change la règle de sortie. Faites défiler l'animation : les mêmes ajouts donnent des sorties dans un ordre différent.
+
+[[pasapas:pilefile]]
+
 ## Piles (LIFO : dernier entré, premier sorti)
 
 ```python

@@ -85,10 +85,18 @@ def somme(t, i=0):
     return t[i] + somme(t, i + 1)
 ```
 
+> **En partant de zéro**
+> Imaginez des poupées russes : pour ouvrir la grande, il faut ouvrir la moyenne, puis la petite… jusqu'à la plus petite, qui ne s'ouvre pas (le **cas de base**). Ensuite on referme dans l'ordre inverse. Python fait pareil : chaque appel attend le résultat de l'appel suivant, puis s'en sert pour finir son propre calcul.
+
+[[pasapas:recursivite]]
+
 Chaque appel ajoute un cadre sur la **pile d'appels**. Python limite la profondeur à environ 1000 appels (`RecursionError` au-delà) et n'optimise pas la récursivité terminale.
 
 > **Ce qu'attend le jury**
 > Le rapport 2026 indique que « la notion de récursivité pose encore beaucoup de difficulté ». Entraînez-vous à : écrire le cas de base d'abord, dérouler l'exécution sur un petit exemple (arbre des appels), et justifier la terminaison (un paramètre entier décroît strictement).
+
+> **À faire avec Python**
+> Copiez `somme` dans le bac à sable et ajoutez `print("  " * i + "somme(t,", i, ")")` en première ligne de la fonction : l'indentation dessine la profondeur des appels. Collez ensuite le code dans [Python Tutor](https://pythontutor.com/python-compiler.html) pour voir les cadres s'empiler puis se dépiler.
 
 ### Récursivité multiple et mémoïsation
 

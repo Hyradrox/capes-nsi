@@ -3,7 +3,8 @@
  * Ajouter un fichier dans content/ suffit : aucun index à maintenir.
  */
 import topicsFile from '../../content/topics.json';
-import type { Exam, Lesson, Question, QuestionBatch, Topic } from '../types';
+import resourcesFile from '../../content/resources.json';
+import type { Exam, Lesson, Question, QuestionBatch, Resource, Topic } from '../types';
 import { countWords, parseFrontMatter } from './frontmatter';
 import type { Content } from './content';
 
@@ -56,6 +57,7 @@ export function buildContent(): Content {
     questions,
     exams,
     sqlDatabases,
+    resources: resourcesFile.topics as Record<string, Resource[]>,
     topicById: new Map(topics.map((t) => [t.id, t])),
     lessonById: new Map(lessons.map((l) => [l.id, l])),
     questionById: new Map(questions.map((q) => [q.id, q])),

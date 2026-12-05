@@ -6,6 +6,9 @@ order: 1
 validated: false
 ---
 
+> **En partant de zéro**
+> Si « complexité », « invariant » ou « variant » ne vous disent rien, lisez d'abord la leçon [Partir de zéro](#/lecon/algo-0-partir-de-zero) (20 min) : elle explique avec des images ce que l'on compte et pourquoi. Ici, trois idées seulement : la **complexité** compte les tours de boucle ; un **invariant** est une phrase vraie à chaque tour (comme « `s` contient la somme des cases déjà vues ») ; un **variant** est un nombre entier qui diminue à chaque tour, ce qui prouve que la boucle s'arrête.
+
 ## Pourquoi analyser un algorithme
 
 Un algorithme correct mais trop lent est inutilisable. Au concours, on vous demande presque toujours de **justifier** : pourquoi l'algorithme s'arrête, pourquoi il donne le bon résultat, combien d'opérations il effectue.
@@ -64,6 +67,10 @@ def dichotomie(t, x):
 
 À chaque tour, la zone de recherche `[g, d]` est au moins divisée par deux. Après `k` tours, il reste au plus `n / 2ᵏ` éléments. La boucle fait donc au plus environ `log₂(n) + 1` tours : complexité **logarithmique**.
 
+Regardez la zone `[g, d]` rétrécir, tour après tour :
+
+[[pasapas:dichotomie]]
+
 ### Tri par insertion
 
 ```python
@@ -90,6 +97,9 @@ Pire cas (tableau trié à l'envers) : `1 + 2 + … + (n−1) = n(n−1)/2` déc
 
 > **Piège fréquent**
 > Les opérations Python ne sont pas toutes en temps constant : `x in liste` parcourt la liste (linéaire), `liste.insert(0, x)` et `liste.pop(0)` décalent tout (linéaire), une tranche `t[a:b]` copie `b − a` éléments. En revanche `x in ensemble` et `x in dico` sont en temps constant **en moyenne**.
+
+> **À faire avec Python**
+> Ajoutez `print(g, m, d)` au début de la boucle `while` de `dichotomie`, puis cliquez sur « ▶ Essayer dans Python » et appelez `dichotomie([2, 5, 8, 12, 16, 23, 38, 56, 72, 91], 23)` : vous voyez chaque tour, comme dans l'animation.
 
 ## Prouver la correction : l'invariant de boucle
 

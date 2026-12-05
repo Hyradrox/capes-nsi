@@ -21,6 +21,16 @@ Un tri est **stable** s'il conserve l'ordre relatif des éléments égaux (utile
 > **À retenir**
 > Un tri qui ne fait que **comparer** des éléments a besoin d'au moins de l'ordre de `n log n` comparaisons dans le pire cas. Le tri fusion est donc optimal parmi ces tris.
 
+> **En partant de zéro**
+> Trier, c'est ranger. Deux images à garder en tête : le **tri par insertion**, c'est ranger les cartes de sa main une par une ; le **tri par sélection**, c'est chercher le plus petit, le mettre devant, puis recommencer avec le reste. Faites défiler les deux animations : comptez les comparaisons sur une liste à l'envers (pire cas) puis sur une liste déjà triée.
+
+[[pasapas:insertion]]
+
+[[pasapas:selection]]
+
+> **Pour bien comprendre**
+> [VisuAlgo](https://visualgo.net/en/sorting) anime tous les tris de cette leçon (sélection, insertion, fusion, rapide) sur vos propres valeurs. Pour la programmation dynamique, faites d'abord tourner `fib` naïf avec `n = 30` dans le bac à sable, puis la version mémoïsée : la différence de temps parle d'elle-même.
+
 ## Diviser pour régner
 
 Trois étapes :

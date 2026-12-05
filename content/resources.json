@@ -1,0 +1,87 @@
+{
+  "note": "Liens vérifiés le 5 décembre 2026 (pages accessibles, vidéos existantes). Ressources externes : elles s'ouvrent dans un nouvel onglet.",
+  "topics": {
+    "algo": [
+      { "type": "vidéo", "lang": "fr", "title": "Algorithmes de tri (Infotéo)", "url": "https://www.youtube.com/watch?v=ra79TDfotno", "note": "Les principaux tris expliqués en vidéo." },
+      { "type": "vidéo", "lang": "en", "title": "CS50x 2024, cours 3 : Algorithms (Harvard)", "url": "https://www.youtube.com/watch?v=jZzyERW7h1A", "note": "Recherche linéaire et dichotomique, tris, récursivité, tri fusion. En anglais, sous-titres activables." },
+      { "type": "vidéo", "lang": "en", "title": "Introduction to Algorithms (Abdul Bari)", "url": "https://www.youtube.com/watch?v=0IAPZzGSbME", "note": "Qu'est-ce qu'un algorithme, très progressif. En anglais." },
+      { "type": "vidéo", "lang": "en", "title": "Time Complexity #1 (Abdul Bari)", "url": "https://www.youtube.com/watch?v=9TlHvipP5yA", "note": "Compter les opérations d'une boucle, pas à pas. En anglais." },
+      { "type": "vidéo", "lang": "en", "title": "Dynamic Programming (freeCodeCamp)", "url": "https://www.youtube.com/watch?v=oBt53YbR9Kk", "note": "Cours complet sur la programmation dynamique et la mémoïsation. Long, en anglais." },
+      { "type": "animation", "lang": "en", "title": "VisuAlgo : animations des tris", "url": "https://visualgo.net/en/sorting", "note": "Voir chaque tri s'exécuter case par case." },
+      { "type": "outil", "lang": "fr", "title": "Python Tutor : voir son code s'exécuter", "url": "https://pythontutor.com/python-compiler.html", "note": "Collez une fonction pour suivre les variables ligne par ligne." },
+      { "type": "MOOC", "lang": "fr", "title": "MOOC « NSI : les fondamentaux » (FUN)", "url": "https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/", "note": "Cours en ligne gratuit, en vidéo, pour les futurs professeurs de NSI." },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : recherche dichotomique", "url": "https://fr.wikipedia.org/wiki/Recherche_dichotomique" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : analyse de la complexité des algorithmes", "url": "https://fr.wikipedia.org/wiki/Analyse_de_la_complexit%C3%A9_des_algorithmes" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : invariant de boucle", "url": "https://fr.wikipedia.org/wiki/Invariant_de_boucle" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : programmation dynamique", "url": "https://fr.wikipedia.org/wiki/Programmation_dynamique" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : algorithme glouton", "url": "https://fr.wikipedia.org/wiki/Algorithme_glouton" },
+      { "type": "cours", "lang": "fr", "title": "Cours de terminale NSI de Frédéric Junier", "url": "https://fjunier.forge.apps.education.fr/tnsi/", "note": "Cours et exercices d'un professeur de NSI." },
+      { "type": "exercices", "lang": "fr", "title": "CodEx : exercices Python corrigés", "url": "https://codex.forge.apps.education.fr/", "note": "Exercices rédigés par des professeurs, classés par niveau, proches de l'épreuve pratique du bac." }
+    ],
+    "sd": [
+      { "type": "animation", "lang": "en", "title": "VisuAlgo : listes, piles et files", "url": "https://visualgo.net/en/list" },
+      { "type": "animation", "lang": "en", "title": "VisuAlgo : arbres binaires de recherche", "url": "https://visualgo.net/en/bst", "note": "Insérer, chercher, supprimer en voyant l'arbre se construire." },
+      { "type": "animation", "lang": "en", "title": "VisuAlgo : tas (file à priorité)", "url": "https://visualgo.net/en/heap" },
+      { "type": "animation", "lang": "en", "title": "VisuAlgo : tables de hachage", "url": "https://visualgo.net/en/hashtable" },
+      { "type": "animation", "lang": "en", "title": "VisuAlgo : parcours en largeur et en profondeur", "url": "https://visualgo.net/en/dfsbfs" },
+      { "type": "animation", "lang": "en", "title": "VisuAlgo : plus courts chemins (Dijkstra)", "url": "https://visualgo.net/en/sssp" },
+      { "type": "vidéo", "lang": "fr", "title": "Algorithme de Dijkstra, 5 min pour comprendre (Maths PlusUn)", "url": "https://www.youtube.com/watch?v=MybdP4kice4" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : pile", "url": "https://fr.wikipedia.org/wiki/Pile_(informatique)" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : file", "url": "https://fr.wikipedia.org/wiki/File_(structure_de_donn%C3%A9es)" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : table de hachage", "url": "https://fr.wikipedia.org/wiki/Table_de_hachage" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : arbre binaire de recherche", "url": "https://fr.wikipedia.org/wiki/Arbre_binaire_de_recherche" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : parcours en largeur", "url": "https://fr.wikipedia.org/wiki/Algorithme_de_parcours_en_largeur" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : parcours en profondeur", "url": "https://fr.wikipedia.org/wiki/Algorithme_de_parcours_en_profondeur" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : algorithme de Dijkstra", "url": "https://fr.wikipedia.org/wiki/Algorithme_de_Dijkstra" },
+      { "type": "cours", "lang": "fr", "title": "Cours de NSI de Christophe Viroulaud", "url": "https://cviroulaud.github.io/" }
+    ],
+    "prog": [
+      { "type": "outil", "lang": "fr", "title": "Python Tutor : voir les appels récursifs et les références", "url": "https://pythontutor.com/python-compiler.html", "note": "Idéal pour comprendre la pile d'appels et les alias de listes." },
+      { "type": "vidéo", "lang": "en", "title": "CS50x 2024, cours 3 (partie récursivité)", "url": "https://www.youtube.com/watch?v=jZzyERW7h1A", "note": "En anglais, sous-titres activables." },
+      { "type": "exercices", "lang": "fr", "title": "France-IOI : cours et exercices progressifs en Python", "url": "https://www.france-ioi.org/", "note": "Pour reprendre les bases de la programmation pas à pas." },
+      { "type": "exercices", "lang": "fr", "title": "CodEx : exercices Python corrigés", "url": "https://codex.forge.apps.education.fr/" },
+      { "type": "cours", "lang": "fr", "title": "Cours de terminale NSI (École internationale PACA)", "url": "https://eipaca.github.io/NSI-T/" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : algorithme récursif", "url": "https://fr.wikipedia.org/wiki/Algorithme_r%C3%A9cursif" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : programmation orientée objet", "url": "https://fr.wikipedia.org/wiki/Programmation_orient%C3%A9e_objet" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : problème de l'arrêt", "url": "https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt" }
+    ],
+    "repr": [
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : complément à deux", "url": "https://fr.wikipedia.org/wiki/Compl%C3%A9ment_%C3%A0_deux" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : norme IEEE 754 (flottants)", "url": "https://fr.wikipedia.org/wiki/IEEE_754" },
+      { "type": "outil", "lang": "fr", "title": "Python Tutor", "url": "https://pythontutor.com/python-compiler.html", "note": "Testez bin(), hex(), &, |, ^, << pas à pas." }
+    ],
+    "archi": [
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : architecture de von Neumann", "url": "https://fr.wikipedia.org/wiki/Architecture_de_von_Neumann" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : modèle OSI", "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le_OSI" },
+      { "type": "MOOC", "lang": "fr", "title": "MOOC « NSI : les fondamentaux » (FUN)", "url": "https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/", "note": "Inclut les architectures matérielles." }
+    ],
+    "maths": [
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : automate fini", "url": "https://fr.wikipedia.org/wiki/Automate_fini" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : expression régulière", "url": "https://fr.wikipedia.org/wiki/Expression_r%C3%A9guli%C3%A8re" },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : problème de l'arrêt", "url": "https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt" }
+    ],
+    "bdd": [
+      { "type": "outil", "lang": "fr", "title": "Bac à sable SQL de l'application", "url": "#/bac-a-sable?onglet=sql", "note": "Écrivez n'importe quelle requête sur la base médiathèque." },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : SQL", "url": "https://fr.wikipedia.org/wiki/Structured_Query_Language" },
+      { "type": "cours", "lang": "fr", "title": "Cours de terminale NSI de Frédéric Junier", "url": "https://fjunier.forge.apps.education.fr/tnsi/" }
+    ],
+    "web": [
+      { "type": "MOOC", "lang": "fr", "title": "MOOC « NSI : les fondamentaux » (FUN)", "url": "https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/" }
+    ],
+    "societe": [
+      { "type": "vidéo", "lang": "fr", "title": "Quatre vidéos pour comprendre l'informatique (Société informatique de France)", "url": "https://4videos.societe-informatique-de-france.fr/", "note": "Algorithmes, données, machines, langages, avec fiches pédagogiques." },
+      { "type": "cours", "lang": "fr", "title": "Wikipédia : méthode des k plus proches voisins", "url": "https://fr.wikipedia.org/wiki/M%C3%A9thode_des_k_plus_proches_voisins" }
+    ],
+    "didactique": [
+      { "type": "MOOC", "lang": "fr", "title": "MOOC « NSI : les fondamentaux » (FUN)", "url": "https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/", "note": "Conçu pour préparer à enseigner SNT et NSI." },
+      { "type": "vidéo", "lang": "fr", "title": "Quatre vidéos pour comprendre l'informatique (SIF)", "url": "https://4videos.societe-informatique-de-france.fr/", "note": "Vidéos et fiches pensées pour la classe." },
+      { "type": "exercices", "lang": "fr", "title": "CodEx : exercices utilisés en classe", "url": "https://codex.forge.apps.education.fr/", "note": "Parcours par niveau, exercices proches de l'épreuve pratique du bac." }
+    ],
+    "republique": [
+      { "type": "texte", "lang": "fr", "title": "Constitution de 1958, article 1er (Légifrance)", "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356/" },
+      { "type": "texte", "lang": "fr", "title": "Code de l'éducation, article L111-1 (Légifrance)", "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043982767" },
+      { "type": "texte", "lang": "fr", "title": "Code général de la fonction publique, article L121-1 (Légifrance)", "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044427913" },
+      { "type": "texte", "lang": "fr", "title": "Code de procédure pénale, article 40 (Légifrance)", "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006574933" }
+    ]
+  }
+}
