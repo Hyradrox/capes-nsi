@@ -26,7 +26,7 @@
   --code-text: #1d2433;
   --tok-kw: #8a2bbf;
   --tok-str: #1d7a3a;
-  --tok-com: #6a7385;
+  --tok-com: #586174;
   --tok-num: #b35400;
   --tok-fn: #1f55c4;
   --tok-bi: #0f7a83;
@@ -1491,4 +1491,345 @@ textarea {
   main {
     padding: 0;
   }
+}
+
+/* ---------- Outils des blocs de code (Copier, Essayer dans Python) ---------- */
+.code-tools {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  display: flex;
+  gap: 0.35rem;
+}
+.code-tools .copy-btn {
+  position: static;
+}
+.try-btn {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  font-weight: 600;
+}
+.python-notice {
+  border-left-color: var(--ok);
+  background: var(--ok-soft);
+}
+.callout-python {
+  border-left-color: var(--ok) !important;
+  background: var(--ok-soft) !important;
+}
+.callout-ressources {
+  border-left-color: var(--info) !important;
+  background: var(--info-soft) !important;
+}
+.callout-zero {
+  border-left-color: var(--primary) !important;
+  background: var(--primary-soft) !important;
+}
+
+/* ---------- Ressources par thème ---------- */
+.resource-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.resource-list .badge {
+  margin-left: 0;
+  min-width: 5.5rem;
+  text-align: center;
+}
+
+/* ---------- Onglets ---------- */
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab-on {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* ---------- Animations pas à pas ---------- */
+.viz {
+  margin: 1.25rem 0;
+  border-color: var(--primary);
+}
+.viz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.viz-title {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--primary-strong);
+}
+.viz-body {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+@media (min-width: 760px) {
+  .viz-with-code {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.viz-stage {
+  min-width: 0;
+}
+.viz-array {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  padding: 0.4rem 0;
+}
+.viz-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.4rem;
+}
+.viz-ptr {
+  min-height: 1.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.viz-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.viz-index {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.viz-tag {
+  min-height: 1rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.viz-compare .viz-box {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.viz-key .viz-box,
+.viz-min .viz-box {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.viz-sorted .viz-box {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.viz-found .viz-box {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: #fff;
+}
+.viz-out {
+  opacity: 0.35;
+}
+.viz-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+}
+.viz-var {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.viz-code {
+  margin: 0;
+  padding: 0.6rem 0;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+.viz-line {
+  display: block;
+  padding: 0 0.7rem;
+  white-space: pre;
+}
+.viz-line-on {
+  background: color-mix(in srgb, var(--warn) 22%, transparent);
+  border-left: 3px solid var(--warn);
+  padding-left: calc(0.7rem - 3px);
+  font-weight: 700;
+}
+.viz-text {
+  margin: 0.8rem 0 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  min-height: 3.2rem;
+}
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.viz-count {
+  margin-left: auto;
+}
+.viz-caption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}
+.viz-stack,
+.viz-pile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 22rem;
+}
+.viz-frame {
+  padding: 0.45rem 0.7rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.viz-top {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.viz-empty {
+  color: var(--muted);
+  border-style: dashed;
+}
+.viz-pilefile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+}
+.viz-file {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.viz-box-q {
+  padding: 0.45rem 0.8rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: var(--mono);
+}
+.viz-graph {
+  display: grid;
+  gap: 0.6rem;
+}
+@media (min-width: 640px) {
+  .viz-graph {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.viz-graph-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+.viz-edge {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.viz-node {
+  stroke-width: 2.5;
+  stroke: var(--muted);
+  fill: var(--surface);
+}
+.viz-node-label {
+  font-weight: 700;
+  font-size: 14px;
+  fill: var(--text);
+  font-family: var(--font);
+}
+.viz-node-dist {
+  font-size: 11px;
+  fill: var(--primary);
+  font-family: var(--font);
+  font-weight: 700;
+}
+.viz-node-current {
+  fill: var(--warn-soft);
+  stroke: var(--warn);
+}
+.viz-node-visited {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+}
+.viz-node-waiting {
+  fill: var(--primary-soft);
+  stroke: var(--primary);
+}
+.viz-graph-side p {
+  margin: 0.25rem 0;
+}
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+}
+.viz-dot {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 2px solid;
+}
+.viz-dot.viz-node-current {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.viz-dot.viz-node-visited {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.viz-dot.viz-node-waiting {
+  background: var(--primary-soft);
+  border-color: var(--primary);
 }

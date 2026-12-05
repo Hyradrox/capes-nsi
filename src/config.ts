@@ -31,3 +31,5 @@ export const EXPORT_REMINDER_DAYS = 7;
 export const LS_THEME = 'capes-nsi:theme';
 export const LS_FONT_SCALE = 'capes-nsi:font-scale';
 export const LS_DRAFT_PREFIX = 'capes-nsi:draft:';
+/** Code envoyé d'une leçon vers le bac à sable (sessionStorage) et brouillon du bac à sable (localStorage). */
+export const SANDBOX_KEY = 'capes-nsi:sandbox';

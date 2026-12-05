@@ -89,6 +89,10 @@ const CALLOUTS: Record<string, string> = {
   'ce qu’attend le jury': 'jury',
   "ce qu'attend le jury": 'jury',
   exemple: 'exemple',
+  'avec python': 'python',
+  'à faire avec python': 'python',
+  'pour bien comprendre': 'ressources',
+  'en partant de zéro': 'zero',
 };
 
 function blockquote(lines: string[]): string {
@@ -219,6 +223,26 @@ function renderBlocks(lines: string[]): string {
     out.push(`<p>${renderInline(para.join(' '))}</p>`);
   }
   return out.join('\n');
+}
+
+export type Segment = { kind: 'md'; text: string } | { kind: 'viz'; id: string };
+
+/** Découpe le texte autour des lignes `[[pasapas:nom]]` (hors blocs de code). */
+export function splitDirectives(src: string): Segment[] {
+  const out: Segment[] = [];
+  let buf: string[] = [];
+  let inCode = false;
+  for (const line of src.replace(/\r\n?/g, '\n').split('\n')) {
+    if (/^\s*(`{3,}|~{3,})/.test(line)) inCode = !inCode;
+    const m = inCode ? null : /^\s*\[\[pasapas:([\w-]+)\]\]\s*$/.exec(line);
+    if (m) {
+      if (buf.length) out.push({ kind: 'md', text: buf.join('\n') });
+      out.push({ kind: 'viz', id: m[1] });
+      buf = [];
+    } else buf.push(line);
+  }
+  if (buf.length) out.push({ kind: 'md', text: buf.join('\n') });
+  return out;
 }
 
 /** Markdown -> HTML. Les titres de niveau 1 sont rendus en h2 (chaque écran a déjà son h1). */

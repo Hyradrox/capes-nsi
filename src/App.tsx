@@ -18,6 +18,7 @@ const Errors = lazy(() => import('./screens/Errors'));
 const Bilan = lazy(() => import('./screens/Bilan'));
 const Settings = lazy(() => import('./screens/Settings'));
 const NotFound = lazy(() => import('./screens/NotFound'));
+const Sandbox = lazy(() => import('./screens/Sandbox'));
 
 function RouteError() {
   const error = useRouteError();
@@ -54,6 +55,7 @@ const router = createHashRouter([
           { path: 'erreurs', element: <Errors /> },
           { path: 'bilan', element: <Bilan /> },
           { path: 'reglages', element: <Settings /> },
+          { path: 'bac-a-sable', element: <Sandbox /> },
           { path: '*', element: <NotFound /> },
         ],
       },

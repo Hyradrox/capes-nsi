@@ -40,7 +40,7 @@ const icons = {
 
 const NAV: { to: string; label: string; icon: keyof typeof icons; match: RegExp; className?: string }[] = [
   { to: '/', label: 'Accueil', icon: 'home', match: /^\/$/ },
-  { to: '/apprendre', label: 'Apprendre', icon: 'learn', match: /^\/(apprendre|lecon|qcm|exercice|entrainement)/ },
+  { to: '/apprendre', label: 'Apprendre', icon: 'learn', match: /^\/(apprendre|lecon|qcm|exercice|entrainement|bac-a-sable)/ },
   { to: '/examens', label: 'Examens', icon: 'exams', match: /^\/(examens|examen|session)/ },
   { to: '/erreurs', label: 'Erreurs', icon: 'errors', match: /^\/erreurs/ },
   { to: '/bilan', label: 'Bilan', icon: 'bilan', match: /^\/bilan/ },
