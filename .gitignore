@@ -1,0 +1,15 @@
+# Dossier publié (généré par tools/prepare.py --dist _site)
+_site/
+
+# Python
+__pycache__/
+*.pyc
+
+# Éditeurs et systèmes
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Sauvegardes personnelles exportées depuis l'application (données de progression)
+capes-nsi-sauvegarde-*.json
