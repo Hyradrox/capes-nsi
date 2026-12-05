@@ -2,8 +2,9 @@ import { Suspense, useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useContentState } from '../../content/content';
-import { setMeta } from '../../db/db';
+import { setMeta } from '../../db/write';
 import { Loading } from './basics';
+import { SyncBadge } from './SyncBadge';
 
 const REMEMBER = /^\/(apprendre\/[\w-]+|lecon\/[\w-]+|qcm\/[\w-]+|exercice\/[\w-]+)$/;
 
@@ -103,6 +104,7 @@ export function Layout() {
           <img src="./icons/icon.svg" alt="" width={28} height={28} />
           <span>CAPES NSI</span>
         </Link>
+        <SyncBadge className="sync-top" />
         <Link className="icon-link" to="/reglages" aria-label="Réglages" aria-current={location.pathname === '/reglages' ? 'page' : undefined}>
           <Icon name="settings" />
         </Link>
@@ -114,6 +116,7 @@ export function Layout() {
             CAPES NSI<small>Révisions 2027</small>
           </span>
         </Link>
+        <SyncBadge className="sync-side" />
         {NAV.map((item) => (
           <Link key={item.to} to={item.to} className={item.className} aria-current={item.match.test(location.pathname) ? 'page' : undefined}>
             <Icon name={item.icon} />

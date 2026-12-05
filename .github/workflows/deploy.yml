@@ -30,12 +30,17 @@ jobs:
         run: npm run typecheck
       - name: Tests unitaires et exécution de chaque correction (Python, SQL)
         run: npm test
-      - name: Construction
-        run: npm run build
       - name: Installer Chromium pour les tests de bout en bout
         run: npx playwright install --with-deps chromium
-      - name: Tests de bout en bout (téléphone et ordinateur, accessibilité, hors ligne)
+      - name: Tests de bout en bout (téléphone et ordinateur, accessibilité, hors ligne, connexion)
         run: npm run test:e2e
+      # Adresse et clé PUBLIQUE du projet Supabase : variables du dépôt (Settings > Secrets and variables >
+      # Actions > Variables). Absentes : le site est construit en mode local, sans connexion.
+      - name: Construction du site publié
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - name: Rapport Playwright en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v7

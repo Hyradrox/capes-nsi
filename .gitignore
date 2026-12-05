@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-e2e/
+dist-e2e-auth/
 dev-dist/
 playwright-report/
 test-results/
@@ -15,3 +17,8 @@ Thumbs.db
 capes-nsi-sauvegarde-*.json
 __pycache__/
 *.pyc
+
+# Variables d'environnement locales (adresse et clé Supabase de développement)
+.env
+.env.local
+.env.*.local

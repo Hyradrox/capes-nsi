@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { buildBackup, emptyData, validateBackup } from '../src/db/backup';
-import { db, exportAll, getMeta, replaceAll, setMeta } from '../src/db/db';
+import { db, exportAll, getMeta } from '../src/db/db';
+import { replaceAll, setMeta } from '../src/db/write';
 import { loadProgress, logError, markLessonRead, recordAttempt, updateError } from '../src/db/repo';
 import type { Question } from '../src/types';
 

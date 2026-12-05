@@ -1,10 +1,24 @@
 /**
- * Base IndexedDB (Dexie). Toutes les données restent dans le navigateur de l'utilisateur.
+ * Base IndexedDB (Dexie) : la copie locale des données, qui permet de travailler hors ligne.
  * `useLiveQuery` (dexie-react-hooks) met les écrans à jour dès qu'une donnée change.
+ * Les écritures passent par src/db/write.ts, qui note chaque changement à synchroniser.
  */
 import Dexie, { type Table } from 'dexie';
 import type { AppData, Attempt, ErrorEntry, ExamSession, LessonRead, MetaEntry, Review } from '../types';
-import { emptyData, STORE_NAMES } from './backup';
+import { emptyData, STORE_NAMES, type StoreName } from './backup';
+
+/** Changement local pas encore envoyé à la base en ligne (on relit la valeur au moment de l'envoi). */
+export interface OutboxEntry {
+  seq?: number;
+  store: StoreName;
+  key: string;
+}
+
+/** État de la synchronisation propre à cet appareil (utilisateur, curseurs de lecture). */
+export interface SyncStateEntry {
+  key: string;
+  value: unknown;
+}
 
 export class AppDB extends Dexie {
   attempts!: Table<Attempt, string>;
@@ -13,6 +27,8 @@ export class AppDB extends Dexie {
   lessonReads!: Table<LessonRead, string>;
   reviews!: Table<Review, string>;
   meta!: Table<MetaEntry, string>;
+  outbox!: Table<OutboxEntry, number>;
+  syncState!: Table<SyncStateEntry, string>;
 
   constructor(name = 'capes-nsi') {
     super(name);
@@ -23,6 +39,10 @@ export class AppDB extends Dexie {
       lessonReads: 'lessonId',
       reviews: 'questionId, dueAt',
       meta: 'key',
+    });
+    this.version(2).stores({
+      outbox: '++seq',
+      syncState: 'key',
     });
   }
 }
@@ -37,23 +57,9 @@ export async function exportAll(): Promise<AppData> {
   });
 }
 
-/** Remplace toutes les données en une seule transaction (tout ou rien). */
-export async function replaceAll(data: AppData): Promise<void> {
-  await db.transaction('rw', STORE_NAMES.map((s) => db.table(s)), async () => {
-    for (const s of STORE_NAMES) {
-      await db.table(s).clear();
-      await db.table(s).bulkPut((data[s] ?? []) as unknown[]);
-    }
-  });
-}
-
 export async function getMeta<T>(key: string, fallback: T): Promise<T> {
   const rec = await db.meta.get(key);
   return rec ? (rec.value as T) : fallback;
-}
-
-export async function setMeta(key: string, value: unknown): Promise<void> {
-  await db.meta.put({ key, value });
 }
 
 export function uid(): string {

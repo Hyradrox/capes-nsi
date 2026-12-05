@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useContent } from '../content/content';
 import { db, uid } from '../db/db';
+import { saveExamSession } from '../db/repo';
 import { useNow } from '../hooks';
 import { examCompletion, examQuestions, examScore, newSession, sessionTotalSec } from '../stats/stats';
 import type { Exam, ExamKind, ExamSession } from '../types';
@@ -115,7 +116,7 @@ export function ExamIntro() {
 
   const start = async () => {
     const session = newSession(exam, uid(), new Date().toISOString());
-    await db.examSessions.put(session);
+    await saveExamSession(session);
     navigate(`/session/${session.id}`);
   };
 

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useContent } from '../content/content';
 import { db } from '../db/db';
+import { saveExamSession } from '../db/repo';
 import { examCompletion, examScore, finishSession, nextPhase, pauseSession, phaseElapsedSec, resumeSession } from '../stats/stats';
 import type { AnswerStatus, Exam, ExamQuestion, ExamSession } from '../types';
 import { Badge, Breadcrumb, Loading, PageHeader, ProgressBar } from '../ui/components/basics';
@@ -19,7 +20,7 @@ const STATUS_OPTIONS: [AnswerStatus, string][] = [
 ];
 
 async function save(exam: Exam, next: ExamSession) {
-  await db.examSessions.put({ ...next, selfScore: examScore(exam, next).sur20, updatedAt: new Date().toISOString() });
+  await saveExamSession({ ...next, selfScore: examScore(exam, next).sur20 });
 }
 
 export default function ExamSessionPage() {

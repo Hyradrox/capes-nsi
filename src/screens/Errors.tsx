@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { ERROR_CAUSES } from '../config';
 import { isPractice, useContent, type Content } from '../content/content';
 import { db } from '../db/db';
-import { logError, updateError } from '../db/repo';
+import { deleteError, logError, updateError } from '../db/repo';
 import { filterErrors, frequentErrors, sortErrorsByFrequency, type ErrorStatusFilter } from '../stats/stats';
 import type { ErrorCause, ErrorEntry } from '../types';
 import { Badge, EmptyState, Loading, PageHeader } from '../ui/components/basics';
@@ -70,7 +70,7 @@ function ErrorItem({ e, content }: { e: ErrorEntry; content: Content }) {
           className="btn btn-ghost btn-sm"
           onClick={async () => {
             if (await confirm({ title: 'Supprimer cette erreur ?', message: 'Elle disparaîtra du journal et des statistiques.', confirmLabel: 'Supprimer', danger: true })) {
-              await db.errors.delete(e.id);
+              await deleteError(e.id);
             }
           }}
         >

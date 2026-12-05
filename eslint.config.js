@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist', 'node_modules', 'playwright-report', 'test-results', 'public/pyodide-worker.js', 'public/theme-init.js'] },
+  { ignores: ['dist', 'dist-e2e', 'dist-e2e-auth', 'dev-dist', 'node_modules', 'playwright-report', 'test-results', 'public/pyodide-worker.js', 'public/theme-init.js'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

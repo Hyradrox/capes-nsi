@@ -1,18 +1,99 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { MIN_PASSWORD_LENGTH, useAuth, type AuthApi } from '../cloud/auth';
+import { db } from '../db/db';
 import { APP_VERSION, DEFAULT_ECRITS_DATE, LS_FONT_SCALE, LS_THEME } from '../config';
-import { exportAll, replaceAll, setMeta } from '../db/db';
+import { exportAll } from '../db/db';
+import { replaceAll, setMeta } from '../db/write';
 import { buildBackup, describeData, emptyData, MAX_BACKUP_BYTES, mergeData, validateBackup } from '../db/backup';
 import { useMeta } from '../hooks';
 import { preloadPython } from '../python/runner';
 import type { AppData } from '../types';
 import { Loading, PageHeader } from '../ui/components/basics';
+import { syncLabel, useSyncStatus } from '../ui/components/SyncBadge';
 import { useConfirm, useToast } from '../ui/components/feedback';
 import { formatDate, formatLongDate } from '../ui/format';
 import { applyFontScale, applyTheme, readPref, writePref } from '../ui/preferences';
 
+function AccountSection({ auth }: { auth: AuthApi }) {
+  const toast = useToast();
+  const status = useSyncStatus();
+  const pending = useLiveQuery(() => db.outbox.count(), []) ?? 0;
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [pwError, setPwError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const { text } = syncLabel(status, pending, auth.offline);
+
+  const changePassword = async (e: FormEvent) => {
+    e.preventDefault();
+    if (pw.length < MIN_PASSWORD_LENGTH) return setPwError(`Au moins ${MIN_PASSWORD_LENGTH} caractères.`);
+    if (pw !== pw2) return setPwError('Les deux mots de passe ne sont pas identiques.');
+    setBusy(true);
+    const err = await auth.changePassword(pw);
+    setBusy(false);
+    setPwError(err);
+    if (!err) {
+      setPw('');
+      setPw2('');
+      toast('Mot de passe modifié.');
+    }
+  };
+
+  return (
+    <section className="card stack" id="compte" aria-labelledby="compte-titre">
+      <h2 className="card-title" id="compte-titre">
+        Compte et base en ligne
+      </h2>
+      <p>
+        Connecté : <strong>{auth.email || 'compte enregistré sur cet appareil'}</strong>
+      </p>
+      <p>
+        Synchronisation : <strong>{text}</strong>
+        {status.lastSyncAt ? <span className="small muted"> · dernière le {formatDate(status.lastSyncAt)}</span> : null}
+      </p>
+      {status.message ? <p className={`notice ${status.phase === 'offline' ? 'notice-warn' : 'notice-ko'}`}>{status.message}</p> : null}
+      <p className="small">
+        Chaque réponse, erreur, leçon lue et examen blanc est enregistré sur cet appareil puis envoyé automatiquement à votre base de données en ligne. Sur un autre appareil, connectez-vous avec le même compte : tout y est.
+      </p>
+      <div className="button-row">
+        <button type="button" className="btn btn-secondary" onClick={() => void auth.syncNow()} disabled={auth.offline || status.phase === 'syncing'}>
+          Synchroniser maintenant
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={() => void auth.signOut()}>
+          Se déconnecter
+        </button>
+      </div>
+      <p className="small muted">La déconnexion efface les données de cet appareil (elles restent en ligne). Pensez-y sur un ordinateur partagé.</p>
+      <details>
+        <summary>Changer de mot de passe</summary>
+        <form className="auth-form" onSubmit={changePassword}>
+          <div className="field">
+            <label htmlFor="pw-new">Nouveau mot de passe</label>
+            <input id="pw-new" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} required minLength={MIN_PASSWORD_LENGTH} maxLength={200} />
+          </div>
+          <div className="field">
+            <label htmlFor="pw-confirm">Confirmer</label>
+            <input id="pw-confirm" type="password" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} required maxLength={200} />
+          </div>
+          {pwError ? (
+            <p className="notice notice-ko" role="alert">
+              {pwError}
+            </p>
+          ) : null}
+          <button type="submit" className="btn btn-primary" disabled={busy || auth.offline}>
+            {busy ? 'Enregistrement…' : 'Enregistrer'}
+          </button>
+        </form>
+      </details>
+    </section>
+  );
+}
+
 type ImportState = { kind: 'error'; lines: string[] } | { kind: 'ready'; data: AppData } | { kind: 'done'; text: string } | null;
 
 export default function Settings() {
+  const auth = useAuth();
   const confirm = useConfirm();
   const toast = useToast();
   const ecritsDate = useMeta('ecritsDate', DEFAULT_ECRITS_DATE);
@@ -71,6 +152,8 @@ export default function Settings() {
   return (
     <>
       <PageHeader title="Réglages" />
+
+      {auth ? <AccountSection auth={auth} /> : null}
 
       <section className="card">
         <h2 className="card-title">Date des écrits</h2>
@@ -144,8 +227,12 @@ export default function Settings() {
       </section>
 
       <section className="card stack">
-        <h2 className="card-title">Sauvegarde et transfert PC ↔ téléphone</h2>
-        <p className="small">Vos données restent dans ce navigateur. Exportez-les pour les garder ou les passer sur un autre appareil, puis importez le fichier là-bas.</p>
+        <h2 className="card-title">{auth ? 'Copie de sauvegarde (facultatif)' : 'Sauvegarde et transfert PC ↔ téléphone'}</h2>
+        <p className="small">
+          {auth
+            ? 'Vos données sont déjà enregistrées en ligne. Vous pouvez quand même en garder une copie dans un fichier. Un import s’applique aussi à la base en ligne.'
+            : 'Vos données restent dans ce navigateur. Exportez-les pour les garder ou les passer sur un autre appareil, puis importez le fichier là-bas.'}
+        </p>
         <button type="button" className="btn btn-primary" onClick={doExport}>
           Exporter mes données (JSON)
         </button>
@@ -242,7 +329,10 @@ export default function Settings() {
           type="button"
           className="btn btn-danger"
           onClick={async () => {
-            if (!(await confirm({ title: 'Effacer toutes les données ?', message: 'Réponses, erreurs, examens et réglages seront supprimés de cet appareil. Exportez d’abord si besoin.', confirmLabel: 'Tout effacer', danger: true }))) return;
+            const message = auth
+              ? 'Réponses, erreurs, examens et réglages seront supprimés de cet appareil ET de votre base en ligne, donc de tous vos appareils. Exportez d’abord si besoin.'
+              : 'Réponses, erreurs, examens et réglages seront supprimés de cet appareil. Exportez d’abord si besoin.';
+            if (!(await confirm({ title: 'Effacer toutes les données ?', message, confirmLabel: 'Tout effacer', danger: true }))) return;
             await replaceAll(emptyData());
             toast('Toutes les données ont été effacées.');
           }}
@@ -253,7 +343,13 @@ export default function Settings() {
 
       <section className="card">
         <h2 className="card-title">À propos</h2>
-        <p className="small">Version {APP_VERSION}. Aucun compte, aucun cookie, aucun suivi, aucune statistique envoyée : tout reste sur cet appareil. Python et SQLite s’exécutent dans le navigateur.</p>
+        <p className="small">
+          Version {APP_VERSION}.{' '}
+          {auth
+            ? 'Vos données de révision sont enregistrées dans votre propre base Supabase, protégée par votre compte. Aucun cookie publicitaire, aucun suivi, aucune statistique envoyée ailleurs.'
+            : 'Mode local : aucun compte, aucun cookie, aucun suivi, aucune statistique envoyée. Tout reste sur cet appareil.'}{' '}
+          Python et SQLite s’exécutent dans le navigateur.
+        </p>
         <p className="small">Les leçons, QCM et sujets sont des contenus originaux rédigés avec une IA ; ils portent la mention « À relire » tant qu’ils n’ont pas été vérifiés.</p>
       </section>
     </>

@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { AuthGate } from './cloud/AuthGate';
 import { ContentContext, loadContent, type ContentState } from './content/content';
 import { FeedbackProvider } from './ui/components/feedback';
 import { applyStoredPreferences } from './ui/preferences';
@@ -28,7 +29,9 @@ createRoot(document.getElementById('root') as HTMLElement).render(
   <StrictMode>
     <ContentProvider>
       <FeedbackProvider>
-        <App />
+        <AuthGate>
+          <App />
+        </AuthGate>
       </FeedbackProvider>
     </ContentProvider>
   </StrictMode>,

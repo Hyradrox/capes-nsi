@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { DEFAULT_ECRITS_DATE, EXPORT_REMINDER_DAYS } from '../config';
+import { useAuth } from '../cloud/auth';
 import { useContent } from '../content/content';
 import { useMeta, useNow, useProgress } from '../hooks';
 import { DAY_MS, daysUntil, dueReviews, globalMastery, masteryByTopic } from '../stats/stats';
@@ -10,6 +11,7 @@ const PRIORITY_ORDER: Record<string, number> = { 'très haute': 0, haute: 1, moy
 
 export default function Home() {
   useDocumentTitle('Accueil');
+  const auth = useAuth();
   const content = useContent();
   const progress = useProgress();
   const ecritsDate = useMeta('ecritsDate', DEFAULT_ECRITS_DATE);
@@ -37,7 +39,8 @@ export default function Home() {
   const countdown = days === null ? '—' : days > 0 ? `J-${days}` : days === 0 ? 'Jour J' : 'Écrits passés';
   const hasData = progress.attempts.length + progress.errors.length + progress.lessonReads.length + progress.examSessions.length > 0;
   const lastExportMs = lastExport ? Date.parse(String(lastExport)) : NaN;
-  const needsExport = hasData && (Number.isNaN(lastExportMs) || now - lastExportMs > EXPORT_REMINDER_DAYS * DAY_MS);
+  // En mode connecté, la base en ligne garde tout : pas besoin d'exporter.
+  const needsExport = !auth && hasData && (Number.isNaN(lastExportMs) || now - lastExportMs > EXPORT_REMINDER_DAYS * DAY_MS);
 
   return (
     <>
