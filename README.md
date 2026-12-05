@@ -14,6 +14,7 @@ Deux modes :
 - **Animations pas à pas** dans les leçons (recherche dichotomique, tris, pile d'appels, pile et file, parcours de graphe), **bac à sable** Python et SQL, bouton « ▶ Essayer dans Python » sous chaque exemple, et une sélection de **vidéos et cours en ligne** vérifiés pour chaque thème.
 - **4 examens blancs originaux** au format 2027 : écrit 1, écrit 2 avec documents annexes, oral 1 (exposé disciplinaire), oral 2 (entretien).
 - **Journal des erreurs** (ajout automatique à chaque réponse fausse, cause à préciser, tri par fréquence, « Retravailler »), **répétition espacée** (questions ratées qui reviennent), **bilan** (maîtrise par thème, courbes, temps passé, historique des examens).
+- **Planning** : temps à accorder par jour (en minutes ou en heures, modifiable à tout moment) pour finir avant les écrits, calculé avec ce qui reste réellement à faire, date de fin prévue et programme du jour.
 - **Base en ligne** (mode connecté) : synchronisation automatique ; **sauvegarde** JSON facultative (export, import avec fusion).
 
 Tout le contenu a été rédigé avec une IA et porte la mention « À relire » (`validated: false`) tant que vous ne l'avez pas vérifié.

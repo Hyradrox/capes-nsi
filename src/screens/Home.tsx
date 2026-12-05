@@ -5,6 +5,7 @@ import { useContent } from '../content/content';
 import { useMeta, useNow, useProgress } from '../hooks';
 import { DAY_MS, daysUntil, dueReviews, globalMastery, masteryByTopic } from '../stats/stats';
 import { Loading, ProgressBar, useDocumentTitle } from '../ui/components/basics';
+import { PlanSummary } from '../ui/components/PlanSummary';
 import { formatDate, formatLongDate, plural } from '../ui/format';
 
 const PRIORITY_ORDER: Record<string, number> = { 'très haute': 0, haute: 1, moyenne: 2, basse: 3 };
@@ -60,6 +61,7 @@ export default function Home() {
         <span>Continuer</span>
         <span className="btn-sub">{continueLabel}</span>
       </Link>
+      <PlanSummary progress={progress} now={now} />
       <section className="card" aria-labelledby="review-title">
         <h2 id="review-title" className="card-title">
           À revoir aujourd’hui

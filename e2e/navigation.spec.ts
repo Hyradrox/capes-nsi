@@ -16,6 +16,7 @@ const PAGES: [string, string][] = [
   ['/examen/ecrit2-blanc-1', 'Écrit 2 blanc n° 1 : un réseau de vélos en libre-service'],
   ['/erreurs', 'Journal des erreurs'],
   ['/bilan', 'Bilan'],
+  ['/planning', 'Planning'],
   ['/reglages', 'Réglages'],
   ['/page/inexistante', 'Page introuvable'],
 ];

@@ -79,7 +79,17 @@ Réglages synchronisés : seulement la date des écrits. La dernière page ouver
 - **Bac à sable** Python et SQL, bouton « ▶ Essayer dans Python » sous chaque exemple de leçon.
 - Ressources externes (`content/resources.json`) : liens vérifiés (vidéos YouTube par oEmbed, autres pages par requête HTTP), ouverts dans un nouvel onglet ; aucune vidéo intégrée, pour ne rien charger depuis un tiers sans action de l'utilisateur.
 
-## 10. Pas encore fait
+## 10. Planning (décembre 2026)
+
+Demande : savoir si tout tient en 100 jours et choisir, à tout moment, un temps par jour (minutes ou heures) selon ce qui reste.
+
+- Charge estimée par élément, affichée à l'utilisateur (« Comment c'est calculé ») : leçon = 4 × temps de lecture ; QCM = 3 min par question pas encore réussie ; exercice = 15, 30 ou 45 min selon la difficulté ; examen blanc = durée + 50 % de correction ; + 20 % de révisions espacées. Au total, environ 48 h pour tout le programme de l'application.
+- Minimum par jour = reste ÷ jours de révision jusqu'à l'objectif (écrits moins une marge, 7 jours par défaut), selon le nombre de jours de révision par semaine (6 par défaut).
+- Réglages (`dailyMinutes`, `daysPerWeek`, `bufferDays`) dans la table `meta`, synchronisés entre appareils.
+- Programme du jour : questions à revoir d'abord, puis l'ordre conseillé (thèmes « très haute » d'abord, examens blancs à la fin), moins le temps déjà mesuré aujourd'hui.
+- Limite assumée : le temps compté est celui que l'application mesure ; le travail sur papier ou dans les manuels n'y figure pas.
+
+## 11. Pas encore fait
 
 - Import de contenu depuis l'interface (v2, point 7), planning hebdomadaire (v2, point 4), cartes de révision (v2, point 3).
 - Double authentification (TOTP, possible avec Supabase) : non activée pour garder la connexion simple.

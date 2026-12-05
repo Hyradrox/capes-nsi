@@ -123,3 +123,37 @@ test('leçon pour débutant : animation pas à pas, puis exemple exécuté dans 
   await page.getByRole('button', { name: 'Exécuter' }).click();
   await expect(page.getByRole('region', { name: 'Résultat de la requête' })).toBeVisible();
 });
+
+test('planning : temps par jour au choix, verdict recalculé, réglages gardés', async ({ page }) => {
+  // Date fixée : 5 décembre 2026, écrits le 16 mars 2027 par défaut.
+  await page.clock.setFixedTime(new Date('2026-12-05T10:00:00'));
+  await open(page, '/');
+  await expect(page.getByRole('region', { name: 'Mon planning' })).toContainText('Il faut au moins');
+  await page.getByRole('link', { name: 'Programme du jour et temps par jour' }).click();
+  await expect(page.locator('main h1')).toHaveText('Planning');
+
+  await page.locator('label[for="plan-15"]').click();
+  await expect(page.getByText('Pas assez.')).toBeVisible();
+  await page.getByRole('button', { name: /Choisir le minimum/ }).click();
+  await expect(page.getByText('Dans les temps.')).toBeVisible();
+
+  await page.getByLabel('Unité').selectOption('h');
+  await page.getByLabel('Ou précisément').fill('1,5');
+  await page.getByRole('button', { name: 'Valider' }).click();
+  const choice = page.locator('.kpi', { hasText: 'votre choix' }).locator('.kpi-value');
+  await expect(choice).toHaveText('1 h 30');
+  await expect(page.getByLabel('1 h 30')).toBeChecked();
+
+  await page.getByLabel('Ou précisément').fill('abc');
+  await page.getByRole('button', { name: 'Valider' }).click();
+  await expect(page.getByRole('alert')).toContainText('Indiquez entre');
+  await expect(choice).toHaveText('1 h 30');
+
+  await page.getByLabel('Jours de révision par semaine').selectOption('5');
+  await expect(page.locator('.kpi', { hasText: 'votre choix' })).toContainText('5 j/7');
+  await page.reload();
+  await expect(choice).toHaveText('1 h 30');
+  await expect(page.getByLabel('Jours de révision par semaine')).toHaveValue('5');
+  await expect(page.locator('.plan-item').first()).toContainText('Partir de zéro');
+  await expectAccessible(page);
+});

@@ -24,7 +24,7 @@ export interface StoreRecord {
 }
 
 /** Réglages partagés entre appareils. Les autres (dernière page, dernier export) restent locaux. */
-export const SYNCED_META_KEYS: ReadonlySet<string> = new Set(['ecritsDate']);
+export const SYNCED_META_KEYS: ReadonlySet<string> = new Set(['ecritsDate', 'dailyMinutes', 'daysPerWeek', 'bufferDays']);
 
 export function isSynced(store: StoreName, key: string): boolean {
   return store !== 'meta' || SYNCED_META_KEYS.has(key);

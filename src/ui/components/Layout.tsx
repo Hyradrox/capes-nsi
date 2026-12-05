@@ -29,6 +29,12 @@ const icons = {
     </>
   ),
   bilan: <path d="M4 20V11M10 20V5M16 20v-6M21 20H3" />,
+  planning: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6" />
+    </>
+  ),
   settings: (
     <>
       <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
@@ -45,6 +51,7 @@ const NAV: { to: string; label: string; icon: keyof typeof icons; match: RegExp;
   { to: '/examens', label: 'Examens', icon: 'exams', match: /^\/(examens|examen|session)/ },
   { to: '/erreurs', label: 'Erreurs', icon: 'errors', match: /^\/erreurs/ },
   { to: '/bilan', label: 'Bilan', icon: 'bilan', match: /^\/bilan/ },
+  { to: '/planning', label: 'Planning', icon: 'planning', match: /^\/planning/, className: 'nav-desktop' },
   { to: '/reglages', label: 'Réglages', icon: 'settings', match: /^\/reglages/, className: 'nav-settings' },
 ];
 

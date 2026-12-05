@@ -31,7 +31,13 @@ export default function Bilan() {
   const content = useContent();
   const progress = useProgress();
   const now = useNow();
-  const header = <PageHeader title="Bilan" subtitle="Votre progression, calculée à partir de vos réponses." />;
+  const header = (
+    <PageHeader title="Bilan" subtitle="Votre progression, calculée à partir de vos réponses.">
+      <p>
+        <Link to="/planning">Mon planning : combien de temps par jour pour finir à temps</Link>
+      </p>
+    </PageHeader>
+  );
   if (!progress) return <>{header}<Loading /></>;
 
   const mastery = masteryByTopic(content.topics, content.questions, progress.attempts);

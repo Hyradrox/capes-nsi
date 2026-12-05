@@ -294,7 +294,8 @@ kbd {
   stroke-width: 2.3;
 }
 .tabbar .brand-side,
-.tabbar .nav-settings {
+.tabbar .nav-settings,
+.tabbar .nav-desktop {
   display: none;
 }
 main {
@@ -358,6 +359,9 @@ main:focus {
   .tabbar .nav-settings {
     display: flex;
     margin-top: auto;
+  }
+  .tabbar .nav-desktop {
+    display: flex;
   }
   main {
     padding: 2rem 2.5rem 3rem;
@@ -1964,4 +1968,62 @@ textarea {
   50% {
     opacity: 0.3;
   }
+}
+
+/* ---------- Planning ---------- */
+.plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.plan-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.plan-item:hover {
+  border-color: var(--primary);
+}
+.plan-kind {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--primary-strong);
+}
+.plan-title {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.plan-min {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .plan-item {
+    grid-template-columns: 1fr auto;
+  }
+  .plan-title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+.plan-daily input {
+  width: 6.5rem;
+}
+.plan-daily select {
+  flex: 1 1 10rem;
 }
