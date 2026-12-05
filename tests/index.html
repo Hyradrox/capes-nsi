@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests · CAPES NSI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #fff; color: #111; }
+    #summary[data-status='pass'] { color: #17784b; }
+    #summary[data-status='fail'] { color: #b3261e; }
+    pre { white-space: pre-wrap; font-size: 0.9rem; }
+    #sandbox { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Tests automatiques</h1>
+  <p id="summary">Exécution en cours…</p>
+  <pre id="report"></pre>
+  <div id="sandbox"></div>
+  <div id="toast"></div>
+  <script type="module" src="run.js"></script>
+</body>
+</html>
