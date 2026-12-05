@@ -1,0 +1,207 @@
+{
+  "topicId": "prog",
+  "questions": [
+    {
+      "id": "prog-q12",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["calculabilité", "problème de l'arrêt"],
+      "validated": false,
+      "prompt": "Que signifie « le problème de l'arrêt est **indécidable** » ?",
+      "choices": [
+        { "id": "a", "text": "Aucun programme ne s'arrête jamais." },
+        { "id": "b", "text": "Il n'existe aucun algorithme qui, pour tout programme et toute donnée, dise correctement si l'exécution s'arrête.", "correct": true },
+        { "id": "c", "text": "On ne sait pas encore si un tel algorithme existe." },
+        { "id": "d", "text": "Le problème est décidable mais très lent à résoudre." }
+      ],
+      "explanation": "C'est un résultat démontré (Turing, 1936), pas une question ouverte. On peut décider l'arrêt pour **certains** programmes, mais pas pour tous avec un même algorithme. La preuve classique utilise un programme qui se prend lui-même en entrée."
+    },
+    {
+      "id": "prog-q13",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["calculabilité"],
+      "validated": false,
+      "prompt": "Dans la démonstration de l'indécidabilité de l'arrêt, quelle idée est essentielle ?",
+      "choices": [
+        { "id": "a", "text": "Un programme peut recevoir un programme (y compris lui-même) comme donnée.", "correct": true },
+        { "id": "b", "text": "Les ordinateurs ont une mémoire finie." },
+        { "id": "c", "text": "Les boucles `for` s'arrêtent toujours." },
+        { "id": "d", "text": "Python est plus lent que le C." }
+      ],
+      "explanation": "On suppose qu'une fonction `arret(p, d)` existe, puis on construit `paradoxe(p)` qui fait l'inverse de ce que prédit `arret(p, p)`. Appliquer `paradoxe` à lui-même mène à une contradiction."
+    },
+    {
+      "id": "prog-q14",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["paradigmes"],
+      "validated": false,
+      "prompt": "Quelle caractéristique est propre au paradigme **fonctionnel** ?",
+      "choices": [
+        { "id": "a", "text": "On modifie l'état du programme pas à pas avec des affectations." },
+        { "id": "b", "text": "On compose des fonctions sans effet de bord, sans modifier de variables.", "correct": true },
+        { "id": "c", "text": "On regroupe données et méthodes dans des classes." },
+        { "id": "d", "text": "On écrit directement des instructions machine." }
+      ],
+      "explanation": "Le fonctionnel privilégie les fonctions pures et l'immutabilité (map, filter, reduce, récursivité). La réponse (a) décrit l'impératif, (c) l'objet."
+    },
+    {
+      "id": "prog-q15",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["paradigmes", "SQL"],
+      "validated": false,
+      "prompt": "À quel paradigme appartient principalement le langage **SQL** ?",
+      "choices": [
+        { "id": "a", "text": "Impératif" },
+        { "id": "b", "text": "Objet" },
+        { "id": "c", "text": "Déclaratif", "correct": true },
+        { "id": "d", "text": "Assembleur" }
+      ],
+      "explanation": "En SQL, on décrit le résultat voulu (« les titres des livres parus après 1900 ») et le SGBD choisit lui-même comment le calculer."
+    },
+    {
+      "id": "prog-q16",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["mise au point", "erreurs"],
+      "validated": false,
+      "prompt": "Un programme s'exécute sans message d'erreur mais affiche une mauvaise moyenne. De quel type d'erreur s'agit-il ?",
+      "choices": [
+        { "id": "a", "text": "Une erreur de syntaxe" },
+        { "id": "b", "text": "Une exception à l'exécution" },
+        { "id": "c", "text": "Une erreur de logique", "correct": true },
+        { "id": "d", "text": "Une erreur de compilation" }
+      ],
+      "explanation": "Les erreurs de logique ne produisent aucun message : seuls des tests (comparaison avec des résultats attendus) ou l'observation pas à pas les révèlent."
+    },
+    {
+      "id": "prog-q17",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["mise au point", "tests"],
+      "validated": false,
+      "prompt": "Après avoir corrigé un bug, quelle est la meilleure pratique ?",
+      "choices": [
+        { "id": "a", "text": "Supprimer les tests existants qui échouaient." },
+        { "id": "b", "text": "Ajouter un test qui aurait détecté ce bug (test de non-régression).", "correct": true },
+        { "id": "c", "text": "Ne rien faire : le bug est corrigé." },
+        { "id": "d", "text": "Réécrire tout le programme." }
+      ],
+      "explanation": "Le test de non-régression garantit que le même bug ne reviendra pas lors de modifications futures."
+    },
+    {
+      "id": "bdd-q12",
+      "topicId": "bdd",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["CSV", "données en tables"],
+      "validated": false,
+      "prompt": "On lit un fichier CSV avec `csv.DictReader`. Que vaut la valeur associée à la colonne `note` ?",
+      "choices": [
+        { "id": "a", "text": "Un entier, converti automatiquement" },
+        { "id": "b", "text": "Une chaîne de caractères, à convertir si besoin", "correct": true },
+        { "id": "c", "text": "Un flottant" },
+        { "id": "d", "text": "Une liste" }
+      ],
+      "explanation": "Un CSV est un fichier texte : toutes les valeurs sont lues comme des chaînes. Il faut écrire `int(ligne[\"note\"])` pour calculer une moyenne."
+    },
+    {
+      "id": "bdd-q13",
+      "topicId": "bdd",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["données en tables", "fusion", "complexité"],
+      "validated": false,
+      "prompt": "Pour fusionner une table de `n` élèves avec une table de `m` classes selon le nom de la classe, quelle méthode est la plus efficace ?",
+      "choices": [
+        { "id": "a", "text": "Deux boucles imbriquées qui comparent chaque élève à chaque classe : O(n × m)" },
+        { "id": "b", "text": "Construire un dictionnaire des classes, puis parcourir les élèves : O(n + m)", "correct": true },
+        { "id": "c", "text": "Trier les deux tables puis tout recopier à la main" },
+        { "id": "d", "text": "Les deux méthodes ont toujours la même complexité" }
+      ],
+      "explanation": "L'index (dictionnaire) permet de trouver la classe de chaque élève en temps constant en moyenne. C'est le principe des jointures efficaces dans les SGBD."
+    },
+    {
+      "id": "bdd-q14",
+      "topicId": "bdd",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["tri", "stabilité"],
+      "validated": false,
+      "prompt": "On veut trier une table par classe, puis, dans chaque classe, par note décroissante. Avec le tri **stable** de Python, quelle méthode fonctionne ?",
+      "choices": [
+        { "id": "a", "text": "Trier par note décroissante, puis trier le résultat par classe.", "correct": true },
+        { "id": "b", "text": "Trier par classe, puis trier le résultat par note décroissante." },
+        { "id": "c", "text": "Trier une seule fois par note." },
+        { "id": "d", "text": "C'est impossible sans base de données." }
+      ],
+      "explanation": "Un tri stable conserve l'ordre des éléments égaux : le dernier tri (par classe) est le critère principal, et l'ordre par note est conservé à l'intérieur de chaque classe. On peut aussi trier en une fois avec `key=lambda l: (l[\"classe\"], -l[\"note\"])`."
+    },
+    {
+      "id": "didactique-q11",
+      "topicId": "didactique",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["SNT", "programmes"],
+      "validated": false,
+      "prompt": "Lequel de ces thèmes **ne fait pas partie** des sept thèmes de SNT ?",
+      "choices": [
+        { "id": "a", "text": "La photographie numérique" },
+        { "id": "b", "text": "Localisation, cartographie et mobilité" },
+        { "id": "c", "text": "Les bases de données relationnelles et SQL", "correct": true },
+        { "id": "d", "text": "Informatique embarquée et objets connectés" }
+      ],
+      "explanation": "Les sept thèmes : Internet, le Web, les réseaux sociaux, les données structurées et leur traitement, localisation, cartographie et mobilité, informatique embarquée et objets connectés, la photographie numérique. Le modèle relationnel et SQL relèvent de NSI terminale."
+    },
+    {
+      "id": "didactique-q12",
+      "topicId": "didactique",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["SNT", "graphes"],
+      "validated": false,
+      "prompt": "Dans quel thème de SNT aborde-t-on les notions de **graphe**, de distance et de diamètre ?",
+      "choices": [
+        { "id": "a", "text": "Les réseaux sociaux", "correct": true },
+        { "id": "b", "text": "La photographie numérique" },
+        { "id": "c", "text": "Le Web" },
+        { "id": "d", "text": "Informatique embarquée" }
+      ],
+      "explanation": "Un réseau social se modélise par un graphe (personnes et liens). On y calcule distances, diamètre, centre : une première approche des graphes, approfondis en NSI terminale."
+    },
+    {
+      "id": "didactique-q13",
+      "topicId": "didactique",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["baccalauréat", "évaluation"],
+      "validated": false,
+      "prompt": "Pour l'épreuve terminale de spécialité NSI (depuis la session 2026), comment se répartit la note ?",
+      "choices": [
+        { "id": "a", "text": "Partie écrite et partie pratique comptent chacune pour moitié." },
+        { "id": "b", "text": "Partie écrite coefficient 0,75, partie pratique coefficient 0,25.", "correct": true },
+        { "id": "c", "text": "Il n'y a plus de partie pratique." },
+        { "id": "d", "text": "Partie écrite sur 8 points, partie pratique sur 12 points." }
+      ],
+      "explanation": "D'après le Bulletin officiel applicable à partir de la session 2026, la note de la partie écrite a un coefficient de 0,75 et celle de la partie pratique un coefficient de 0,25 (auparavant 12 et 8 points). Vérifiez les modalités à jour sur Eduscol avant l'oral."
+    },
+    {
+      "id": "didactique-q14",
+      "topicId": "didactique",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["SNT"],
+      "validated": false,
+      "prompt": "Quelle place a la programmation en Python dans le programme de SNT ?",
+      "choices": [
+        { "id": "a", "text": "Aucune : la SNT ne comporte pas de programmation." },
+        { "id": "b", "text": "Elle est transversale : elle sert à traiter les différents thèmes.", "correct": true },
+        { "id": "c", "text": "Elle constitue un huitième thème évalué au baccalauréat." },
+        { "id": "d", "text": "Elle remplace tous les autres thèmes." }
+      ],
+      "explanation": "La programmation (variables, fonctions, boucles) est mobilisée au service des thèmes : traiter un fichier CSV, modifier une image, décoder une trame GPS."
+    }
+  ]
+}

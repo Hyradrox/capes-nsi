@@ -1,0 +1,72 @@
+{
+  "topicId": "bdd",
+  "questions": [
+    {
+      "id": "bdd-sql01",
+      "kind": "sql",
+      "database": "mediatheque",
+      "ordered": true,
+      "title": "Sélection et tri",
+      "difficulty": 1,
+      "tags": ["SQL", "WHERE", "ORDER BY"],
+      "validated": false,
+      "prompt": "Base **médiathèque** (schéma ci-dessous). Écrivez une requête qui donne le **titre** et l'**année** des livres parus **après 1900**, du plus récent au plus ancien.",
+      "starter": "SELECT titre, annee\nFROM Livre;",
+      "solution": "SELECT titre, annee\nFROM Livre\nWHERE annee > 1900\nORDER BY annee DESC;",
+      "explanation": "`WHERE` filtre les lignes, `ORDER BY ... DESC` trie par ordre décroissant. L'ordre des lignes compte ici : sans `ORDER BY`, SQL ne garantit aucun ordre."
+    },
+    {
+      "id": "bdd-sql02",
+      "kind": "sql",
+      "database": "mediatheque",
+      "title": "Jointure entre deux tables",
+      "difficulty": 1,
+      "tags": ["SQL", "JOIN"],
+      "validated": false,
+      "prompt": "Donnez le **titre** de chaque livre du genre `'aventure'` avec le **nom** de son auteur (deux colonnes : titre, nom).",
+      "starter": "SELECT titre\nFROM Livre\nWHERE genre = 'aventure';",
+      "solution": "SELECT L.titre, A.nom\nFROM Livre AS L\nJOIN Auteur AS A ON L.id_auteur = A.id_auteur\nWHERE L.genre = 'aventure';",
+      "explanation": "La jointure associe chaque livre à la ligne de `Auteur` qui a la même valeur de `id_auteur` (clé étrangère vers clé primaire). Les alias `L` et `A` évitent l'ambiguïté entre colonnes de même nom."
+    },
+    {
+      "id": "bdd-sql03",
+      "kind": "sql",
+      "database": "mediatheque",
+      "ordered": true,
+      "title": "Regrouper et filtrer les groupes",
+      "difficulty": 2,
+      "tags": ["SQL", "GROUP BY", "HAVING"],
+      "validated": false,
+      "prompt": "Pour chaque adhérent ayant fait **au moins 2 emprunts**, donnez son **nom**, son **prénom** et son **nombre d'emprunts**, triés par nombre d'emprunts décroissant, puis par nom.",
+      "starter": "SELECT H.nom, H.prenom\nFROM Adherent AS H;",
+      "solution": "SELECT H.nom, H.prenom, COUNT(*) AS nb\nFROM Emprunt AS E\nJOIN Adherent AS H ON E.id_adh = H.id_adh\nGROUP BY H.id_adh, H.nom, H.prenom\nHAVING COUNT(*) >= 2\nORDER BY nb DESC, H.nom;",
+      "explanation": "On regroupe les emprunts par adhérent (`GROUP BY` sur l'identifiant), on compte avec `COUNT(*)`, puis `HAVING` filtre les **groupes** (alors que `WHERE` filtre les lignes avant regroupement). Le rapport du jury 2026 signale que les requêtes de ce type sont peu réussies."
+    },
+    {
+      "id": "bdd-sql04",
+      "kind": "sql",
+      "database": "mediatheque",
+      "title": "Sous-requête : jamais empruntés",
+      "difficulty": 2,
+      "tags": ["SQL", "sous-requête", "NOT IN"],
+      "validated": false,
+      "prompt": "Donnez le **titre** des livres qui n'ont **jamais** été empruntés.",
+      "starter": "SELECT titre\nFROM Livre;",
+      "solution": "SELECT titre\nFROM Livre\nWHERE isbn NOT IN (SELECT isbn FROM Emprunt);",
+      "explanation": "La sous-requête donne les ISBN déjà empruntés ; `NOT IN` garde les autres. Variantes : `NOT EXISTS (SELECT * FROM Emprunt E WHERE E.isbn = Livre.isbn)` ou `LEFT JOIN Emprunt ... WHERE Emprunt.isbn IS NULL`. Attention : `NOT IN` ne marche pas comme attendu si la sous-requête renvoie un `NULL`."
+    },
+    {
+      "id": "bdd-sql05",
+      "kind": "sql",
+      "database": "mediatheque",
+      "title": "Jointure externe et emprunts en cours",
+      "difficulty": 3,
+      "tags": ["SQL", "LEFT JOIN", "NULL"],
+      "validated": false,
+      "prompt": "Pour **chaque adhérent de Limoges**, donnez son **nom**, son **prénom** et le **nombre de ses emprunts en cours** (pas encore rendus), **y compris 0**.",
+      "starter": "SELECT H.nom, H.prenom, COUNT(*) AS en_cours\nFROM Adherent AS H\nJOIN Emprunt AS E ON E.id_adh = H.id_adh\nWHERE H.ville = 'Limoges'\nGROUP BY H.id_adh, H.nom, H.prenom;",
+      "solution": "SELECT H.nom, H.prenom, COUNT(E.id_emprunt) AS en_cours\nFROM Adherent AS H\nLEFT JOIN Emprunt AS E ON E.id_adh = H.id_adh AND E.date_retour IS NULL\nWHERE H.ville = 'Limoges'\nGROUP BY H.id_adh, H.nom, H.prenom;",
+      "explanation": "Avec une jointure interne, un adhérent sans emprunt en cours disparaît. La **jointure externe gauche** le garde, avec des `NULL` côté `Emprunt`. La condition « pas encore rendu » doit être dans le `ON` (sinon le `WHERE` éliminerait ces lignes), et `COUNT(E.id_emprunt)` ignore les `NULL`, ce qui donne bien 0."
+    }
+  ]
+}

@@ -14,7 +14,7 @@ validated: false
 | NSI (spécialité) | première | 4 h | histoire, représentation des données, traitement de données en tables, interactions homme-machine sur le Web, architectures et systèmes d'exploitation, langages et programmation, algorithmique |
 | NSI (spécialité) | terminale | 6 h | histoire, structures de données, bases de données, architectures, systèmes et réseaux, langages et programmation, algorithmique |
 
-En NSI, au moins un quart de l'horaire est réservé aux **projets**. L'épreuve terminale de spécialité comporte une partie écrite et une **épreuve pratique** sur machine (vérifiez chaque année les modalités et les sujets sur Eduscol).
+En NSI, au moins un quart de l'horaire est réservé aux **projets**. L'épreuve terminale de spécialité comporte une **partie écrite** (3 h 30) et une **partie pratique** sur machine (environ 1 h). Depuis la session 2026, la partie écrite compte pour 0,75 de la note et la partie pratique pour 0,25, et la partie pratique comporte des moments d'échange avec l'examinateur (auparavant : 12 et 8 points). Vérifiez chaque année les modalités et les sujets sur Eduscol.
 
 > **Ce qu'attend le jury**
 > Le rapport 2026 rappelle qu'il faut connaître « a minima SNT en seconde et NSI en première et terminale ». Lisez les programmes officiels (Bulletin officiel, Eduscol) : à l'oral, citer précisément une capacité attendue fait la différence.
