@@ -1,0 +1,170 @@
+{
+  "topicId": "republique",
+  "questions": [
+    {
+      "id": "republique-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["oral 2", "concours"],
+      "validated": false,
+      "prompt": "Comment se déroule l'oral 2 (entretien) ?",
+      "choices": [
+        { "id": "a", "text": "Présentation de 5 min, échange de 10 min, puis entretien de 20 min ; 35 min au total", "correct": true },
+        { "id": "b", "text": "2 h 30 de préparation puis 1 h d'exposé" },
+        { "id": "c", "text": "Un dossier écrit envoyé à l'avance puis 15 min de questions" },
+        { "id": "d", "text": "Une heure de questions sur le programme de NSI" }
+      ],
+      "explanation": "L'entretien commence par votre présentation (motivation, parcours), se poursuit par un échange, puis par deux questions : une générale et une contextualisée. Coefficient 3, sans préparation."
+    },
+    {
+      "id": "republique-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["laïcité"],
+      "validated": false,
+      "prompt": "Quel est l'objet de la loi du 9 décembre **1905** ?",
+      "choices": [
+        { "id": "a", "text": "Rendre l'instruction obligatoire" },
+        { "id": "b", "text": "Séparer les Églises et l'État", "correct": true },
+        { "id": "c", "text": "Interdire les signes religieux ostensibles à l'école" },
+        { "id": "d", "text": "Créer le baccalauréat" }
+      ],
+      "explanation": "Elle garantit la liberté de conscience et le libre exercice des cultes, et pose que la République ne reconnaît, ne salarie ni ne subventionne aucun culte. L'instruction obligatoire date des lois Ferry (1882), l'interdiction des signes ostensibles de la loi de 2004."
+    },
+    {
+      "id": "republique-q03",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["laïcité", "École"],
+      "validated": false,
+      "prompt": "Que prévoit la loi du 15 mars **2004** ?",
+      "choices": [
+        { "id": "a", "text": "Elle interdit aux élèves des écoles, collèges et lycées publics les signes et tenues manifestant ostensiblement une appartenance religieuse.", "correct": true },
+        { "id": "b", "text": "Elle interdit tout signe religieux dans l'espace public." },
+        { "id": "c", "text": "Elle s'applique aussi aux étudiants des universités." },
+        { "id": "d", "text": "Elle supprime l'enseignement du fait religieux." }
+      ],
+      "explanation": "Elle vise les élèves de l'enseignement scolaire public. Elle ne concerne ni l'université ni l'espace public en général. L'étude du fait religieux reste au programme (histoire, philosophie…)."
+    },
+    {
+      "id": "republique-q04",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["neutralité", "fonctionnaire"],
+      "validated": false,
+      "prompt": "Dans un lycée public, qui est soumis à une obligation de **neutralité** religieuse et politique stricte ?",
+      "choices": [
+        { "id": "a", "text": "Les personnels, dont les professeurs, dans l'exercice de leurs fonctions", "correct": true },
+        { "id": "b", "text": "Les élèves seulement" },
+        { "id": "c", "text": "Les parents d'élèves venus à une réunion" },
+        { "id": "d", "text": "Personne" }
+      ],
+      "explanation": "L'agent public représente l'État : il ne manifeste pas ses convictions dans son service. Les élèves, eux, ont une liberté d'expression encadrée (loi de 2004, règlement intérieur)."
+    },
+    {
+      "id": "republique-q05",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["valeurs de la République"],
+      "validated": false,
+      "prompt": "D'après l'article 1er de la Constitution de 1958, la France est une République…",
+      "choices": [
+        { "id": "a", "text": "indivisible, laïque, démocratique et sociale", "correct": true },
+        { "id": "b", "text": "fédérale, laïque et libérale" },
+        { "id": "c", "text": "libre, égale et fraternelle" },
+        { "id": "d", "text": "souveraine, européenne et numérique" }
+      ],
+      "explanation": "L'article poursuit : elle assure l'égalité devant la loi de tous les citoyens sans distinction d'origine, de race ou de religion, et respecte toutes les croyances. « Liberté, Égalité, Fraternité » est la devise."
+    },
+    {
+      "id": "republique-q06",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["fonctionnaire", "obligations"],
+      "validated": false,
+      "prompt": "Un professeur apprend qu'un élève est victime d'un délit. Que prévoit l'article 40 du Code de procédure pénale pour un fonctionnaire ?",
+      "choices": [
+        { "id": "a", "text": "Il doit en aviser sans délai le procureur de la République.", "correct": true },
+        { "id": "b", "text": "Il doit garder le secret absolu." },
+        { "id": "c", "text": "Il doit mener sa propre enquête avant d'agir." },
+        { "id": "d", "text": "Il ne doit en parler qu'aux parents." }
+      ],
+      "explanation": "Tout fonctionnaire qui acquiert la connaissance d'un crime ou d'un délit dans l'exercice de ses fonctions doit en aviser le procureur. En pratique, on informe aussi immédiatement sa hiérarchie, qui accompagne la démarche."
+    },
+    {
+      "id": "republique-q07",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["inclusion", "élèves à besoins particuliers"],
+      "validated": false,
+      "prompt": "Quel dispositif concerne un élève en situation de **handicap**, avec une décision de la MDPH ?",
+      "choices": [
+        { "id": "a", "text": "Le PPS (projet personnalisé de scolarisation)", "correct": true },
+        { "id": "b", "text": "Le PAP (plan d'accompagnement personnalisé)" },
+        { "id": "c", "text": "Le PAI (projet d'accueil individualisé)" },
+        { "id": "d", "text": "Le PPRE (programme personnalisé de réussite éducative)" }
+      ],
+      "explanation": "PPS : handicap (MDPH). PAP : troubles des apprentissages, sans passer par la MDPH. PAI : maladie ou allergie. PPRE : difficultés scolaires passagères."
+    },
+    {
+      "id": "republique-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["harcèlement"],
+      "validated": false,
+      "prompt": "À quoi correspond le programme **pHARe**, cité par le jury 2026 ?",
+      "choices": [
+        { "id": "a", "text": "À la prévention et au traitement du harcèlement entre élèves", "correct": true },
+        { "id": "b", "text": "À l'apprentissage de la programmation" },
+        { "id": "c", "text": "À l'orientation vers les métiers du numérique" },
+        { "id": "d", "text": "À l'équipement informatique des lycées" }
+      ],
+      "explanation": "Le jury a noté que ce programme était « inconnu de la quasi-totalité des candidats ». Retenez aussi : le harcèlement scolaire est un délit depuis la loi du 2 mars 2022, et le 3018 est le numéro national contre le harcèlement et le cyberharcèlement."
+    },
+    {
+      "id": "republique-q09",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["oral 2", "méthode"],
+      "validated": false,
+      "prompt": "Face à la **question contextualisée** de l'oral 2, qu'attend d'abord le jury selon son rapport 2026 ?",
+      "choices": [
+        { "id": "a", "text": "Une solution pratique immédiate et définitive" },
+        { "id": "b", "text": "L'identification et la compréhension des enjeux présents dans la situation", "correct": true },
+        { "id": "c", "text": "La citation exacte d'un article de loi" },
+        { "id": "d", "text": "Le récit d'une expérience personnelle" }
+      ],
+      "explanation": "La question « n'appelle pas une réponse pratique » : il s'agit de montrer qu'on repère les valeurs, principes, droits et acteurs en jeu, puis de proposer une démarche réfléchie, en équipe."
+    },
+    {
+      "id": "republique-q10",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["fonctionnaire", "droits"],
+      "validated": false,
+      "prompt": "Qu'est-ce que la **protection fonctionnelle** ?",
+      "choices": [
+        { "id": "a", "text": "La protection que l'administration doit à un agent attaqué (menaces, violences, diffamation) en raison de ses fonctions", "correct": true },
+        { "id": "b", "text": "L'assurance de la voiture de fonction" },
+        { "id": "c", "text": "L'interdiction de licencier un fonctionnaire" },
+        { "id": "d", "text": "Le droit de refuser une inspection" }
+      ],
+      "explanation": "L'administration doit protéger son agent et peut, par exemple, prendre en charge ses frais d'avocat. C'est l'un des droits du fonctionnaire, en contrepartie de ses obligations."
+    },
+    {
+      "id": "republique-q11",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["transition écologique"],
+      "validated": false,
+      "prompt": "Que sont les **éco-délégués** ?",
+      "choices": [
+        { "id": "a", "text": "Des élèves élus qui portent des projets de développement durable dans l'établissement", "correct": true },
+        { "id": "b", "text": "Des inspecteurs chargés de l'énergie" },
+        { "id": "c", "text": "Des entreprises partenaires" },
+        { "id": "d", "text": "Des professeurs de sciences de la vie et de la Terre" }
+      ],
+      "explanation": "Ils s'inscrivent dans l'éducation au développement durable. Un professeur de NSI peut les associer à un projet sur la sobriété numérique ou la mesure de consommations."
+    }
+  ]
+}

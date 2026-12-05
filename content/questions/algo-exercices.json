@@ -1,0 +1,128 @@
+{
+  "topicId": "algo",
+  "questions": [
+    {
+      "id": "algo-ex01",
+      "kind": "code",
+      "title": "Recherche dichotomique",
+      "difficulty": 1,
+      "tags": [
+        "dichotomie",
+        "complexité"
+      ],
+      "validated": false,
+      "prompt": "Écrivez la fonction `dichotomie(t, x)` qui renvoie un indice de `x` dans le tableau **trié** `t`, ou `-1` si `x` est absent.\n\nContraintes : complexité **logarithmique**. N'utilisez ni `in`, ni `index()`, ni de boucle `for` sur le tableau : les tests le vérifient.\n\n```python\n>>> dichotomie([2, 5, 8, 12, 20], 12)\n3\n>>> dichotomie([2, 5, 8, 12, 20], 7)\n-1\n```\n\nEnsuite, à l'écrit : donnez un invariant de boucle et un variant qui prouve la terminaison.",
+      "starter": "def dichotomie(t, x):\n    \"\"\"Renvoie un indice de x dans t (trié), ou -1 si x est absent.\"\"\"\n    # À compléter\n    return -1\n",
+      "solution": "def dichotomie(t, x):\n    \"\"\"Renvoie un indice de x dans t (trié), ou -1 si x est absent.\"\"\"\n    g, d = 0, len(t) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if t[m] == x:\n            return m\n        elif t[m] < x:\n            g = m + 1\n        else:\n            d = m - 1\n    return -1\n",
+      "explanation": "**Invariant** : si `x` est dans `t`, son indice est dans `[g, d]`. **Variant** : `d − g + 1`, entier positif qui diminue strictement à chaque tour. Au plus environ `log₂(n) + 1` tours : complexité logarithmique.",
+      "tests": [
+        {
+          "name": "présent",
+          "code": "assert dichotomie([2, 5, 8, 12, 20], 12) == 3\n"
+        },
+        {
+          "name": "absent",
+          "code": "assert dichotomie([2, 5, 8, 12, 20], 7) == -1\n"
+        },
+        {
+          "name": "premier et dernier",
+          "code": "assert dichotomie([1, 3, 5], 1) == 0\nassert dichotomie([1, 3, 5], 5) == 2\n"
+        },
+        {
+          "name": "tableau vide",
+          "code": "assert dichotomie([], 4) == -1\n"
+        },
+        {
+          "name": "un seul élément",
+          "code": "assert dichotomie([4], 4) == 0\nassert dichotomie([4], 5) == -1\n"
+        },
+        {
+          "name": "complexité logarithmique",
+          "code": "class TableauSurveille(list):\n    lectures = 0\n    def __getitem__(self, i):\n        TableauSurveille.lectures += 1\n        return list.__getitem__(self, i)\n    def __iter__(self):\n        raise AssertionError(\"parcours complet du tableau : ce n'est pas une dichotomie\")\n    def __contains__(self, x):\n        raise AssertionError(\"l'opérateur in parcourt tout le tableau\")\n    def index(self, *args):\n        raise AssertionError(\"index() parcourt tout le tableau\")\n\nt = TableauSurveille(range(0, 200000, 2))\nfor x in (0, 199998, 77777, 123456, -5):\n    TableauSurveille.lectures = 0\n    r = dichotomie(t, x)\n    attendu = x // 2 if (x % 2 == 0 and 0 <= x < 200000) else -1\n    assert r == attendu, f\"dichotomie(t, {x}) renvoie {r} au lieu de {attendu}\"\n    assert TableauSurveille.lectures <= 60, f\"{TableauSurveille.lectures} lectures pour 100 000 éléments : trop pour une dichotomie\"\n"
+        }
+      ]
+    },
+    {
+      "id": "algo-ex02",
+      "kind": "code",
+      "title": "Tri par insertion en place",
+      "difficulty": 1,
+      "tags": [
+        "tris",
+        "invariant"
+      ],
+      "validated": false,
+      "prompt": "Écrivez `tri_insertion(t)` qui trie la liste `t` **en place** par ordre croissant, avec l'algorithme du tri par insertion. La fonction modifie `t` et **ne renvoie rien**.\n\nN'utilisez ni `sorted()` ni `.sort()`.\n\n```python\n>>> t = [5, 2, 9, 1]\n>>> tri_insertion(t)\n>>> t\n[1, 2, 5, 9]\n```\n\nQuestion d'écrit associée : quel est le nombre de décalages dans le pire cas ? Dans quel cas est-il atteint ?",
+      "starter": "def tri_insertion(t):\n    \"\"\"Trie la liste t en place, par insertion.\"\"\"\n    pass\n",
+      "solution": "def tri_insertion(t):\n    \"\"\"Trie la liste t en place, par insertion.\"\"\"\n    for i in range(1, len(t)):\n        cle = t[i]\n        j = i - 1\n        while j >= 0 and t[j] > cle:\n            t[j + 1] = t[j]\n            j -= 1\n        t[j + 1] = cle\n",
+      "explanation": "Invariant : au début du tour `i`, `t[0..i−1]` est trié. Pire cas (tableau trié à l'envers) : `n(n − 1)/2` décalages, complexité quadratique. Meilleur cas (déjà trié) : linéaire. Le tri est stable car on ne décale que les éléments strictement plus grands.",
+      "tests": [
+        {
+          "name": "exemple",
+          "code": "t = [5, 2, 9, 1, 5, 6]\ntri_insertion(t)\nassert t == [1, 2, 5, 5, 6, 9], f\"obtenu {t}\"\n"
+        },
+        {
+          "name": "en place, sans renvoi",
+          "code": "t = [3, 1, 2]\nr = tri_insertion(t)\nassert r is None, \"la fonction ne doit rien renvoyer : elle modifie t\"\nassert t == [1, 2, 3]\n"
+        },
+        {
+          "name": "cas limites",
+          "code": "for t, attendu in ([], []), ([7], [7]), ([2, 2, 2], [2, 2, 2]):\n    tri_insertion(t)\n    assert t == attendu, f\"obtenu {t}\"\n"
+        },
+        {
+          "name": "trié à l'envers",
+          "code": "t = list(range(50, 0, -1))\ntri_insertion(t)\nassert t == list(range(1, 51))\n"
+        },
+        {
+          "name": "listes aléatoires",
+          "code": "import random\nrandom.seed(1)\nfor _ in range(30):\n    t = [random.randint(-50, 50) for _ in range(random.randint(0, 30))]\n    attendu = sorted(t)\n    tri_insertion(t)\n    assert t == attendu, f\"obtenu {t}\"\n"
+        },
+        {
+          "name": "sans sorted() ni sort()",
+          "code": "def _interdit(*args, **kwargs):\n    raise AssertionError(\"utilisez votre propre algorithme, pas sorted()\")\n\nclass ListeSurveillee(list):\n    def sort(self, *args, **kwargs):\n        raise AssertionError(\"utilisez votre propre algorithme, pas sort()\")\n\nsorted = _interdit\ntry:\n    t = ListeSurveillee([3, 1, 2])\n    tri_insertion(t)\n    assert list(t) == [1, 2, 3]\nfinally:\n    del sorted\n"
+        }
+      ]
+    },
+    {
+      "id": "algo-ex03",
+      "kind": "code",
+      "title": "Rendu de monnaie optimal (programmation dynamique)",
+      "difficulty": 2,
+      "tags": [
+        "programmation dynamique",
+        "glouton"
+      ],
+      "validated": false,
+      "prompt": "Écrivez `nb_pieces_min(pieces, somme)` qui renvoie le **nombre minimal** de pièces pour obtenir exactement `somme` (chaque pièce peut servir plusieurs fois), ou `None` si c'est impossible.\n\n```python\n>>> nb_pieces_min([1, 3, 4], 6)    # 3 + 3 (le glouton donnerait 4 + 1 + 1)\n2\n>>> nb_pieces_min([2, 5], 3)\n```\n\nUtilisez la programmation dynamique : `nb[s]` = nombre minimal de pièces pour la somme `s`. Un test vérifie que votre fonction reste rapide pour une somme proche de 10 000.",
+      "starter": "def nb_pieces_min(pieces, somme):\n    \"\"\"Nombre minimal de pièces pour obtenir somme, ou None si impossible.\"\"\"\n    return None\n",
+      "solution": "def nb_pieces_min(pieces, somme):\n    \"\"\"Nombre minimal de pièces pour obtenir somme, ou None si impossible.\"\"\"\n    INF = float(\"inf\")\n    nb = [0] + [INF] * somme\n    for s in range(1, somme + 1):\n        for p in pieces:\n            if p <= s and nb[s - p] + 1 < nb[s]:\n                nb[s] = nb[s - p] + 1\n    return None if nb[somme] == INF else nb[somme]\n",
+      "explanation": "Relation : `nb[0] = 0` et `nb[s] = 1 + min(nb[s − p])` pour les pièces `p ≤ s`. On remplit le tableau par sommes croissantes. Complexité : O(somme × nombre de pièces). Une version récursive sans mémoïsation recalcule les mêmes sommes un nombre exponentiel de fois.",
+      "tests": [
+        {
+          "name": "exemple européen",
+          "code": "assert nb_pieces_min([1, 2, 5, 10], 18) == 4\n"
+        },
+        {
+          "name": "glouton non optimal",
+          "code": "assert nb_pieces_min([1, 3, 4], 6) == 2\n"
+        },
+        {
+          "name": "somme nulle",
+          "code": "assert nb_pieces_min([1, 2], 0) == 0\n"
+        },
+        {
+          "name": "impossible",
+          "code": "assert nb_pieces_min([2, 5], 3) is None\n"
+        },
+        {
+          "name": "autre système",
+          "code": "assert nb_pieces_min([7, 3], 20) == 4\n"
+        },
+        {
+          "name": "grande somme (efficacité)",
+          "code": "assert nb_pieces_min([1, 2, 5, 10, 20, 50, 100, 200], 9999) == 56\n"
+        }
+      ]
+    }
+  ]
+}

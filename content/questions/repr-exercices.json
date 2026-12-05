@@ -1,0 +1,106 @@
+{
+  "topicId": "repr",
+  "questions": [
+    {
+      "id": "repr-ex01",
+      "kind": "code",
+      "title": "Écriture binaire d'un entier",
+      "difficulty": 1,
+      "tags": [
+        "binaire"
+      ],
+      "validated": false,
+      "prompt": "Écrivez `en_binaire(n)` qui renvoie l'écriture binaire de l'entier `n ≥ 0` sous forme de chaîne, **sans** utiliser `bin()` : divisions successives par 2.\n\n```python\n>>> en_binaire(45)\n'101101'\n>>> en_binaire(0)\n'0'\n```",
+      "starter": "def en_binaire(n):\n    \"\"\"Écriture binaire (chaîne) de l'entier n >= 0.\"\"\"\n    return \"\"\n",
+      "solution": "def en_binaire(n):\n    \"\"\"Écriture binaire (chaîne) de l'entier n >= 0.\"\"\"\n    if n == 0:\n        return \"0\"\n    bits = \"\"\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    return bits\n",
+      "explanation": "Chaque reste de la division par 2 donne un bit, du poids faible au poids fort : on les ajoute donc **devant**. Le cas `n = 0` est particulier (la boucle ne tourne pas). Nombre de tours : environ `log₂(n)`.",
+      "tests": [
+        {
+          "name": "zéro et un",
+          "code": "assert en_binaire(0) == \"0\"\nassert en_binaire(1) == \"1\"\n"
+        },
+        {
+          "name": "exemples",
+          "code": "assert en_binaire(2) == \"10\"\nassert en_binaire(45) == \"101101\"\nassert en_binaire(255) == \"11111111\"\n"
+        },
+        {
+          "name": "puissance de 2",
+          "code": "assert en_binaire(1024) == \"10000000000\"\n"
+        },
+        {
+          "name": "comparaison large",
+          "code": "for n in range(0, 5000, 7):\n    assert en_binaire(n) == format(n, \"b\"), f\"en_binaire({n}) = {en_binaire(n)}\"\n"
+        },
+        {
+          "name": "sans bin()",
+          "code": "def _interdit(*args):\n    raise AssertionError(\"bin() est interdit dans cet exercice\")\n\nbin = _interdit\ntry:\n    assert en_binaire(10) == \"1010\"\nfinally:\n    del bin\n"
+        }
+      ]
+    },
+    {
+      "id": "repr-ex02",
+      "kind": "code",
+      "title": "Complément à deux",
+      "difficulty": 2,
+      "tags": [
+        "complément à deux"
+      ],
+      "validated": false,
+      "prompt": "Écrivez `complement_a_deux(x, n)` qui renvoie la chaîne de `n` bits représentant l'entier relatif `x` en complément à deux. Si `x` n'est pas représentable sur `n` bits, levez `ValueError`.\n\n```python\n>>> complement_a_deux(-5, 8)\n'11111011'\n>>> complement_a_deux(5, 8)\n'00000101'\n```\n\nIndice : pour `x < 0`, le motif binaire est celui de l'entier positif `x + 2ⁿ`.",
+      "starter": "def complement_a_deux(x, n):\n    \"\"\"Chaîne de n bits codant x en complément à deux.\"\"\"\n    return \"\"\n",
+      "solution": "def complement_a_deux(x, n):\n    \"\"\"Chaîne de n bits codant x en complément à deux.\"\"\"\n    if not -2 ** (n - 1) <= x < 2 ** (n - 1):\n        raise ValueError(\"hors de la plage représentable\")\n    if x < 0:\n        x += 2 ** n\n    bits = \"\"\n    for _ in range(n):\n        bits = str(x % 2) + bits\n        x //= 2\n    return bits\n",
+      "explanation": "Plage sur `n` bits : de `−2ⁿ⁻¹` à `2ⁿ⁻¹ − 1`. Ajouter `2ⁿ` à un négatif revient à « inverser les bits puis ajouter 1 ». On produit exactement `n` bits, en complétant à gauche par des 0.",
+      "tests": [
+        {
+          "name": "positifs",
+          "code": "assert complement_a_deux(5, 8) == \"00000101\"\nassert complement_a_deux(127, 8) == \"01111111\"\nassert complement_a_deux(0, 4) == \"0000\"\n"
+        },
+        {
+          "name": "négatifs",
+          "code": "assert complement_a_deux(-5, 8) == \"11111011\"\nassert complement_a_deux(-1, 4) == \"1111\"\nassert complement_a_deux(-128, 8) == \"10000000\"\n"
+        },
+        {
+          "name": "hors plage",
+          "code": "for x in (128, -129):\n    try:\n        complement_a_deux(x, 8)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"{x} n'est pas représentable sur 8 bits : ValueError attendue\")\n"
+        },
+        {
+          "name": "toute la plage sur 4 bits",
+          "code": "for x in range(-8, 8):\n    attendu = format((x + 16) % 16, \"04b\")\n    assert complement_a_deux(x, 4) == attendu, f\"x = {x} : obtenu {complement_a_deux(x, 4)}, attendu {attendu}\"\n"
+        }
+      ]
+    },
+    {
+      "id": "repr-ex03",
+      "kind": "code",
+      "title": "Pixels et opérations bit à bit",
+      "difficulty": 2,
+      "tags": [
+        "bit à bit",
+        "images"
+      ],
+      "validated": false,
+      "prompt": "Une couleur est un entier sur 24 bits `0xRRGGBB` (8 bits par composante). Écrivez, avec les opérateurs `>>`, `<<`, `&` et `|` :\n\n- `composantes(c)` : le triplet `(r, g, b)` ;\n- `assembler(r, g, b)` : l'entier couleur ;\n- `en_gris(c)` : la couleur grise dont les trois composantes valent `(r + g + b) // 3`.\n\n```python\n>>> composantes(0xFF8000)\n(255, 128, 0)\n>>> hex(en_gris(0x123456))\n'0x343434'\n```",
+      "starter": "def composantes(c):\n    \"\"\"Triplet (r, g, b) de la couleur c = 0xRRGGBB.\"\"\"\n    return (0, 0, 0)\n\n\ndef assembler(r, g, b):\n    \"\"\"Couleur 0xRRGGBB à partir de ses composantes.\"\"\"\n    return 0\n\n\ndef en_gris(c):\n    \"\"\"Couleur grise de même luminosité moyenne.\"\"\"\n    return 0\n",
+      "solution": "def composantes(c):\n    \"\"\"Triplet (r, g, b) de la couleur c = 0xRRGGBB.\"\"\"\n    return ((c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF)\n\n\ndef assembler(r, g, b):\n    \"\"\"Couleur 0xRRGGBB à partir de ses composantes.\"\"\"\n    return (r << 16) | (g << 8) | b\n\n\ndef en_gris(c):\n    \"\"\"Couleur grise de même luminosité moyenne.\"\"\"\n    r, g, b = composantes(c)\n    m = (r + g + b) // 3\n    return assembler(m, m, m)\n",
+      "explanation": "Le décalage à droite amène la composante voulue sur les 8 bits de poids faible, puis le masque `& 0xFF` (`1111 1111`) efface tout le reste. Pour assembler, on décale chaque composante à sa place et on combine avec un OU.",
+      "tests": [
+        {
+          "name": "composantes",
+          "code": "assert composantes(0xFF8000) == (255, 128, 0)\nassert composantes(0) == (0, 0, 0)\nassert composantes(0xFFFFFF) == (255, 255, 255)\n"
+        },
+        {
+          "name": "assembler",
+          "code": "assert assembler(255, 128, 0) == 0xFF8000\nassert assembler(18, 52, 86) == 0x123456\n"
+        },
+        {
+          "name": "aller-retour",
+          "code": "import random\nrandom.seed(3)\nfor _ in range(200):\n    c = random.randint(0, 0xFFFFFF)\n    assert assembler(*composantes(c)) == c, hex(c)\n"
+        },
+        {
+          "name": "niveaux de gris",
+          "code": "assert en_gris(0xFF8000) == 0x7F7F7F\nassert en_gris(0x123456) == 0x343434\nassert en_gris(0xFFFFFF) == 0xFFFFFF\n"
+        }
+      ]
+    }
+  ]
+}

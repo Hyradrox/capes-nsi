@@ -1,0 +1,170 @@
+{
+  "topicId": "bdd",
+  "questions": [
+    {
+      "id": "bdd-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["modèle relationnel", "clés"],
+      "validated": false,
+      "prompt": "Quelle propriété doit vérifier une **clé primaire** ?",
+      "choices": [
+        { "id": "a", "text": "Elle est unique pour chaque ligne et jamais vide (NULL).", "correct": true },
+        { "id": "b", "text": "Elle est forcément un nombre entier." },
+        { "id": "c", "text": "Elle fait référence à une autre table." },
+        { "id": "d", "text": "Elle est toujours la première colonne de la table." }
+      ],
+      "explanation": "Contrainte d'entité : la clé primaire identifie chaque ligne. Elle peut être un texte (un ISBN) ou composée de plusieurs attributs. Référencer une autre table, c'est le rôle d'une clé étrangère."
+    },
+    {
+      "id": "bdd-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["SQL", "GROUP BY"],
+      "validated": false,
+      "prompt": "Dans une requête avec `GROUP BY`, à quoi sert `HAVING` ?",
+      "choices": [
+        { "id": "a", "text": "À filtrer les lignes avant le regroupement." },
+        { "id": "b", "text": "À filtrer les groupes après le regroupement, par exemple selon un `COUNT`.", "correct": true },
+        { "id": "c", "text": "À trier les résultats." },
+        { "id": "d", "text": "À joindre deux tables." }
+      ],
+      "explanation": "Ordre logique : `FROM` → `WHERE` (lignes) → `GROUP BY` → `HAVING` (groupes) → `SELECT` → `ORDER BY`. Une condition sur un agrégat va donc dans `HAVING`."
+    },
+    {
+      "id": "bdd-q03",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["SQL", "NULL"],
+      "validated": false,
+      "prompt": "Comment sélectionner les emprunts **pas encore rendus** (colonne `date_retour` vide) ?",
+      "choices": [
+        { "id": "a", "text": "`WHERE date_retour = NULL`" },
+        { "id": "b", "text": "`WHERE date_retour IS NULL`", "correct": true },
+        { "id": "c", "text": "`WHERE date_retour = ''`" },
+        { "id": "d", "text": "`WHERE NOT date_retour`" }
+      ],
+      "explanation": "Toute comparaison avec `NULL` par `=` donne « inconnu », jamais vrai : la condition `= NULL` ne sélectionne aucune ligne. On écrit `IS NULL` ou `IS NOT NULL`."
+    },
+    {
+      "id": "bdd-q04",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["SQL", "agrégats"],
+      "validated": false,
+      "prompt": "La table `Emprunt` a 10 lignes, dont 3 avec `date_retour` à `NULL`. Quelles affirmations sont vraies ?",
+      "choices": [
+        { "id": "a", "text": "`SELECT COUNT(*) FROM Emprunt` renvoie 10.", "correct": true },
+        { "id": "b", "text": "`SELECT COUNT(date_retour) FROM Emprunt` renvoie 7.", "correct": true },
+        { "id": "c", "text": "`SELECT COUNT(date_retour) FROM Emprunt` renvoie 10." },
+        { "id": "d", "text": "`SELECT COUNT(*) FROM Emprunt WHERE date_retour IS NULL` renvoie 3.", "correct": true }
+      ],
+      "explanation": "`COUNT(*)` compte les lignes ; `COUNT(colonne)` ne compte que les valeurs non `NULL`."
+    },
+    {
+      "id": "bdd-q05",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["modélisation"],
+      "validated": false,
+      "prompt": "Un adhérent peut emprunter plusieurs livres et un livre peut être emprunté par plusieurs adhérents. Comment traduire cette association dans le modèle relationnel ?",
+      "choices": [
+        { "id": "a", "text": "Une clé étrangère `isbn` dans la table `Adherent`" },
+        { "id": "b", "text": "Une clé étrangère `id_adh` dans la table `Livre`" },
+        { "id": "c", "text": "Une table d'association `Emprunt` contenant deux clés étrangères", "correct": true },
+        { "id": "d", "text": "Une seule table qui fusionne `Adherent` et `Livre`" }
+      ],
+      "explanation": "Une association plusieurs-à-plusieurs (n-n) demande une table intermédiaire. Une simple clé étrangère ne permet qu'un lien vers une seule ligne."
+    },
+    {
+      "id": "bdd-q06",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["algèbre relationnelle"],
+      "validated": false,
+      "prompt": "À quelle requête SQL correspond l'expression `π_ville(σ_nom='Martin'(Adherent))` ?",
+      "choices": [
+        { "id": "a", "text": "`SELECT DISTINCT ville FROM Adherent WHERE nom = 'Martin'`", "correct": true },
+        { "id": "b", "text": "`SELECT nom FROM Adherent WHERE ville = 'Martin'`" },
+        { "id": "c", "text": "`SELECT * FROM Adherent WHERE ville = 'Martin'`" },
+        { "id": "d", "text": "`SELECT DISTINCT ville, nom FROM Adherent`" }
+      ],
+      "explanation": "σ (sélection) filtre les lignes : `WHERE`. π (projection) garde des colonnes : liste du `SELECT`. En algèbre relationnelle, une relation est un ensemble : pas de doublon, d'où `DISTINCT`."
+    },
+    {
+      "id": "bdd-q07",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["SQL", "GROUP BY"],
+      "validated": false,
+      "prompt": "Table `Note(eleve, matiere, note)` : (Ali, NSI, 12), (Ali, Maths, 16), (Bea, NSI, 18), (Bea, Maths, 9), (Cyr, NSI, 7). Que renvoie la requête suivante ?\n\n```sql\nSELECT eleve FROM Note\nGROUP BY eleve\nHAVING AVG(note) >= 12;\n```",
+      "choices": [
+        { "id": "a", "text": "Ali seulement" },
+        { "id": "b", "text": "Ali et Bea", "correct": true },
+        { "id": "c", "text": "Bea seulement" },
+        { "id": "d", "text": "Ali, Bea et Cyr" }
+      ],
+      "explanation": "Moyennes : Ali (12 + 16) / 2 = 14, Bea (18 + 9) / 2 = 13,5, Cyr 7. Seuls Ali et Bea ont une moyenne d'au moins 12."
+    },
+    {
+      "id": "bdd-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["sécurité", "SQL"],
+      "validated": false,
+      "prompt": "Comment éviter l'**injection SQL** quand une requête utilise une valeur saisie par l'utilisateur ?",
+      "choices": [
+        { "id": "a", "text": "En construisant la requête par concaténation de chaînes" },
+        { "id": "b", "text": "En utilisant une requête paramétrée (`?` en sqlite3)", "correct": true },
+        { "id": "c", "text": "En mettant la valeur entre guillemets" },
+        { "id": "d", "text": "En utilisant uniquement des requêtes `SELECT`" }
+      ],
+      "explanation": "Avec une requête paramétrée, le SGBD reçoit le code SQL et les données séparément : une saisie comme `' OR '1'='1` reste une simple chaîne. Les guillemets ajoutés à la main se contournent facilement."
+    },
+    {
+      "id": "bdd-q09",
+      "kind": "single",
+      "difficulty": 3,
+      "tags": ["normalisation"],
+      "validated": false,
+      "prompt": "Table `Livre(#isbn, titre, id_auteur, nom_auteur)`. Quel est le problème ?",
+      "choices": [
+        { "id": "a", "text": "Aucun : la table est en troisième forme normale." },
+        { "id": "b", "text": "`nom_auteur` dépend de `id_auteur`, qui n'est pas la clé : le nom est répété et peut devenir incohérent.", "correct": true },
+        { "id": "c", "text": "`titre` devrait être la clé primaire." },
+        { "id": "d", "text": "La table n'est pas en première forme normale." }
+      ],
+      "explanation": "Dépendance transitive `isbn → id_auteur → nom_auteur` : la table n'est pas en 3NF. Le nom de l'auteur est stocké pour chacun de ses livres (anomalie de mise à jour). On crée une table `Auteur(#id_auteur, nom)`."
+    },
+    {
+      "id": "bdd-q10",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["SQL", "jointure"],
+      "validated": false,
+      "prompt": "Que renvoie `SELECT L.titre FROM Livre L LEFT JOIN Emprunt E ON L.isbn = E.isbn WHERE E.isbn IS NULL;` ?",
+      "choices": [
+        { "id": "a", "text": "Les livres empruntés au moins une fois" },
+        { "id": "b", "text": "Les livres jamais empruntés", "correct": true },
+        { "id": "c", "text": "Les emprunts sans livre" },
+        { "id": "d", "text": "Rien : une jointure ne peut pas produire de `NULL`" }
+      ],
+      "explanation": "La jointure externe gauche garde tous les livres ; pour ceux sans emprunt, les colonnes de `Emprunt` valent `NULL`. Le `WHERE` ne garde que ceux-là."
+    },
+    {
+      "id": "bdd-q11",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["intégrité référentielle"],
+      "validated": false,
+      "prompt": "La table `Emprunt` a une clé étrangère `isbn` qui référence `Livre`. On insère un emprunt avec un `isbn` absent de `Livre`. Que fait le SGBD (contraintes activées) ?",
+      "choices": [
+        { "id": "a", "text": "Il crée automatiquement le livre." },
+        { "id": "b", "text": "Il refuse l'insertion (contrainte d'intégrité référentielle).", "correct": true },
+        { "id": "c", "text": "Il insère la ligne avec un `isbn` vide." },
+        { "id": "d", "text": "Il supprime la table `Emprunt`." }
+      ],
+      "explanation": "Une clé étrangère doit désigner une ligne existante. Remarque : SQLite ne vérifie ces contraintes que si on l'active (`PRAGMA foreign_keys = ON`)."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "topicId": "prog",
+  "questions": [
+    {
+      "id": "prog-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["python", "mutabilité"],
+      "validated": false,
+      "prompt": "Qu'affiche ce code ?\n\n```python\na = [1, 2]\nb = a\nb.append(3)\nprint(a)\n```",
+      "choices": [
+        { "id": "a", "text": "`[1, 2]`" },
+        { "id": "b", "text": "`[1, 2, 3]`", "correct": true },
+        { "id": "c", "text": "`[3]`" },
+        { "id": "d", "text": "Une erreur" }
+      ],
+      "explanation": "`b = a` ne copie pas la liste : `a` et `b` désignent le même objet (alias). Pour une copie : `b = a[:]` ou `b = list(a)`."
+    },
+    {
+      "id": "prog-q02",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["python", "mutabilité"],
+      "validated": false,
+      "prompt": "Que contient `g` après ces instructions ?\n\n```python\ng = [[0] * 2] * 2\ng[0][0] = 1\n```",
+      "choices": [
+        { "id": "a", "text": "`[[1, 0], [0, 0]]`" },
+        { "id": "b", "text": "`[[1, 0], [1, 0]]`", "correct": true },
+        { "id": "c", "text": "`[[1, 1], [0, 0]]`" },
+        { "id": "d", "text": "`[[1, 1], [1, 1]]`" }
+      ],
+      "explanation": "`[ligne] * 2` répète la **référence** à la même liste `ligne`. Les deux lignes sont le même objet. Correct : `g = [[0] * 2 for _ in range(2)]`."
+    },
+    {
+      "id": "prog-q03",
+      "kind": "single",
+      "difficulty": 3,
+      "tags": ["python", "fonctions"],
+      "validated": false,
+      "prompt": "Qu'affiche ce code ?\n\n```python\ndef ajoute(x, l=[]):\n    l.append(x)\n    return l\n\najoute(1)\nprint(ajoute(2))\n```",
+      "choices": [
+        { "id": "a", "text": "`[2]`" },
+        { "id": "b", "text": "`[1, 2]`", "correct": true },
+        { "id": "c", "text": "`[1]`" },
+        { "id": "d", "text": "Une erreur" }
+      ],
+      "explanation": "La valeur par défaut `[]` est créée **une seule fois**, quand la fonction est définie. Les appels successifs sans second argument partagent cette même liste. Utilisez `l=None` puis `if l is None: l = []`."
+    },
+    {
+      "id": "prog-q04",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["récursivité"],
+      "validated": false,
+      "prompt": "Que se passe-t-il à l'appel `f(3)` ?\n\n```python\ndef f(n):\n    return n * f(n - 1)\n```",
+      "choices": [
+        { "id": "a", "text": "Il renvoie 6." },
+        { "id": "b", "text": "Il renvoie 0." },
+        { "id": "c", "text": "Il lève une `RecursionError` : il manque un cas de base.", "correct": true },
+        { "id": "d", "text": "Il boucle indéfiniment sans jamais s'arrêter." }
+      ],
+      "explanation": "Sans cas de base (par exemple `if n == 0: return 1`), les appels s'enchaînent avec `n = 2, 1, 0, −1, …`. La pile d'appels déborde et Python lève `RecursionError` (limite d'environ 1000 appels)."
+    },
+    {
+      "id": "prog-q05",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["POO", "Java"],
+      "validated": false,
+      "prompt": "Quelles affirmations sont vraies ?",
+      "choices": [
+        { "id": "a", "text": "Surcharger une méthode, c'est définir plusieurs méthodes de même nom avec des paramètres différents.", "correct": true },
+        { "id": "b", "text": "Redéfinir une méthode, c'est la réécrire dans une sous-classe avec la même signature.", "correct": true },
+        { "id": "c", "text": "Python permet nativement de surcharger une méthode selon le nombre de paramètres." },
+        { "id": "d", "text": "En Java, un attribut `private` est directement accessible depuis une sous-classe." }
+      ],
+      "explanation": "En Python, une seconde définition de même nom écrase la première : pas de surcharge native (on utilise des valeurs par défaut). En Java, `private` limite l'accès à la classe elle-même ; `protected` l'ouvre aux sous-classes."
+    },
+    {
+      "id": "prog-q06",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["POO", "UML"],
+      "validated": false,
+      "prompt": "Une `Maison` est faite de `Piece` qui n'existent pas sans elle : détruire la maison détruit ses pièces. Quel lien UML utiliser ?",
+      "choices": [
+        { "id": "a", "text": "Héritage" },
+        { "id": "b", "text": "Agrégation (losange vide)" },
+        { "id": "c", "text": "Composition (losange plein)", "correct": true },
+        { "id": "d", "text": "Interface" }
+      ],
+      "explanation": "Composition : les parties ont le même cycle de vie que le tout. Agrégation : les parties peuvent exister sans le tout (des élèves dans une classe). Une pièce n'**est** pas une maison : pas d'héritage."
+    },
+    {
+      "id": "prog-q07",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["Java", "typage"],
+      "validated": false,
+      "prompt": "Laquelle de ces lignes Java **ne compile pas** ?",
+      "choices": [
+        { "id": "a", "text": "`int x = 3;`" },
+        { "id": "b", "text": "`double d = 3;`" },
+        { "id": "c", "text": "`String s = \"3\";`" },
+        { "id": "d", "text": "`int x = \"3\";`", "correct": true }
+      ],
+      "explanation": "Java est typé statiquement : une chaîne ne peut pas être affectée à un `int` (erreur de compilation). `double d = 3;` est accepté : l'entier est converti automatiquement en `double` (élargissement)."
+    },
+    {
+      "id": "prog-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["tests"],
+      "validated": false,
+      "prompt": "Pour tester une fonction `maximum(t)`, lequel de ces cas est un **cas limite** ?",
+      "choices": [
+        { "id": "a", "text": "`t = [3, 9, 4, 1]`" },
+        { "id": "b", "text": "`t = [7]`", "correct": true },
+        { "id": "c", "text": "`t = [5, 2, 8, 6]`" },
+        { "id": "d", "text": "`t = [10, 20, 15]`" }
+      ],
+      "explanation": "Un tableau à un seul élément est à la frontière du domaine (la boucle de comparaison ne fait aucun tour). Les autres sont des cas nominaux. On ajoute aussi le tableau vide (doit-il lever une erreur ?) et les égalités."
+    },
+    {
+      "id": "prog-q09",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["python", "fonctions"],
+      "validated": false,
+      "prompt": "Après ce code, que vaut `y` ?\n\n```python\ndef double(x):\n    print(x * 2)\n\ny = double(3)\n```",
+      "choices": [
+        { "id": "a", "text": "`6`" },
+        { "id": "b", "text": "`\"6\"`" },
+        { "id": "c", "text": "`None`", "correct": true },
+        { "id": "d", "text": "`3`" }
+      ],
+      "explanation": "La fonction **affiche** 6 mais ne **renvoie** rien : sans `return`, elle renvoie `None`. Confondre `print` et `return` est une erreur très fréquente chez les élèves."
+    },
+    {
+      "id": "prog-q10",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["POO", "python"],
+      "validated": false,
+      "prompt": "Quelle méthode spéciale Python est appelée par `print(objet)` pour obtenir le texte à afficher ?",
+      "choices": [
+        { "id": "a", "text": "`__init__`" },
+        { "id": "b", "text": "`__str__`", "correct": true },
+        { "id": "c", "text": "`__eq__`" },
+        { "id": "d", "text": "`__len__`" }
+      ],
+      "explanation": "`print` appelle `str(objet)`, qui appelle `__str__` (et `__repr__` si `__str__` n'est pas défini). `__init__` construit l'objet, `__eq__` définit `==`, `__len__` définit `len()`."
+    },
+    {
+      "id": "prog-q11",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["python", "portée"],
+      "validated": false,
+      "prompt": "Qu'affiche ce code ?\n\n```python\nx = 5\ndef f():\n    x = 10\nf()\nprint(x)\n```",
+      "choices": [
+        { "id": "a", "text": "`5`", "correct": true },
+        { "id": "b", "text": "`10`" },
+        { "id": "c", "text": "`None`" },
+        { "id": "d", "text": "Une erreur" }
+      ],
+      "explanation": "L'affectation `x = 10` dans `f` crée une variable **locale**. La variable globale `x` n'est pas modifiée. Il faudrait `global x` dans `f`, ce qu'on évite en général."
+    }
+  ]
+}

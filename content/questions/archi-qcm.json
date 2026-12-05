@@ -1,0 +1,185 @@
+{
+  "topicId": "archi",
+  "questions": [
+    {
+      "id": "archi-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["von Neumann"],
+      "validated": false,
+      "prompt": "Quelle caractéristique définit l'architecture de **von Neumann** ?",
+      "choices": [
+        { "id": "a", "text": "Le programme et les données sont rangés dans la même mémoire.", "correct": true },
+        { "id": "b", "text": "Le processeur possède plusieurs cœurs." },
+        { "id": "c", "text": "Les instructions et les données ont des mémoires séparées." },
+        { "id": "d", "text": "La mémoire est uniquement non volatile." }
+      ],
+      "explanation": "C'est le principe du programme enregistré. Des mémoires séparées pour instructions et données caractérisent l'architecture Harvard."
+    },
+    {
+      "id": "archi-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["processeur", "registres"],
+      "validated": false,
+      "prompt": "Que contient le **compteur de programme** (ou compteur ordinal) ?",
+      "choices": [
+        { "id": "a", "text": "Le nombre d'instructions déjà exécutées" },
+        { "id": "b", "text": "L'adresse de la prochaine instruction à exécuter", "correct": true },
+        { "id": "c", "text": "Le résultat du dernier calcul" },
+        { "id": "d", "text": "Le nombre de programmes en cours" }
+      ],
+      "explanation": "Il est incrémenté après chaque chargement d'instruction, et modifié par les instructions de saut. Le résultat d'un calcul est rangé dans un registre de données."
+    },
+    {
+      "id": "archi-q03",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["logique", "circuits"],
+      "validated": false,
+      "prompt": "Quelle porte logique est **universelle** (elle suffit à construire toutes les autres) ?",
+      "choices": [
+        { "id": "a", "text": "ET" },
+        { "id": "b", "text": "OU" },
+        { "id": "c", "text": "OU exclusif" },
+        { "id": "d", "text": "NON-ET (NAND)", "correct": true }
+      ],
+      "explanation": "NON a = a NAND a ; a ET b = NON(a NAND b) ; a OU b = (NON a) NAND (NON b). La porte NON-OU (NOR) est aussi universelle."
+    },
+    {
+      "id": "archi-q04",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["circuits", "additionneur"],
+      "validated": false,
+      "prompt": "Dans un **demi-additionneur** de deux bits `a` et `b`, comment calcule-t-on la somme `S` et la retenue `C` ?",
+      "choices": [
+        { "id": "a", "text": "`S = a ET b`, `C = a OU b`" },
+        { "id": "b", "text": "`S = a XOR b`, `C = a ET b`", "correct": true },
+        { "id": "c", "text": "`S = a OU b`, `C = a XOR b`" },
+        { "id": "d", "text": "`S = NON a`, `C = NON b`" }
+      ],
+      "explanation": "1 + 1 = 10 en binaire : somme 0, retenue 1. La somme vaut 1 quand un seul des bits vaut 1 (XOR) ; la retenue vaut 1 quand les deux valent 1 (ET)."
+    },
+    {
+      "id": "archi-q05",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["shell", "droits"],
+      "validated": false,
+      "prompt": "Quels droits donne la commande `chmod 640 notes.txt` ?",
+      "choices": [
+        { "id": "a", "text": "`rw-r-----`", "correct": true },
+        { "id": "b", "text": "`rwxr-----`" },
+        { "id": "c", "text": "`rw-rw----`" },
+        { "id": "d", "text": "`r--rw----`" }
+      ],
+      "explanation": "6 = 4 + 2 = lecture et écriture pour le propriétaire ; 4 = lecture pour le groupe ; 0 = rien pour les autres."
+    },
+    {
+      "id": "archi-q06",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["shell"],
+      "validated": false,
+      "prompt": "Quelle commande affiche les lignes du fichier `serveur.log` qui contiennent le mot `ERREUR` ?",
+      "choices": [
+        { "id": "a", "text": "`find ERREUR serveur.log`" },
+        { "id": "b", "text": "`grep ERREUR serveur.log`", "correct": true },
+        { "id": "c", "text": "`cat ERREUR > serveur.log`" },
+        { "id": "d", "text": "`ls ERREUR serveur.log`" }
+      ],
+      "explanation": "`grep motif fichier` filtre les lignes. Attention : `cat ERREUR > serveur.log` tenterait d'afficher un fichier nommé ERREUR et **écraserait** serveur.log."
+    },
+    {
+      "id": "archi-q07",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["réseau", "IP"],
+      "validated": false,
+      "prompt": "Quelle est l'adresse du réseau auquel appartient la machine `10.0.5.200/24` ?",
+      "choices": [
+        { "id": "a", "text": "`10.0.0.0`" },
+        { "id": "b", "text": "`10.0.5.0`", "correct": true },
+        { "id": "c", "text": "`10.0.5.255`" },
+        { "id": "d", "text": "`10.0.5.128`" }
+      ],
+      "explanation": "`/24` : les 24 premiers bits (les trois premiers octets) désignent le réseau. Adresse ET masque `255.255.255.0` donne `10.0.5.0`. `10.0.5.255` est l'adresse de diffusion."
+    },
+    {
+      "id": "archi-q08",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["réseau", "transport"],
+      "validated": false,
+      "prompt": "Quelles affirmations sur la couche transport sont vraies ?",
+      "choices": [
+        { "id": "a", "text": "TCP remet les données dans l'ordre d'émission.", "correct": true },
+        { "id": "b", "text": "UDP établit une connexion avant d'envoyer des données." },
+        { "id": "c", "text": "Le DNS utilise le plus souvent UDP.", "correct": true },
+        { "id": "d", "text": "TCP utilise des accusés de réception et retransmet les segments perdus.", "correct": true }
+      ],
+      "explanation": "TCP est orienté connexion et fiable (accusés, retransmission, ordre). UDP est sans connexion et sans garantie, mais léger : adapté aux requêtes DNS courtes et au temps réel."
+    },
+    {
+      "id": "archi-q09",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["routage"],
+      "validated": false,
+      "prompt": "Quelle métrique utilise le protocole de routage **RIP** ?",
+      "choices": [
+        { "id": "a", "text": "Le nombre de sauts (routeurs traversés)", "correct": true },
+        { "id": "b", "text": "Le débit des liaisons" },
+        { "id": "c", "text": "La distance géographique" },
+        { "id": "d", "text": "Le temps de réponse mesuré" }
+      ],
+      "explanation": "RIP compte les sauts (au plus 15). OSPF, lui, attribue à chaque lien un coût lié au débit et calcule les plus courts chemins avec Dijkstra."
+    },
+    {
+      "id": "archi-q10",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["processus", "interblocage"],
+      "validated": false,
+      "prompt": "Lesquelles font partie des conditions nécessaires à un **interblocage** ?",
+      "choices": [
+        { "id": "a", "text": "Exclusion mutuelle sur les ressources", "correct": true },
+        { "id": "b", "text": "Attente circulaire", "correct": true },
+        { "id": "c", "text": "Ordonnancement par tourniquet" },
+        { "id": "d", "text": "Pas de réquisition (on ne peut pas retirer une ressource à un processus)", "correct": true }
+      ],
+      "explanation": "Les quatre conditions (Coffman) : exclusion mutuelle, détention et attente, pas de réquisition, attente circulaire. La politique d'ordonnancement n'en fait pas partie."
+    },
+    {
+      "id": "archi-q11",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["processus"],
+      "validated": false,
+      "prompt": "Un processus attend la fin d'une lecture sur le disque. Dans quel état est-il ?",
+      "choices": [
+        { "id": "a", "text": "Prêt" },
+        { "id": "b", "text": "Élu" },
+        { "id": "c", "text": "Bloqué", "correct": true },
+        { "id": "d", "text": "Terminé" }
+      ],
+      "explanation": "Un processus bloqué attend un événement (fin d'entrée-sortie, ressource libérée). Une fois l'événement arrivé, il redevient prêt, puis l'ordonnanceur peut l'élire."
+    },
+    {
+      "id": "archi-q12",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["assembleur"],
+      "validated": false,
+      "prompt": "Avec les instructions de la leçon, que contient `R1` après ce programme ?\n\n```asm\nMOV R0, #5\nADD R0, R0, #3\nSUB R1, R0, #2\nHALT\n```",
+      "choices": [
+        { "id": "a", "text": "3" },
+        { "id": "b", "text": "6", "correct": true },
+        { "id": "c", "text": "8" },
+        { "id": "d", "text": "10" }
+      ],
+      "explanation": "R0 reçoit 5, puis R0 = 5 + 3 = 8, puis R1 = 8 − 2 = 6."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ecrit1-blanc-1",
+  "title": "Écrit 1 blanc n° 1 : relevés météo, antennes et club d'escalade",
+  "kind": "ecrit1",
+  "durationMin": 240,
+  "phases": [
+    {
+      "label": "Épreuve écrite",
+      "min": 240
+    }
+  ],
+  "validated": false,
+  "intro": "**Sujet original** construit sur le modèle de la session 2026 (trois exercices indépendants). Durée : 4 heures. Barème indicatif sur 20.\n\nLe langage de programmation est Python. Les réponses doivent être justifiées : le jury attend des explications claires, et sait valoriser une réponse partielle bien argumentée.\n\n- Exercice 1 : chaînes de caractères, dictionnaires, complexité (7 points)\n- Exercice 2 : arbre de décision, récursivité, programmation dynamique (7 points)\n- Exercice 3 : bases de données et SQL (6 points)",
+  "parts": [
+    {
+      "id": "ex1",
+      "title": "Exercice 1 : relevés d'une station météo",
+      "intro": "\nUne station météo enregistre une mesure par heure sous la forme d'une ligne de texte `date;heure;température;pluie`, par exemple :\n\n```text\n2026-12-01;06:00;-1.5;0.0\n2026-12-01;07:00;-0.8;0.2\n```\n\nLes données sont lues dans une liste `lignes` de chaînes de caractères. On note `n` le nombre de lignes.\n",
+      "questions": [
+        {
+          "id": "q1-1",
+          "points": 1,
+          "prompt": "Écrire une fonction `analyser_ligne(ligne)` qui renvoie le tuple `(date, heure, temperature, pluie)`, où `date` et `heure` sont des chaînes et les deux autres des flottants.",
+          "corrige": "```python\ndef analyser_ligne(ligne):\n    date, heure, t, p = ligne.strip().split(\";\")\n    return (date, heure, float(t), float(p))\n```\n\nBarème : découpage correct (0,5) ; conversions en flottants (0,5). Accepter l'absence de `strip()` si le candidat suppose des lignes sans retour à la ligne."
+        },
+        {
+          "id": "q1-2",
+          "points": 1.5,
+          "prompt": "Écrire une fonction `temperatures_par_jour(lignes)` qui renvoie un dictionnaire associant à chaque date la liste des températures relevées ce jour-là.",
+          "corrige": "```python\ndef temperatures_par_jour(lignes):\n    res = {}\n    for ligne in lignes:\n        date, _, t, _ = analyser_ligne(ligne)\n        if date not in res:\n            res[date] = []\n        res[date].append(t)\n    return res\n```\n\nBarème : parcours (0,5) ; création de la clé si absente (0,5) ; ajout à la liste (0,5). Erreur fréquente : écraser la liste à chaque ligne (`res[date] = [t]`), ou confondre clés et valeurs."
+        },
+        {
+          "id": "q1-3",
+          "points": 1.5,
+          "prompt": "Écrire une fonction `amplitude_max(lignes)` qui renvoie le couple `(date, amplitude)` du jour où l'écart entre la température maximale et la température minimale est le plus grand. On suppose `lignes` non vide.",
+          "corrige": "```python\ndef amplitude_max(lignes):\n    jours = temperatures_par_jour(lignes)\n    meilleure = None\n    for date, temps in jours.items():\n        a = max(temps) - min(temps)\n        if meilleure is None or a > meilleure[1]:\n            meilleure = (date, a)\n    return meilleure\n```\n\nBarème : réutilisation de la question précédente (0,5) ; calcul de l'amplitude (0,5) ; recherche du maximum (0,5)."
+        },
+        {
+          "id": "q1-4",
+          "points": 1,
+          "prompt": "Déterminer, en la justifiant, la complexité de `amplitude_max` en fonction de `n`.",
+          "corrige": "`temperatures_par_jour` fait un tour par ligne, chaque tour en temps constant (en moyenne, pour l'accès au dictionnaire) : O(n). Ensuite, pour chaque date, `max` et `min` parcourent la liste de ses températures ; la somme des longueurs de toutes ces listes vaut `n`. Total : **O(n)**, linéaire.\n\nBarème : résultat (0,5) ; justification par la somme des tailles des listes (0,5)."
+        },
+        {
+          "id": "q1-5",
+          "points": 1,
+          "prompt": "Un collègue propose, pour chaque ligne, de calculer le minimum et le maximum des températures de sa date avec une liste en compréhension parcourant toutes les lignes. Quelle est la complexité de cette méthode ? Comparer.",
+          "corrige": "Pour chacune des `n` lignes, on parcourt les `n` lignes : **O(n²)**. Pour un an de relevés horaires (`n` ≈ 8 760), cela fait environ 77 millions d'opérations, contre environ 9 000 : la méthode avec dictionnaire est bien meilleure. Le défaut vient du recalcul répété des mêmes informations.\n\nBarème : complexité (0,5) ; comparaison argumentée (0,5)."
+        },
+        {
+          "id": "q1-6",
+          "points": 1,
+          "prompt": "Donner un avantage et un inconvénient d'un dictionnaire indexé par date par rapport à une simple liste de tuples, pour cette application.",
+          "corrige": "Avantage : accès aux mesures d'un jour donné en temps constant en moyenne, sans parcourir toutes les données ; regroupement naturel par jour.\nInconvénients possibles : mémoire supplémentaire (structure de hachage), construction préalable nécessaire, pas d'ordre « mathématique » des clés garanti par la structure elle-même (en Python, l'ordre est celui d'insertion), clé unique par date (il faut une liste de valeurs).\n\nBarème : 0,5 par élément pertinent et justifié. Le rapport 2026 souligne que ces questions « avantages et inconvénients » sont souvent mal traitées."
+        }
+      ]
+    },
+    {
+      "id": "ex2",
+      "title": "Exercice 2 : placer des antennes le long d'une route",
+      "intro": "\nUne route comporte `n` emplacements numérotés de 0 à `n − 1`. Placer une antenne à l'emplacement `i` rapporte une couverture `v[i]` (un entier positif). Deux antennes ne peuvent pas être placées sur des emplacements **voisins** (`i` et `i + 1`), à cause des interférences. On cherche la couverture totale maximale.\n\nExemple : `v = [3, 2, 5, 10, 7]`.\n",
+      "questions": [
+        {
+          "id": "q2-1",
+          "points": 1,
+          "prompt": "Pour `v = [3, 2, 5, 10, 7]`, donner une meilleure solution (emplacements choisis) et sa couverture. Justifier brièvement.",
+          "corrige": "Emplacements {0, 2, 4} : 3 + 5 + 7 = **15**. Autres candidats : {0, 3} = 13, {1, 3} = 12, {1, 4} = 9, {2, 4} = 12. Aucune autre combinaison sans voisins ne dépasse 15.\n\nBarème : solution (0,5) ; justification par comparaison des candidats (0,5)."
+        },
+        {
+          "id": "q2-2",
+          "points": 1.5,
+          "prompt": "On construit un **arbre de décision** : au niveau `i`, on choisit « antenne » ou « pas d'antenne » en `i`.\na) Combien de feuilles a l'arbre complet pour `n` emplacements, sans tenir compte de la contrainte ?\nb) Dessiner l'arbre pour `n = 3` en élaguant les branches qui violent la contrainte. Combien de configurations valides ?",
+          "corrige": "a) Chaque niveau double le nombre de branches : **2ⁿ** feuilles.\n\nb) Configurations valides pour `n = 3` : {}, {0}, {1}, {2}, {0, 2}, soit **5**. On élague dès que deux choix « antenne » sont consécutifs : on n'explore pas les sous-arbres correspondants.\n\nBarème : a) 0,5 ; b) arbre correct 0,5, dénombrement 0,5. Le jury attend un schéma soigné et lisible."
+        },
+        {
+          "id": "q2-3",
+          "points": 1.5,
+          "prompt": "Compléter la fonction récursive suivante, qui renvoie la meilleure couverture obtenable avec les emplacements `i` à `n − 1` :\n\n```python\ndef meilleure(v, i):\n    if i >= len(v):\n        return ...\n    sans = meilleure(v, ...)\n    avec = v[i] + meilleure(v, ...)\n    return max(sans, avec)\n```\n\nL'appel principal est `meilleure(v, 0)`. Justifier la terminaison.",
+          "corrige": "```python\ndef meilleure(v, i):\n    if i >= len(v):\n        return 0\n    sans = meilleure(v, i + 1)\n    avec = v[i] + meilleure(v, i + 2)\n    return max(sans, avec)\n```\n\nSi l'on place une antenne en `i`, l'emplacement `i + 1` est interdit : on reprend en `i + 2`. Terminaison : la quantité `len(v) − i` est un entier qui diminue strictement à chaque appel ; quand elle devient négative ou nulle, on atteint le cas de base.\n\nBarème : trois trous (0,25 chacun) ; terminaison (0,75)."
+        },
+        {
+          "id": "q2-4",
+          "points": 1,
+          "prompt": "Quelle est la complexité de `meilleure(v, 0)` ? Expliquer d'où vient ce coût.",
+          "corrige": "Le coût vérifie `T(n) = T(n − 1) + T(n − 2) + c` : il croît comme la suite de Fibonacci, donc **exponentiellement** (environ 1,618ⁿ). La cause : les mêmes sous-problèmes `meilleure(v, k)` sont recalculés de très nombreuses fois.\n\nBarème : équation ou raisonnement (0,5) ; conclusion et cause (0,5)."
+        },
+        {
+          "id": "q2-5",
+          "points": 1,
+          "prompt": "On propose un algorithme **glouton** : choisir l'emplacement de plus grande couverture encore disponible, interdire ses voisins, recommencer. Montrer par un contre-exemple qu'il n'est pas optimal.",
+          "corrige": "`v = [5, 6, 5]` : le glouton choisit 6 (emplacement 1) et interdit 0 et 2 : total 6. L'optimum est {0, 2} : 10.\n\nSur l'exemple de l'énoncé, le glouton choisit 10 (emplacement 3), puis 3 (emplacement 0) : 13 < 15.\n\nBarème : contre-exemple correct (0,5) ; calcul des deux valeurs (0,5)."
+        },
+        {
+          "id": "q2-6",
+          "points": 1,
+          "prompt": "Écrire une fonction itérative `meilleure_dyn(v)` de complexité linéaire, par programmation dynamique. Préciser ce que représente chaque case du tableau utilisé.",
+          "corrige": "`f[i]` = meilleure couverture avec les emplacements 0 à `i − 1` (les `i` premiers).\n\n```python\ndef meilleure_dyn(v):\n    n = len(v)\n    f = [0] * (n + 1)\n    for i in range(1, n + 1):\n        prendre = v[i - 1] + (f[i - 2] if i >= 2 else 0)\n        f[i] = max(f[i - 1], prendre)\n    return f[n]\n```\n\nRelation : `f[i] = max(f[i − 1], v[i − 1] + f[i − 2])`. Une boucle de `n` tours en temps constant : O(n). (On peut même ne garder que deux variables.)\n\nBarème : sens des cases (0,25) ; relation (0,25) ; code correct (0,5)."
+        }
+      ]
+    },
+    {
+      "id": "ex3",
+      "title": "Exercice 3 : base de données d'un club d'escalade",
+      "intro": "\nLe club utilise le schéma relationnel suivant (clés primaires précédées de `#`, clés étrangères suivies de `→`) :\n\n```text\nGrimpeur(#id_g, nom, prenom, annee_naissance)\nVoie(#id_v, nom, cotation, secteur)\nAscension(#id_g → Grimpeur, #id_v → Voie, #date_asc, style)\n```\n\nL'attribut `style` vaut `'à vue'`, `'flash'` ou `'après travail'`.\n",
+      "questions": [
+        {
+          "id": "q3-1",
+          "points": 1,
+          "prompt": "Pourquoi la clé primaire de `Ascension` est-elle composée de trois attributs ? Que garantissent les clés étrangères ?",
+          "corrige": "Un grimpeur peut gravir plusieurs voies, et la même voie plusieurs fois à des dates différentes : ni `id_g`, ni `(id_g, id_v)` ne suffisent à identifier une ascension. Le triplet `(id_g, id_v, date_asc)` l'identifie (une ascension d'une voie par jour au plus, hypothèse du schéma).\nLes clés étrangères garantissent l'**intégrité référentielle** : une ascension concerne toujours un grimpeur et une voie existants.\n\nBarème : 0,5 + 0,5."
+        },
+        {
+          "id": "q3-2",
+          "points": 0.5,
+          "prompt": "Écrire une requête SQL donnant le nom des voies du secteur `'Falaise Nord'`, par ordre alphabétique.",
+          "corrige": "```sql\nSELECT nom FROM Voie\nWHERE secteur = 'Falaise Nord'\nORDER BY nom;\n```"
+        },
+        {
+          "id": "q3-3",
+          "points": 1,
+          "prompt": "Écrire une requête SQL donnant le nom et le prénom des grimpeurs ayant gravi la voie nommée `'La Dalle Grise'` (sans doublon).",
+          "corrige": "```sql\nSELECT DISTINCT G.nom, G.prenom\nFROM Grimpeur AS G\nJOIN Ascension AS A ON A.id_g = G.id_g\nJOIN Voie AS V ON V.id_v = A.id_v\nWHERE V.nom = 'La Dalle Grise';\n```\n\nBarème : deux jointures correctes (0,5) ; condition et `DISTINCT` (0,5). Attention à l'ambiguïté de `nom`, présent dans deux tables : il faut préfixer."
+        },
+        {
+          "id": "q3-4",
+          "points": 1,
+          "prompt": "Écrire une requête SQL donnant, pour chaque grimpeur ayant au moins une ascension, son nom, son prénom et son nombre d'ascensions, du plus grand nombre au plus petit.",
+          "corrige": "```sql\nSELECT G.nom, G.prenom, COUNT(*) AS nb\nFROM Grimpeur AS G\nJOIN Ascension AS A ON A.id_g = G.id_g\nGROUP BY G.id_g, G.nom, G.prenom\nORDER BY nb DESC;\n```\n\nBarème : jointure (0,25) ; `GROUP BY` sur l'identifiant (0,5) ; tri (0,25)."
+        },
+        {
+          "id": "q3-5",
+          "points": 1,
+          "prompt": "Écrire une requête SQL donnant le nom et le prénom des grimpeurs qui n'ont **jamais** réalisé d'ascension `'à vue'`.",
+          "corrige": "```sql\nSELECT nom, prenom FROM Grimpeur\nWHERE id_g NOT IN (\n    SELECT id_g FROM Ascension WHERE style = 'à vue'\n);\n```\n\nVariante avec `NOT EXISTS`. Erreur classique : `WHERE style <> 'à vue'` après jointure, qui renvoie les grimpeurs ayant **au moins une** ascension d'un autre style.\n\nBarème : sous-requête correcte (0,5) ; négation au bon niveau (0,5)."
+        },
+        {
+          "id": "q3-6",
+          "points": 1,
+          "prompt": "Exprimer la requête de la question 3.3 en **algèbre relationnelle**.",
+          "corrige": "`π_{nom, prenom}( Grimpeur ⋈ Ascension ⋈ ρ_{nom → nom_voie}(σ_{nom = 'La Dalle Grise'}(Voie)) )`\n\nOn sélectionne d'abord la voie, on renomme son attribut `nom` pour éviter la confusion avec celui de `Grimpeur`, on joint sur les attributs communs (`id_g`, puis `id_v`), puis on projette. Accepter des jointures avec conditions explicites.\n\nBarème : sélection (0,25) ; jointures (0,5) ; projection (0,25)."
+        },
+        {
+          "id": "q3-7",
+          "points": 0.5,
+          "prompt": "Le club veut enregistrer, pour chaque ascension, le ou les grimpeurs qui ont assuré. Proposer une modification du schéma.",
+          "corrige": "Ajouter une table d'association :\n\n```text\nAssurage(#id_g, #id_v, #date_asc, #id_assureur → Grimpeur)\n```\n\navec `(id_g, id_v, date_asc)` clé étrangère vers `Ascension`. Une colonne unique dans `Ascension` ne permettrait qu'un seul assureur."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "topicId": "web",
+  "questions": [
+    {
+      "id": "web-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["HTTP"],
+      "validated": false,
+      "prompt": "Que signifie le code de réponse HTTP **404** ?",
+      "choices": [
+        { "id": "a", "text": "La requête a réussi." },
+        { "id": "b", "text": "La ressource demandée est introuvable.", "correct": true },
+        { "id": "c", "text": "Le serveur a rencontré une erreur interne." },
+        { "id": "d", "text": "La ressource a été déplacée définitivement." }
+      ],
+      "explanation": "Codes 2xx : succès (200). 3xx : redirection (301). 4xx : erreur du client (403 interdit, 404 introuvable). 5xx : erreur du serveur (500)."
+    },
+    {
+      "id": "web-q02",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["HTTP", "formulaires"],
+      "validated": false,
+      "prompt": "Quelles affirmations sur les méthodes **GET** et **POST** sont vraies ?",
+      "choices": [
+        { "id": "a", "text": "Avec GET, les paramètres apparaissent dans l'URL.", "correct": true },
+        { "id": "b", "text": "POST chiffre automatiquement les données envoyées." },
+        { "id": "c", "text": "Avec POST, les paramètres sont dans le corps de la requête.", "correct": true },
+        { "id": "d", "text": "GET convient à une recherche, qu'on peut mettre en favori.", "correct": true }
+      ],
+      "explanation": "POST cache les paramètres de l'URL, mais ne les chiffre pas : seul HTTPS (TLS) chiffre les échanges."
+    },
+    {
+      "id": "web-q03",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["HTTP", "cookies"],
+      "validated": false,
+      "prompt": "HTTP est un protocole **sans état**. Que permet alors un **cookie** ?",
+      "choices": [
+        { "id": "a", "text": "De chiffrer la connexion" },
+        { "id": "b", "text": "De faire reconnaître le navigateur d'une requête à l'autre (session, préférences)", "correct": true },
+        { "id": "c", "text": "D'accélérer le téléchargement des images" },
+        { "id": "d", "text": "De traduire un nom de domaine en adresse IP" }
+      ],
+      "explanation": "Le serveur envoie un cookie, que le navigateur renvoie à chaque requête vers ce site. Le serveur relie ainsi les requêtes successives d'un même utilisateur."
+    },
+    {
+      "id": "web-q04",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["DNS"],
+      "validated": false,
+      "prompt": "Quel est le rôle du **DNS** ?",
+      "choices": [
+        { "id": "a", "text": "Traduire un nom de domaine en adresse IP", "correct": true },
+        { "id": "b", "text": "Afficher la page HTML" },
+        { "id": "c", "text": "Chiffrer les mots de passe" },
+        { "id": "d", "text": "Attribuer une adresse MAC aux machines" }
+      ],
+      "explanation": "Avant de contacter `www.exemple.fr`, le navigateur demande son adresse IP à un serveur DNS."
+    },
+    {
+      "id": "web-q05",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["XML"],
+      "validated": false,
+      "prompt": "Quelle est la différence entre un document XML **bien formé** et un document XML **valide** ?",
+      "choices": [
+        { "id": "a", "text": "Aucune, ce sont deux mots pour la même chose." },
+        { "id": "b", "text": "Bien formé : il respecte la syntaxe XML ; valide : il respecte en plus un schéma (DTD, XSD).", "correct": true },
+        { "id": "c", "text": "Valide : il respecte la syntaxe ; bien formé : il est joliment indenté." },
+        { "id": "d", "text": "Un document valide ne peut contenir que des balises HTML." }
+      ],
+      "explanation": "Tout document valide est bien formé ; l'inverse est faux. La syntaxe exige notamment une racine unique et des balises correctement fermées et imbriquées."
+    },
+    {
+      "id": "web-q06",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["CSS", "spécificité"],
+      "validated": false,
+      "prompt": "Élément : `<p id=\"titre\" class=\"important\">`. Règles : `p { color: red; }`, `.important { color: green; }`, `#titre { color: blue; }`. Quelle couleur s'applique ?",
+      "choices": [
+        { "id": "a", "text": "Rouge" },
+        { "id": "b", "text": "Vert" },
+        { "id": "c", "text": "Bleu", "correct": true },
+        { "id": "d", "text": "Celle de la dernière règle écrite dans le fichier, quelle qu'elle soit" }
+      ],
+      "explanation": "Spécificité : un sélecteur d'identifiant l'emporte sur une classe, qui l'emporte sur un nom de balise. L'ordre d'écriture ne départage que des règles de même spécificité."
+    },
+    {
+      "id": "web-q07",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["JavaScript", "sécurité"],
+      "validated": false,
+      "prompt": "Pour afficher dans la page un texte saisi par un utilisateur, pourquoi préférer `element.textContent = saisie` à `element.innerHTML = saisie` ?",
+      "choices": [
+        { "id": "a", "text": "`textContent` est plus rapide à taper." },
+        { "id": "b", "text": "`textContent` insère du texte brut : une balise `<script>` saisie ne sera pas interprétée.", "correct": true },
+        { "id": "c", "text": "`innerHTML` ne fonctionne pas avec les accents." },
+        { "id": "d", "text": "Il n'y a aucune différence." }
+      ],
+      "explanation": "`innerHTML` interprète la chaîne comme du HTML, ce qui permet d'injecter du code (faille XSS). `textContent` affiche la chaîne telle quelle."
+    },
+    {
+      "id": "web-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["client-serveur"],
+      "validated": false,
+      "prompt": "Où s'exécute le code PHP (ou Python) qui produit une page Web dynamique ?",
+      "choices": [
+        { "id": "a", "text": "Dans le navigateur du visiteur" },
+        { "id": "b", "text": "Sur le serveur, qui envoie au navigateur le HTML produit", "correct": true },
+        { "id": "c", "text": "Sur le serveur DNS" },
+        { "id": "d", "text": "Dans la carte réseau" }
+      ],
+      "explanation": "Le visiteur reçoit le résultat (HTML), jamais le code serveur. JavaScript, lui, s'exécute côté client, dans le navigateur."
+    },
+    {
+      "id": "web-q09",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["JavaScript", "asynchrone"],
+      "validated": false,
+      "prompt": "Que renvoie immédiatement l'appel `fetch(\"/api/score\")` en JavaScript ?",
+      "choices": [
+        { "id": "a", "text": "Les données JSON de la réponse" },
+        { "id": "b", "text": "Une promesse (`Promise`) de la future réponse", "correct": true },
+        { "id": "c", "text": "Le code HTML de la page" },
+        { "id": "d", "text": "Rien : la page se bloque jusqu'à la réponse" }
+      ],
+      "explanation": "`fetch` est asynchrone : il renvoie une promesse et la page reste utilisable. On attend la réponse avec `await` (dans une fonction `async`) ou `.then()`."
+    },
+    {
+      "id": "web-q10",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["HTML", "accessibilité"],
+      "validated": false,
+      "prompt": "À quoi sert l'attribut `alt` d'une balise `<img>` ?",
+      "choices": [
+        { "id": "a", "text": "À donner un texte de remplacement, lu par les lecteurs d'écran et affiché si l'image ne se charge pas", "correct": true },
+        { "id": "b", "text": "À fixer la taille de l'image" },
+        { "id": "c", "text": "À afficher une infobulle obligatoire" },
+        { "id": "d", "text": "À indiquer l'adresse de l'image" }
+      ],
+      "explanation": "Le texte alternatif rend l'image accessible. Pour une image purement décorative, on écrit `alt=\"\"`. L'adresse de l'image est dans `src`."
+    }
+  ]
+}

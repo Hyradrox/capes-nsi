@@ -1,0 +1,185 @@
+{
+  "topicId": "maths",
+  "questions": [
+    {
+      "id": "maths-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["logique", "implication"],
+      "validated": false,
+      "prompt": "Dans quel cas l'implication `p → q` est-elle **fausse** ?",
+      "choices": [
+        { "id": "a", "text": "p faux et q faux" },
+        { "id": "b", "text": "p faux et q vrai" },
+        { "id": "c", "text": "p vrai et q faux", "correct": true },
+        { "id": "d", "text": "p vrai et q vrai" }
+      ],
+      "explanation": "`p → q ≡ ¬p ∨ q` : elle n'est fausse que si l'hypothèse est vraie et la conclusion fausse. Quand p est faux, l'implication est vraie."
+    },
+    {
+      "id": "maths-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["logique", "De Morgan"],
+      "validated": false,
+      "prompt": "À quoi équivaut `¬(p ∧ q)` ?",
+      "choices": [
+        { "id": "a", "text": "`¬p ∧ ¬q`" },
+        { "id": "b", "text": "`¬p ∨ ¬q`", "correct": true },
+        { "id": "c", "text": "`p ∨ q`" },
+        { "id": "d", "text": "`¬p → ¬q`" }
+      ],
+      "explanation": "Loi de De Morgan : « pas les deux à la fois » signifie « l'un des deux au moins est faux ». En Python : `not (a and b) == (not a) or (not b)`."
+    },
+    {
+      "id": "maths-q03",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["logique", "table de vérité"],
+      "validated": false,
+      "prompt": "Combien de lignes compte la table de vérité d'une formule à 4 variables propositionnelles ?",
+      "choices": [
+        { "id": "a", "text": "4" },
+        { "id": "b", "text": "8" },
+        { "id": "c", "text": "16", "correct": true },
+        { "id": "d", "text": "24" }
+      ],
+      "explanation": "Chaque variable vaut vrai ou faux : `2⁴ = 16` combinaisons. En Python : `itertools.product([False, True], repeat=4)`."
+    },
+    {
+      "id": "maths-q04",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["preuve", "contraposée"],
+      "validated": false,
+      "prompt": "Quelle est la **contraposée** de « si n est pair, alors n² est pair » ?",
+      "choices": [
+        { "id": "a", "text": "Si n² est pair, alors n est pair." },
+        { "id": "b", "text": "Si n est impair, alors n² est impair." },
+        { "id": "c", "text": "Si n² est impair, alors n est impair.", "correct": true },
+        { "id": "d", "text": "n est pair et n² est impair." }
+      ],
+      "explanation": "La contraposée de `p → q` est `¬q → ¬p`, qui lui est équivalente. La réponse (a) est la réciproque, (b) l'inverse : elles ne sont pas équivalentes à l'énoncé de départ (même si ici elles sont vraies aussi)."
+    },
+    {
+      "id": "maths-q05",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["relations"],
+      "validated": false,
+      "prompt": "Une **relation d'ordre** est une relation…",
+      "choices": [
+        { "id": "a", "text": "réflexive, symétrique et transitive" },
+        { "id": "b", "text": "réflexive, antisymétrique et transitive", "correct": true },
+        { "id": "c", "text": "symétrique et transitive" },
+        { "id": "d", "text": "antisymétrique seulement" }
+      ],
+      "explanation": "Exemple : ≤ sur les entiers, ou l'inclusion entre ensembles. Réflexive, symétrique et transitive définit une relation d'équivalence."
+    },
+    {
+      "id": "maths-q06",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["dénombrement"],
+      "validated": false,
+      "prompt": "Combien de sous-ensembles possède un ensemble à 5 éléments (en comptant l'ensemble vide et l'ensemble lui-même) ?",
+      "choices": [
+        { "id": "a", "text": "10" },
+        { "id": "b", "text": "25" },
+        { "id": "c", "text": "32", "correct": true },
+        { "id": "d", "text": "120" }
+      ],
+      "explanation": "Pour chaque élément, on choisit de le prendre ou non : `2⁵ = 32`. C'est pourquoi une recherche exhaustive sur les sous-ensembles est exponentielle."
+    },
+    {
+      "id": "maths-q07",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["dénombrement", "combinaisons"],
+      "validated": false,
+      "prompt": "De combien de façons peut-on choisir 2 délégués (sans ordre) parmi 5 élèves ?",
+      "choices": [
+        { "id": "a", "text": "10", "correct": true },
+        { "id": "b", "text": "20" },
+        { "id": "c", "text": "25" },
+        { "id": "d", "text": "32" }
+      ],
+      "explanation": "`C(5, 2) = 5! / (2! × 3!) = 10`. Avec un ordre (délégué et suppléant), il y aurait `5 × 4 = 20` possibilités."
+    },
+    {
+      "id": "maths-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["automates"],
+      "validated": false,
+      "prompt": "L'automate de la leçon reconnaît les mots binaires contenant un nombre **pair** de 1. Le mot `10110` est-il accepté ?",
+      "choices": [
+        { "id": "a", "text": "Oui" },
+        { "id": "b", "text": "Non : il contient trois 1, l'automate termine dans l'état « impair ».", "correct": true },
+        { "id": "c", "text": "Non : il se termine par 0." },
+        { "id": "d", "text": "Cela dépend de l'ordre de lecture." }
+      ],
+      "explanation": "Lecture : P →(1) I →(0) I →(1) P →(1) I →(0) I. L'état final I n'est pas acceptant."
+    },
+    {
+      "id": "maths-q09",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["expressions rationnelles"],
+      "validated": false,
+      "prompt": "Quel mot appartient au langage décrit par `(a|b)*abb` ?",
+      "choices": [
+        { "id": "a", "text": "`abba`" },
+        { "id": "b", "text": "`aabb`", "correct": true },
+        { "id": "c", "text": "`abab`" },
+        { "id": "d", "text": "`bab`" }
+      ],
+      "explanation": "Le langage contient les mots qui se terminent par `abb`. `aabb` = `a` suivi de `abb`. Les autres ne se terminent pas par `abb`."
+    },
+    {
+      "id": "maths-q10",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["automates", "langages"],
+      "validated": false,
+      "prompt": "Lequel de ces langages **ne peut pas** être reconnu par un automate fini ?",
+      "choices": [
+        { "id": "a", "text": "Les mots sur {a, b} qui contiennent au moins un a" },
+        { "id": "b", "text": "Les écritures binaires des multiples de 3" },
+        { "id": "c", "text": "Les mots de la forme aⁿbⁿ (n ≥ 0)", "correct": true },
+        { "id": "d", "text": "Les mots qui se terminent par abb" }
+      ],
+      "explanation": "Pour aⁿbⁿ, il faudrait mémoriser un nombre de a non borné : impossible avec un nombre fini d'états. Les trois autres langages sont rationnels."
+    },
+    {
+      "id": "maths-q11",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["graphes"],
+      "validated": false,
+      "prompt": "Un graphe non orienté a 7 arêtes. Que vaut la somme des degrés de ses sommets ?",
+      "choices": [
+        { "id": "a", "text": "7" },
+        { "id": "b", "text": "14", "correct": true },
+        { "id": "c", "text": "49" },
+        { "id": "d", "text": "Cela dépend du nombre de sommets." }
+      ],
+      "explanation": "Chaque arête compte pour ses deux extrémités : somme des degrés = 2 × nombre d'arêtes (lemme des poignées de main)."
+    },
+    {
+      "id": "maths-q12",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["graphes", "arbres"],
+      "validated": false,
+      "prompt": "Combien d'arêtes possède un arbre (graphe connexe sans cycle) à 10 sommets ?",
+      "choices": [
+        { "id": "a", "text": "9", "correct": true },
+        { "id": "b", "text": "10" },
+        { "id": "c", "text": "11" },
+        { "id": "d", "text": "45" }
+      ],
+      "explanation": "Un arbre à `n` sommets a toujours `n − 1` arêtes. 45 serait le nombre d'arêtes du graphe complet à 10 sommets."
+    }
+  ]
+}

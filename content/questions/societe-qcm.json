@@ -1,0 +1,155 @@
+{
+  "topicId": "societe",
+  "questions": [
+    {
+      "id": "societe-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["histoire", "Web"],
+      "validated": false,
+      "prompt": "Qui a inventé le **Web**, et où ?",
+      "choices": [
+        { "id": "a", "text": "Vinton Cerf, à l'ARPA" },
+        { "id": "b", "text": "Tim Berners-Lee, au CERN", "correct": true },
+        { "id": "c", "text": "Linus Torvalds, à Helsinki" },
+        { "id": "d", "text": "Alan Turing, à Cambridge" }
+      ],
+      "explanation": "Tim Berners-Lee a proposé le Web en 1989 au CERN (HTML, HTTP, URL, premier navigateur et serveur vers 1990-1991). Vinton Cerf est l'un des pères de TCP/IP, donc d'Internet."
+    },
+    {
+      "id": "societe-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["histoire"],
+      "validated": false,
+      "prompt": "Pourquoi Ada Lovelace est-elle souvent présentée comme la première personne à avoir programmé ?",
+      "choices": [
+        { "id": "a", "text": "Elle a construit le premier ordinateur électronique." },
+        { "id": "b", "text": "Elle a publié en 1843 un algorithme destiné à la machine analytique de Babbage.", "correct": true },
+        { "id": "c", "text": "Elle a inventé le langage COBOL." },
+        { "id": "d", "text": "Elle a écrit le premier compilateur." }
+      ],
+      "explanation": "Dans ses notes sur la machine analytique, elle décrit le calcul des nombres de Bernoulli. COBOL et les premiers compilateurs sont liés à Grace Hopper, un siècle plus tard."
+    },
+    {
+      "id": "societe-q03",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["histoire", "calculabilité"],
+      "validated": false,
+      "prompt": "Quel modèle théorique Alan Turing a-t-il défini en 1936 ?",
+      "choices": [
+        { "id": "a", "text": "Le modèle relationnel" },
+        { "id": "b", "text": "La machine qui porte son nom, modèle abstrait du calcul", "correct": true },
+        { "id": "c", "text": "Le protocole TCP" },
+        { "id": "d", "text": "L'architecture à programme enregistré" }
+      ],
+      "explanation": "La machine de Turing formalise la notion d'algorithme et permet de montrer que certains problèmes sont indécidables (par exemple le problème de l'arrêt)."
+    },
+    {
+      "id": "societe-q04",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["IA", "k-NN"],
+      "validated": false,
+      "prompt": "L'algorithme des **k plus proches voisins** est un algorithme…",
+      "choices": [
+        { "id": "a", "text": "d'apprentissage supervisé : il s'appuie sur des exemples déjà étiquetés", "correct": true },
+        { "id": "b", "text": "de tri" },
+        { "id": "c", "text": "de chiffrement" },
+        { "id": "d", "text": "de routage" }
+      ],
+      "explanation": "On prédit l'étiquette d'une nouvelle donnée à partir des étiquettes des k exemples connus les plus proches."
+    },
+    {
+      "id": "societe-q05",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["IA", "k-NN"],
+      "validated": false,
+      "prompt": "Pour une nouvelle donnée, les 3 plus proches voisins ont les étiquettes A, B et A. Que prédit l'algorithme avec k = 3 ?",
+      "choices": [
+        { "id": "a", "text": "A", "correct": true },
+        { "id": "b", "text": "B" },
+        { "id": "c", "text": "Aucune prédiction possible" },
+        { "id": "d", "text": "L'étiquette du voisin le plus éloigné" }
+      ],
+      "explanation": "On prend l'étiquette majoritaire parmi les k voisins : deux A contre un B. Un k impair évite les égalités quand il y a deux classes."
+    },
+    {
+      "id": "societe-q06",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["IA", "k-NN", "données"],
+      "validated": false,
+      "prompt": "Pourquoi **normaliser** les attributs avant d'appliquer les k plus proches voisins ?",
+      "choices": [
+        { "id": "a", "text": "Pour que l'algorithme soit plus rapide" },
+        { "id": "b", "text": "Pour qu'un attribut exprimé en grandes valeurs (un salaire) n'écrase pas un attribut en petites valeurs (un âge) dans le calcul des distances", "correct": true },
+        { "id": "c", "text": "Pour supprimer les données personnelles" },
+        { "id": "d", "text": "Ce n'est jamais utile" }
+      ],
+      "explanation": "La distance additionne des écarts : sans mise à l'échelle, l'attribut aux plus grandes valeurs décide presque seul des voisins."
+    },
+    {
+      "id": "societe-q07",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["RGPD", "données personnelles"],
+      "validated": false,
+      "prompt": "Depuis quand le **RGPD** s'applique-t-il dans l'Union européenne ?",
+      "choices": [
+        { "id": "a", "text": "Depuis 1978" },
+        { "id": "b", "text": "Depuis le 25 mai 2018", "correct": true },
+        { "id": "c", "text": "Depuis 2024" },
+        { "id": "d", "text": "Il n'est pas encore en vigueur" }
+      ],
+      "explanation": "Le règlement a été adopté en 2016 et s'applique depuis le 25 mai 2018. 1978 est l'année de la loi française « Informatique et libertés », qui a créé la CNIL."
+    },
+    {
+      "id": "societe-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["numérique responsable"],
+      "validated": false,
+      "prompt": "Pour un téléphone ou un ordinateur, quelle étape pèse en général le plus dans son impact environnemental ?",
+      "choices": [
+        { "id": "a", "text": "Sa fabrication", "correct": true },
+        { "id": "b", "text": "Sa recharge quotidienne" },
+        { "id": "c", "text": "Son emballage" },
+        { "id": "d", "text": "Sa mise à jour logicielle" }
+      ],
+      "explanation": "Extraction des matières premières, fabrication des composants, transport : c'est la plus grosse part. Garder ses appareils plus longtemps est donc le levier le plus efficace."
+    },
+    {
+      "id": "societe-q09",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["histoire", "matériel"],
+      "validated": false,
+      "prompt": "En quelle année le **transistor** a-t-il été inventé aux laboratoires Bell ?",
+      "choices": [
+        { "id": "a", "text": "1936" },
+        { "id": "b", "text": "1947", "correct": true },
+        { "id": "c", "text": "1971" },
+        { "id": "d", "text": "1989" }
+      ],
+      "explanation": "1947. Le transistor a remplacé les tubes à vide ; il a été suivi par les circuits intégrés (1958-1959) puis par le microprocesseur (1971)."
+    },
+    {
+      "id": "societe-q10",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["histoire", "femmes en informatique"],
+      "validated": false,
+      "prompt": "À quelle avancée le nom de **Grace Hopper** est-il associé ?",
+      "choices": [
+        { "id": "a", "text": "Les premiers compilateurs et le langage COBOL", "correct": true },
+        { "id": "b", "text": "L'invention du Web" },
+        { "id": "c", "text": "Le système d'exploitation Linux" },
+        { "id": "d", "text": "L'algorithme de Dijkstra" }
+      ],
+      "explanation": "Grace Hopper a porté l'idée de programmer dans un langage proche de l'anglais, traduit automatiquement en code machine : compilateur A-0 au début des années 1950, puis COBOL."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "oral1-blanc-1",
+  "title": "Oral 1 blanc : organiser des tournées de livraison",
+  "kind": "oral1",
+  "durationMin": 210,
+  "phases": [
+    {
+      "label": "Préparation",
+      "min": 150
+    },
+    {
+      "label": "Exposé",
+      "min": 30
+    },
+    {
+      "label": "Échanges avec le jury",
+      "min": 30
+    }
+  ],
+  "validated": false,
+  "intro": "**Sujet original** construit sur le format de l'épreuve d'exposé disciplinaire : préparation de 2 h 30 sur ordinateur, exposé de 30 minutes, échanges de 30 minutes. Le chronomètre enchaîne les trois phases.\n\n### Thème : optimiser des tournées de livraison\n\n**Document A — Contexte.** Une coopérative livre des colis en vélo-cargo. Chaque matin, un livreur part de l'entrepôt, dessert entre 6 et 12 points, puis revient à l'entrepôt. La coopérative veut réduire la distance parcourue.\n\n**Document B — Modélisation.** Chaque point est repéré par ses coordonnées `(x, y)` en kilomètres. On utilise la distance à vol d'oiseau. Une tournée est l'ordre de visite des points ; sa longueur est la somme des distances entre points consécutifs, retour à l'entrepôt compris.\n\n**Document C — Méthode exhaustive.** On teste tous les ordres de visite possibles et on garde le plus court. Pour `n` points à visiter, il y a `n!` ordres (`n!/2` en tenant compte du sens de parcours).\n\n**Document D — Heuristique du plus proche voisin.** Depuis la position courante, on va toujours au point non visité le plus proche. Une amélioration classique, « 2-opt », inverse un morceau de la tournée quand cela raccourcit le trajet.\n\n**Document E — Réalisation attendue.** Un programme Python qui calcule la longueur d'une tournée, implémente les deux méthodes, les compare (longueur obtenue, temps de calcul) sur des jeux de points aléatoires de taille croissante, et s'accompagne de tests unitaires.\n\n### Pendant la préparation\n\nCréez la réalisation informatique, puis préparez une présentation organisée des documents et de leurs liens avec votre programme (un diaporama est conseillé). À la fin, auto-évaluez-vous avec la grille ci-dessous.",
+  "parts": [
+    {
+      "id": "realisation",
+      "title": "Réalisation informatique",
+      "questions": [
+        {
+          "id": "r1",
+          "points": 3,
+          "prompt": "Fonctions de base : `distance(a, b)` et `longueur(tournee, entrepot)`, avec des **tests unitaires**.",
+          "corrige": "```python\nfrom math import dist\n\ndef longueur(tournee, entrepot):\n    points = [entrepot] + tournee + [entrepot]\n    return sum(dist(points[i], points[i + 1]) for i in range(len(points) - 1))\n\ndef test_longueur():\n    assert longueur([], (0, 0)) == 0\n    assert longueur([(3, 4)], (0, 0)) == 10      # aller 5, retour 5\n    assert abs(longueur([(1, 0), (1, 1)], (0, 0)) - (1 + 1 + 2 ** 0.5)) < 1e-9\n```\n\nAttendus : tests de cas limites (tournée vide, un seul point) ; comparaison de flottants avec tolérance. Le jury a souligné que la notion de jeu de tests est « pas suffisamment assimilée »."
+        },
+        {
+          "id": "r2",
+          "points": 3,
+          "prompt": "Méthode **exhaustive** avec `itertools.permutations` ; limite pratique de `n`.",
+          "corrige": "```python\nfrom itertools import permutations\n\ndef exhaustive(points, entrepot):\n    meilleure = None\n    for ordre in permutations(points):\n        l = longueur(list(ordre), entrepot)\n        if meilleure is None or l < meilleure[0]:\n            meilleure = (l, list(ordre))\n    return meilleure\n```\n\nComplexité O(n! × n). Avec `n = 10`, 3,6 millions de permutations : quelques secondes à quelques dizaines de secondes en Python ; au-delà, c'est impraticable. Amélioration possible : fixer le premier point ou ignorer les tournées symétriques (÷ 2)."
+        },
+        {
+          "id": "r3",
+          "points": 3,
+          "prompt": "Heuristique du **plus proche voisin** (algorithme glouton), avec un test.",
+          "corrige": "```python\ndef plus_proche_voisin(points, entrepot):\n    restants = list(points)\n    courant, tournee = entrepot, []\n    while restants:\n        suivant = min(restants, key=lambda p: dist(courant, p))\n        restants.remove(suivant)\n        tournee.append(suivant)\n        courant = suivant\n    return tournee\n```\n\nComplexité O(n²). Test : sur des points alignés, la tournée doit les visiter dans l'ordre. Préparer un exemple où l'heuristique n'est **pas** optimale, à montrer au jury."
+        },
+        {
+          "id": "r4",
+          "points": 3,
+          "prompt": "**Comparaison** : tableau ou graphique de la longueur et du temps des deux méthodes pour `n` de 5 à 10 (graine aléatoire fixée), et analyse du compromis.",
+          "corrige": "Mesure avec `time.perf_counter()`, points générés avec `random.seed(...)` pour la reproductibilité. Attendus : le temps de l'exhaustive explose (facteur environ `n` à chaque point ajouté) ; le plus proche voisin reste instantané avec un écart de longueur souvent modéré (quelques pour cent à quelques dizaines de pour cent selon les points). Conclusion : compromis entre **optimalité** et **complexité** ; pour 12 points, l'exhaustive n'est plus utilisable chaque matin."
+        }
+      ]
+    },
+    {
+      "id": "expose",
+      "title": "Exposé et échanges",
+      "questions": [
+        {
+          "id": "e1",
+          "points": 2,
+          "prompt": "**Présentation organisée des documents** et de leurs liens avec la réalisation.",
+          "corrige": "A pose la problématique, B la modélisation (graphe complet pondéré par des distances), C et D deux méthodes, E la réalisation. Montrer à quel endroit du code chaque document intervient. Situer le problème : voyageur de commerce, problème **NP-difficile** (pas d'algorithme efficace connu)."
+        },
+        {
+          "id": "e2",
+          "points": 2,
+          "prompt": "**Complexité, limites et prolongements** (2-opt, autres heuristiques, données réelles).",
+          "corrige": "Justifier O(n!) et O(n²). Limites : la distance à vol d'oiseau ignore les rues (utiliser un graphe routier et Dijkstra) ; colis, horaires et capacités ignorés. Prolongements : 2-opt, programmation dynamique de Held-Karp en O(n² 2ⁿ), proposer des pistes d'approfondissement pour orienter la discussion (conseil du jury)."
+        },
+        {
+          "id": "e3",
+          "points": 2,
+          "prompt": "**Exploitation pédagogique** : lien avec les programmes du lycée.",
+          "corrige": "NSI première : algorithmes gloutons (le plus proche voisin en est un), mesure de l'efficacité, tests. NSI terminale : graphes, calculabilité et complexité (problèmes « difficiles »). Proposer une activité : les élèves comparent leur propre tournée sur papier à celle du programme ; introduction de la notion de compromis."
+        },
+        {
+          "id": "e4",
+          "points": 2,
+          "prompt": "**Qualité de l'exposé** : 30 minutes tenues, diaporama structuré, démonstration en direct, face au jury, réponses argumentées.",
+          "corrige": "Le rapport 2026 note que beaucoup de candidats n'utilisent pas les 30 minutes (souvent moins de 10), que certains présentent dos au jury ou recopient du code non compris. Il valorise l'échange constructif : on peut se tromper, l'important est de raisonner à voix haute."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "topicId": "sd",
+  "questions": [
+    {
+      "id": "sd-ex01",
+      "kind": "code",
+      "title": "Parenthèses bien équilibrées (pile)",
+      "difficulty": 1,
+      "tags": [
+        "pile"
+      ],
+      "validated": false,
+      "prompt": "Écrivez `bien_parenthesee(s)` qui renvoie `True` si les parenthèses `()`, crochets `[]` et accolades `{}` de la chaîne `s` sont bien équilibrées et bien imbriquées. Les autres caractères sont ignorés.\n\n```python\n>>> bien_parenthesee(\"print(t[i])\")\nTrue\n>>> bien_parenthesee(\"([)]\")\nFalse\n```\n\nUtilisez une **pile**.",
+      "starter": "def bien_parenthesee(s):\n    \"\"\"True si les (), [] et {} de s sont bien équilibrés.\"\"\"\n    return True\n",
+      "solution": "def bien_parenthesee(s):\n    \"\"\"True si les (), [] et {} de s sont bien équilibrés.\"\"\"\n    paires = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    pile = []\n    for c in s:\n        if c in \"([{\":\n            pile.append(c)\n        elif c in paires:\n            if not pile or pile.pop() != paires[c]:\n                return False\n    return len(pile) == 0\n",
+      "explanation": "On empile chaque ouvrant ; à chaque fermant, le sommet doit être l'ouvrant correspondant. À la fin, la pile doit être vide (sinon un ouvrant n'a pas été fermé). Complexité linéaire.",
+      "tests": [
+        {
+          "name": "chaîne vide",
+          "code": "assert bien_parenthesee(\"\") is True\n"
+        },
+        {
+          "name": "bien imbriquées",
+          "code": "assert bien_parenthesee(\"(a[b]{c})\")\nassert bien_parenthesee(\"print(t[i])\")\n"
+        },
+        {
+          "name": "mal imbriquées",
+          "code": "assert not bien_parenthesee(\"([)]\")\n"
+        },
+        {
+          "name": "ouvrant non fermé",
+          "code": "assert not bien_parenthesee(\"((\")\n"
+        },
+        {
+          "name": "fermant en trop",
+          "code": "assert not bien_parenthesee(\"())\")\nassert not bien_parenthesee(\"}{\")\n"
+        },
+        {
+          "name": "longue chaîne",
+          "code": "assert bien_parenthesee(\"(\" * 1000 + \")\" * 1000)\nassert not bien_parenthesee(\"(\" * 1000 + \")\" * 999)\n"
+        }
+      ]
+    },
+    {
+      "id": "sd-ex02",
+      "kind": "code",
+      "title": "Taille, hauteur et arbre binaire de recherche",
+      "difficulty": 2,
+      "tags": [
+        "arbres",
+        "ABR",
+        "récursivité"
+      ],
+      "validated": false,
+      "prompt": "La classe `Noeud` est fournie. L'arbre vide est représenté par `None`. Écrivez trois fonctions **récursives** :\n\n- `taille(a)` : nombre de nœuds ;\n- `hauteur(a)` : hauteur en **arêtes** (`-1` pour l'arbre vide, `0` pour un nœud seul) ;\n- `est_abr(a)` : `True` si `a` est un arbre binaire de recherche à valeurs **distinctes**.\n\nAttention au piège relevé par le jury : la propriété d'ABR porte sur **tout** le sous-arbre, pas seulement sur les enfants directs.",
+      "starter": "class Noeud:\n    def __init__(self, valeur, gauche=None, droit=None):\n        self.valeur = valeur\n        self.gauche = gauche\n        self.droit = droit\n\n\ndef taille(a):\n    \"\"\"Nombre de nœuds de l'arbre a (None = arbre vide).\"\"\"\n    pass\n\n\ndef hauteur(a):\n    \"\"\"Hauteur en arêtes : -1 pour l'arbre vide, 0 pour un nœud seul.\"\"\"\n    pass\n\n\ndef est_abr(a):\n    \"\"\"True si a est un arbre binaire de recherche (valeurs distinctes).\"\"\"\n    pass\n",
+      "solution": "class Noeud:\n    def __init__(self, valeur, gauche=None, droit=None):\n        self.valeur = valeur\n        self.gauche = gauche\n        self.droit = droit\n\n\ndef taille(a):\n    \"\"\"Nombre de nœuds de l'arbre a (None = arbre vide).\"\"\"\n    if a is None:\n        return 0\n    return 1 + taille(a.gauche) + taille(a.droit)\n\n\ndef hauteur(a):\n    \"\"\"Hauteur en arêtes : -1 pour l'arbre vide, 0 pour un nœud seul.\"\"\"\n    if a is None:\n        return -1\n    return 1 + max(hauteur(a.gauche), hauteur(a.droit))\n\n\ndef est_abr(a, mini=None, maxi=None):\n    \"\"\"True si a est un arbre binaire de recherche (valeurs distinctes).\"\"\"\n    if a is None:\n        return True\n    if mini is not None and a.valeur <= mini:\n        return False\n    if maxi is not None and a.valeur >= maxi:\n        return False\n    return est_abr(a.gauche, mini, a.valeur) and est_abr(a.droit, a.valeur, maxi)\n",
+      "explanation": "Pour `est_abr`, on transmet aux appels récursifs l'**intervalle autorisé** : à gauche d'un nœud, les valeurs doivent rester inférieures à lui (et à tous ses ancêtres « de droite »). Autre méthode : vérifier que le parcours infixe est strictement croissant.",
+      "tests": [
+        {
+          "name": "arbre vide",
+          "code": "assert taille(None) == 0\nassert hauteur(None) == -1\nassert est_abr(None) is True\n"
+        },
+        {
+          "name": "nœud seul",
+          "code": "n = Noeud(5)\nassert taille(n) == 1\nassert hauteur(n) == 0\nassert est_abr(n)\n"
+        },
+        {
+          "name": "exemple",
+          "code": "a = Noeud(8, Noeud(3, Noeud(1), Noeud(6, Noeud(4), Noeud(7))), Noeud(10, None, Noeud(14, Noeud(13))))\nassert taille(a) == 9, f\"taille {taille(a)}\"\nassert hauteur(a) == 3, f\"hauteur {hauteur(a)}\"\nassert est_abr(a)\n"
+        },
+        {
+          "name": "piège : 9 à gauche de 8",
+          "code": "b = Noeud(8, Noeud(3, None, Noeud(9)), Noeud(10))\nassert not est_abr(b), \"9 est dans le sous-arbre gauche de 8 : ce n'est pas un ABR\"\n"
+        },
+        {
+          "name": "peigne",
+          "code": "c = Noeud(1, None, Noeud(2, None, Noeud(3, None, Noeud(4))))\nassert taille(c) == 4\nassert hauteur(c) == 3\nassert est_abr(c)\n"
+        },
+        {
+          "name": "valeurs égales refusées",
+          "code": "assert not est_abr(Noeud(5, Noeud(5)))\n"
+        }
+      ]
+    },
+    {
+      "id": "sd-ex03",
+      "kind": "code",
+      "title": "Distances dans un graphe (parcours en largeur)",
+      "difficulty": 2,
+      "tags": [
+        "graphes",
+        "parcours",
+        "file"
+      ],
+      "validated": false,
+      "prompt": "Un graphe est un dictionnaire de listes d'adjacence : `g[u]` est la liste des voisins de `u`.\n\nÉcrivez `distances(g, depart)` qui renvoie un dictionnaire associant à chaque sommet **accessible** depuis `depart` le nombre minimal d'arêtes pour l'atteindre. Les sommets inaccessibles sont absents du résultat.\n\n```python\n>>> g = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [\"D\"], \"D\": []}\n>>> distances(g, \"A\")\n{'A': 0, 'B': 1, 'C': 1, 'D': 2}\n```\n\nUn parcours en profondeur ne donne pas les plus courtes distances : un test le vérifie.",
+      "starter": "def distances(g, depart):\n    \"\"\"Nombre minimal d'arêtes de depart à chaque sommet accessible.\"\"\"\n    return {}\n",
+      "solution": "from collections import deque\n\n\ndef distances(g, depart):\n    \"\"\"Nombre minimal d'arêtes de depart à chaque sommet accessible.\"\"\"\n    dist = {depart: 0}\n    file = deque([depart])\n    while file:\n        u = file.popleft()\n        for v in g[u]:\n            if v not in dist:\n                dist[v] = dist[u] + 1\n                file.append(v)\n    return dist\n",
+      "explanation": "Le parcours en largeur traite les sommets par distance croissante grâce à la **file** : la première fois qu'on découvre un sommet, c'est par un plus court chemin. Le dictionnaire `dist` sert aussi d'ensemble des sommets déjà vus. Complexité O(n + m).",
+      "tests": [
+        {
+          "name": "graphe non orienté",
+          "code": "g = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], \"C\": [\"A\", \"D\"], \"D\": [\"B\", \"C\", \"E\"], \"E\": [\"D\"], \"F\": []}\nassert distances(g, \"A\") == {\"A\": 0, \"B\": 1, \"C\": 1, \"D\": 2, \"E\": 3}\n"
+        },
+        {
+          "name": "sommet isolé",
+          "code": "g = {\"A\": [\"B\"], \"B\": [\"A\"], \"F\": []}\nassert distances(g, \"F\") == {\"F\": 0}\n"
+        },
+        {
+          "name": "graphe orienté avec cycle",
+          "code": "g = {1: [2], 2: [3], 3: [1], 4: [1]}\nassert distances(g, 1) == {1: 0, 2: 1, 3: 2}\n"
+        },
+        {
+          "name": "plus court, pas premier trouvé",
+          "code": "g = {\"S\": [\"L1\", \"C1\"], \"L1\": [\"L2\"], \"L2\": [\"L3\"], \"L3\": [\"T\"], \"C1\": [\"T\"], \"T\": []}\nd = distances(g, \"S\")\nassert d[\"T\"] == 2, f\"distance de T : {d.get('T')} au lieu de 2\"\n"
+        },
+        {
+          "name": "long chemin (efficacité)",
+          "code": "n = 20000\ng = {i: [i + 1] for i in range(n - 1)}\ng[n - 1] = []\nd = distances(g, 0)\nassert d[n - 1] == n - 1\nassert len(d) == n\n"
+        }
+      ]
+    }
+  ]
+}

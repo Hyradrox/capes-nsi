@@ -1,0 +1,155 @@
+{
+  "topicId": "didactique",
+  "questions": [
+    {
+      "id": "didactique-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["programmes", "SNT"],
+      "validated": false,
+      "prompt": "Quel est l'horaire hebdomadaire de **SNT** en seconde ?",
+      "choices": [
+        { "id": "a", "text": "1 h" },
+        { "id": "b", "text": "1 h 30", "correct": true },
+        { "id": "c", "text": "4 h" },
+        { "id": "d", "text": "6 h" }
+      ],
+      "explanation": "SNT : 1 h 30 par semaine, pour tous les élèves de seconde générale et technologique. NSI : 4 h en première, 6 h en terminale."
+    },
+    {
+      "id": "didactique-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["programmes", "NSI"],
+      "validated": false,
+      "prompt": "Quelle part minimale de l'horaire de NSI les programmes réservent-ils aux **projets** ?",
+      "choices": [
+        { "id": "a", "text": "Un dixième" },
+        { "id": "b", "text": "Un quart", "correct": true },
+        { "id": "c", "text": "La moitié" },
+        { "id": "d", "text": "Aucune part n'est fixée" }
+      ],
+      "explanation": "Les programmes de NSI indiquent qu'au moins un quart de l'horaire est consacré à la conception et à la réalisation de projets."
+    },
+    {
+      "id": "didactique-q03",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["oral 1", "concours"],
+      "validated": false,
+      "prompt": "Quel est le format de la **première épreuve d'admission** (oral 1) du CAPES NSI bac+3 ?",
+      "choices": [
+        { "id": "a", "text": "1 h de préparation, puis 20 min d'exposé et 40 min d'entretien" },
+        { "id": "b", "text": "2 h 30 de préparation, puis 30 min d'exposé et 30 min d'échanges", "correct": true },
+        { "id": "c", "text": "4 h de préparation, sans exposé" },
+        { "id": "d", "text": "35 min d'entretien sans préparation" }
+      ],
+      "explanation": "Exposé disciplinaire à partir d'un corpus de documents, avec une réalisation informatique créée pendant la préparation. Coefficient 5. Les 35 minutes sans préparation correspondent à l'oral 2 (entretien)."
+    },
+    {
+      "id": "didactique-q04",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["évaluation"],
+      "validated": false,
+      "prompt": "Une évaluation **formative**, c'est…",
+      "choices": [
+        { "id": "a", "text": "une évaluation pendant l'apprentissage, pour aider l'élève à progresser", "correct": true },
+        { "id": "b", "text": "un examen final noté" },
+        { "id": "c", "text": "un test réalisé avant le début du chapitre pour repérer les acquis" },
+        { "id": "d", "text": "une évaluation réservée aux élèves en difficulté" }
+      ],
+      "explanation": "Diagnostique : avant (repérer les acquis). Formative : pendant (réguler, aider). Sommative : à la fin (faire le bilan)."
+    },
+    {
+      "id": "didactique-q05",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["erreurs d'élèves"],
+      "validated": false,
+      "prompt": "Un élève écrit `if note = 20:` et obtient une `SyntaxError`. Quelle est l'origine la plus probable de l'erreur ?",
+      "choices": [
+        { "id": "a", "text": "Une confusion entre affectation (`=`) et comparaison (`==`)", "correct": true },
+        { "id": "b", "text": "Un problème d'indentation" },
+        { "id": "c", "text": "Une variable mal nommée" },
+        { "id": "d", "text": "Une erreur de type entre texte et nombre" }
+      ],
+      "explanation": "En mathématiques, « = » sert aux deux. Remédiation : faire lire `x = 3` « x reçoit 3 » et `x == 3` « x est-il égal à 3 ? »."
+    },
+    {
+      "id": "didactique-q06",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["oral 1", "rapport du jury"],
+      "validated": false,
+      "prompt": "Quels conseils figurent dans le rapport du jury 2026 pour l'oral 1 ?",
+      "choices": [
+        { "id": "a", "text": "Associer un jeu de tests unitaires à chaque fonction et le montrer en direct", "correct": true },
+        { "id": "b", "text": "Essayer de tenir les 30 minutes de l'exposé", "correct": true },
+        { "id": "c", "text": "Recopier un code complet trouvé dans un manuel plutôt que présenter un code incomplet" },
+        { "id": "d", "text": "Utiliser un diaporama pour structurer la présentation", "correct": true }
+      ],
+      "explanation": "Le jury préfère « un code incomplet mais compris qu'un code complet que l'on ne sait pas expliquer ». Il conseille aussi de proposer des pistes d'approfondissement et de ne pas rester dans les généralités."
+    },
+    {
+      "id": "didactique-q07",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["pédagogie"],
+      "validated": false,
+      "prompt": "Qu'appelle-t-on une activité **débranchée** ?",
+      "choices": [
+        { "id": "a", "text": "Une activité sur un ordinateur déconnecté d'Internet" },
+        { "id": "b", "text": "Une activité sans ordinateur pour comprendre un concept informatique (cartes, jeux de rôle, papier)", "correct": true },
+        { "id": "c", "text": "Une activité où l'élève travaille seul" },
+        { "id": "d", "text": "Un devoir à la maison" }
+      ],
+      "explanation": "Exemples : trier des élèves par taille pour comparer des algorithmes de tri, simuler le routage avec des messages papier. Cela précède souvent la programmation."
+    },
+    {
+      "id": "didactique-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["concours"],
+      "validated": false,
+      "prompt": "Quel est le coefficient de l'oral 1 (exposé disciplinaire) ?",
+      "choices": [
+        { "id": "a", "text": "2" },
+        { "id": "b", "text": "3" },
+        { "id": "c", "text": "5", "correct": true },
+        { "id": "d", "text": "10" }
+      ],
+      "explanation": "Coefficients : écrit 1 = 3, écrit 2 = 2, oral 1 = 5, oral 2 = 3. L'oral 1 est l'épreuve la plus lourde du concours."
+    },
+    {
+      "id": "didactique-q09",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["pédagogie"],
+      "validated": false,
+      "prompt": "Dans une séance, que désigne l'**institutionnalisation** ?",
+      "choices": [
+        { "id": "a", "text": "L'inspection du professeur par l'institution" },
+        { "id": "b", "text": "Le moment où l'on fixe avec la classe ce qu'il faut retenir (trace écrite)", "correct": true },
+        { "id": "c", "text": "L'appel en début d'heure" },
+        { "id": "d", "text": "La notation de l'activité" }
+      ],
+      "explanation": "Après l'activité, le professeur aide les élèves à formuler le savoir visé et à le relier aux connaissances : c'est ce qui transforme une activité en apprentissage."
+    },
+    {
+      "id": "didactique-q10",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["erreurs d'élèves"],
+      "validated": false,
+      "prompt": "Un élève s'étonne : il a modifié la liste `copie` et la liste `originale` a changé aussi. Quelle remédiation est la plus adaptée ?",
+      "choices": [
+        { "id": "a", "text": "Lui dire de ne plus utiliser de listes" },
+        { "id": "b", "text": "Dessiner les variables comme des étiquettes qui pointent vers un même objet (ou utiliser un visualiseur pas à pas)", "correct": true },
+        { "id": "c", "text": "Lui faire recopier la règle dix fois" },
+        { "id": "d", "text": "Passer au chapitre suivant" }
+      ],
+      "explanation": "L'erreur révèle une représentation fausse (« une variable est une boîte qui contient une copie »). Un schéma des références montre l'alias ; on introduit ensuite la copie `originale[:]`."
+    }
+  ]
+}

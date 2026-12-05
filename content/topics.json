@@ -1,0 +1,173 @@
+{
+  "source": "Programme du CAPES externe bac+3 NSI, session 2027 (devenirenseignant.gouv.fr, juillet 2026), identique à 2026, plus les programmes d'informatique du lycée (SNT, NSI première et terminale). Priorités : cahier des charges, ajustées avec le rapport du jury 2026.",
+  "topics": [
+    {
+      "id": "algo",
+      "order": 1,
+      "title": "Algorithmique",
+      "short": "Complexité, preuves, tris, diviser pour régner, glouton, programmation dynamique.",
+      "priority": "très haute",
+      "description": "Concevoir, justifier et analyser des algorithmes. Le jury 2026 note que la complexité et la récursivité restent mal maîtrisées.",
+      "programme": [
+        "Expression itérative ou récursive des algorithmes",
+        "Recherche et parcours de structures linéaires, tris",
+        "Algorithmes gloutons",
+        "Diviser pour régner",
+        "Programmation dynamique",
+        "Éléments de preuve ou de justification d'un algorithme (invariant, variant), pas nécessairement formelle",
+        "Coût d'un algorithme en nombre d'opérations, au pire et au mieux",
+        "Lycée : recherche dichotomique, tris par insertion, sélection et fusion, recherche textuelle (Boyer-Moore)"
+      ]
+    },
+    {
+      "id": "sd",
+      "order": 2,
+      "title": "Structures de données",
+      "short": "Types abstraits, listes, piles, files, files à priorité, arbres, ABR, graphes.",
+      "priority": "très haute",
+      "description": "Distinguer interface et implémentation, choisir la bonne structure. Le jury 2026 signale des lacunes sur les arbres, les graphes et les dictionnaires.",
+      "programme": [
+        "Types simples, spécification : différence entre type abstrait de données et implémentation",
+        "Structures linéaires : tableaux, listes, piles, files, file à priorité",
+        "Structures arborescentes : arbres, arbres binaires, arbres binaires de recherche",
+        "Structures de graphe : représentations et parcours",
+        "Lycée : dictionnaires (clés, valeurs), tables de hachage"
+      ]
+    },
+    {
+      "id": "prog",
+      "order": 3,
+      "title": "Langages et programmation",
+      "short": "Python avancé, récursivité, tests, POO en Python et en Java, UML.",
+      "priority": "haute",
+      "description": "Maîtriser Python, la programmation orientée objet et les bases de Java, demandées explicitement par le programme 2027.",
+      "programme": [
+        "Programmation impérative ; maîtrise du langage Python",
+        "Programmation orientée objet : classe, encapsulation, composition, agrégation, héritage, interface et surcharge",
+        "Diagramme de classes et diagramme de cas d'utilisation (use case)",
+        "Connaissances de base du langage Java",
+        "Lycée : récursivité, modularité, mise au point et tests, paradigmes de programmation"
+      ]
+    },
+    {
+      "id": "repr",
+      "order": 4,
+      "title": "Représentation de l'information",
+      "short": "Binaire, complément à deux, flottants, Unicode, opérations bit à bit.",
+      "priority": "haute",
+      "description": "Coder et décoder les données en machine. Le jury 2026 relève des lacunes sur les opérateurs bit à bit.",
+      "programme": [
+        "Codage de l'information, représentation symbolique",
+        "Représentation des types simples : booléens, entiers, flottants, chaînes de caractères, tableaux",
+        "Représentation en mémoire des données",
+        "Opérations bit à bit et manipulation d'images (attendus des écrits 2026)"
+      ]
+    },
+    {
+      "id": "archi",
+      "order": 5,
+      "title": "Architectures, systèmes, réseaux",
+      "short": "Von Neumann, logique, assembleur, processus, shell, couches réseau, routage.",
+      "priority": "haute",
+      "description": "Comprendre la machine, le système d'exploitation et le réseau, y compris l'assembleur et la gestion des utilisateurs, au programme 2027.",
+      "programme": [
+        "Organisation générale d'un ordinateur, architecture de von Neumann",
+        "Éléments de base sur les circuits et la logique booléenne",
+        "Éléments de programmation en assembleur",
+        "Système d'exploitation : architecture, processus, système de gestion de fichiers, entrées-sorties",
+        "Commandes de base d'un shell ; gestion des utilisateurs et des ressources",
+        "Réseau : modèle en couches, couches physique et liaison, interconnexion et routage, couche transport",
+        "Lycée : protocoles de routage (RIP, OSPF), sécurisation des communications"
+      ]
+    },
+    {
+      "id": "maths",
+      "order": 6,
+      "title": "Mathématiques pour l'informatique",
+      "short": "Logique, preuves, ensembles, dénombrement, probabilités, automates.",
+      "priority": "haute",
+      "description": "Partie du programme 2027 absente du cahier des charges initial. Le jury 2026 note des difficultés en logique propositionnelle et tables de vérité.",
+      "programme": [
+        "Logique des propositions, preuve, preuve par l'absurde",
+        "Mathématiques discrètes : ensembles et relations",
+        "Bases de dénombrement et de probabilités discrètes",
+        "Graphes : vocabulaire et propriétés élémentaires",
+        "Bases sur les automates et les langages, jusqu'aux expressions rationnelles"
+      ]
+    },
+    {
+      "id": "bdd",
+      "order": 7,
+      "title": "Bases de données",
+      "short": "Modèle relationnel, clés, SQL avancé, algèbre relationnelle, modélisation.",
+      "priority": "moyenne",
+      "description": "Point fort annoncé, mais le jury 2026 a trouvé les requêtes complexes et l'algèbre relationnelle peu réussies.",
+      "programme": [
+        "Données structurées en table",
+        "Modèle de données relationnel et bases de données relationnelles",
+        "Pratique d'un SGBD et maîtrise du langage SQL",
+        "Algèbre relationnelle ; modélisation entité-association ou UML (attendus des écrits 2026)",
+        "Complément : dépendances fonctionnelles et normalisation"
+      ]
+    },
+    {
+      "id": "web",
+      "order": 8,
+      "title": "Web et IHM",
+      "short": "HTTP, client-serveur, HTML, CSS, XML, JavaScript.",
+      "priority": "basse",
+      "description": "Point fort annoncé : réviser le vocabulaire précis et les justifications attendues d'un enseignant.",
+      "programme": [
+        "Accès à l'information sur le Web",
+        "Bases sur le format des données : HTML, CSS, XML",
+        "Modèle client-serveur et un langage côté client (par exemple JavaScript)",
+        "Lycée : requêtes HTTP, formulaires (GET, POST), interactions homme-machine"
+      ]
+    },
+    {
+      "id": "societe",
+      "order": 9,
+      "title": "Histoire, société, IA",
+      "short": "Histoire de l'informatique, k plus proches voisins, numérique responsable.",
+      "priority": "moyenne",
+      "description": "Culture attendue d'un professeur de SNT et de NSI, utile aux deux oraux.",
+      "programme": [
+        "Histoire de l'informatique (programmes SNT et NSI)",
+        "Algorithme des k plus proches voisins (NSI première)",
+        "Données personnelles, RGPD, impacts environnementaux du numérique",
+        "Thèmes de SNT : Internet, Web, réseaux sociaux, données, localisation, objets connectés, photographie numérique"
+      ]
+    },
+    {
+      "id": "didactique",
+      "order": 10,
+      "title": "Didactique et oral 1",
+      "short": "Programmes du lycée, séance, évaluation, erreurs d'élèves, exposé disciplinaire.",
+      "priority": "haute",
+      "description": "Penser en enseignant et réussir l'exposé disciplinaire (coefficient 5) : réalisation informatique, tests, présentation organisée.",
+      "programme": [
+        "Programmes d'informatique du lycée : SNT en seconde, NSI en première et terminale",
+        "Construire une séance et une progression",
+        "Évaluer : diagnostique, formative, sommative ; épreuves du baccalauréat",
+        "Analyser et exploiter les erreurs d'élèves",
+        "Oral 1 : exposé disciplinaire à partir d'un corpus, réalisation informatique et jeux de tests"
+      ]
+    },
+    {
+      "id": "republique",
+      "order": 11,
+      "title": "Oral 2 : République et métier",
+      "short": "Valeurs de la République, laïcité, service public, transition écologique.",
+      "priority": "haute",
+      "description": "Préparer l'entretien (35 min, coefficient 3) : motivation, valeurs de la République, posture de futur professeur.",
+      "programme": [
+        "Valeurs et principes de la République, dont la laïcité",
+        "Droits et obligations du fonctionnaire, dont la neutralité",
+        "Lutte contre les discriminations et les stéréotypes, égalité filles-garçons",
+        "Grands enjeux de la transition écologique à l'École",
+        "Épanouissement de l'élève dans toutes ses dimensions (dont lutte contre le harcèlement)",
+        "Se projeter dans le métier ; présenter sa motivation en 5 minutes"
+      ]
+    }
+  ]
+}

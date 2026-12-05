@@ -1,0 +1,136 @@
+{
+  "topicId": "prog",
+  "questions": [
+    {
+      "id": "prog-ex01",
+      "kind": "code",
+      "title": "Classe Fraction",
+      "difficulty": 2,
+      "tags": [
+        "POO",
+        "méthodes spéciales"
+      ],
+      "validated": false,
+      "prompt": "Écrivez une classe `Fraction` :\n\n- constructeur `Fraction(num, den=1)` : attributs `num` et `den`, fraction **irréductible** et `den > 0` ; lève `ValueError` si `den == 0` ;\n- `a + b` et `a * b` renvoient une **nouvelle** fraction (méthodes `__add__`, `__mul__`) ;\n- `a == b` et `a < b` (méthodes `__eq__`, `__lt__`) ;\n- `str(a)` donne `\"3/4\"`, ou `\"2\"` si le dénominateur vaut 1 (méthode `__str__`).\n\nIndice : `math.gcd(a, b)` donne le PGCD.",
+      "starter": "from math import gcd\n\n\nclass Fraction:\n    def __init__(self, num, den=1):\n        pass\n\n    def __add__(self, autre):\n        pass\n\n    def __mul__(self, autre):\n        pass\n\n    def __eq__(self, autre):\n        pass\n\n    def __lt__(self, autre):\n        pass\n\n    def __str__(self):\n        pass\n",
+      "solution": "from math import gcd\n\n\nclass Fraction:\n    def __init__(self, num, den=1):\n        if den == 0:\n            raise ValueError(\"dénominateur nul\")\n        if den < 0:\n            num, den = -num, -den\n        p = gcd(num, den)\n        self.num = num // p\n        self.den = den // p\n\n    def __add__(self, autre):\n        return Fraction(self.num * autre.den + autre.num * self.den, self.den * autre.den)\n\n    def __mul__(self, autre):\n        return Fraction(self.num * autre.num, self.den * autre.den)\n\n    def __eq__(self, autre):\n        return self.num == autre.num and self.den == autre.den\n\n    def __lt__(self, autre):\n        return self.num * autre.den < autre.num * self.den\n\n    def __str__(self):\n        return str(self.num) if self.den == 1 else f\"{self.num}/{self.den}\"\n",
+      "explanation": "L'objet garantit son invariant (irréductible, dénominateur positif) dès la construction : les autres méthodes peuvent s'appuyer dessus, et l'égalité se teste simplement composante par composante. Les opérations créent de nouveaux objets au lieu de modifier `self`.",
+      "tests": [
+        {
+          "name": "simplification",
+          "code": "f = Fraction(6, 8)\nassert (f.num, f.den) == (3, 4), f\"obtenu {f.num}/{f.den}\"\n"
+        },
+        {
+          "name": "signe au numérateur",
+          "code": "f = Fraction(1, -2)\nassert (f.num, f.den) == (-1, 2)\ng = Fraction(-3, -9)\nassert (g.num, g.den) == (1, 3)\n"
+        },
+        {
+          "name": "dénominateur nul",
+          "code": "try:\n    Fraction(1, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"Fraction(1, 0) doit lever ValueError\")\n"
+        },
+        {
+          "name": "addition",
+          "code": "assert Fraction(1, 2) + Fraction(1, 3) == Fraction(5, 6)\nassert Fraction(1, 2) + Fraction(1, 2) == Fraction(1)\n"
+        },
+        {
+          "name": "multiplication",
+          "code": "assert Fraction(2, 3) * Fraction(9, 4) == Fraction(3, 2)\n"
+        },
+        {
+          "name": "égalité",
+          "code": "assert Fraction(1, 2) == Fraction(2, 4)\nassert not (Fraction(1, 2) == Fraction(1, 3))\n"
+        },
+        {
+          "name": "affichage",
+          "code": "assert str(Fraction(3, 4)) == \"3/4\"\nassert str(Fraction(4, 2)) == \"2\"\nassert str(Fraction(0, 5)) == \"0\"\n"
+        },
+        {
+          "name": "comparaison et tri",
+          "code": "assert Fraction(1, 3) < Fraction(1, 2)\nassert sorted([Fraction(1, 2), Fraction(1, 3), Fraction(3, 4)]) == [Fraction(1, 3), Fraction(1, 2), Fraction(3, 4)]\n"
+        },
+        {
+          "name": "l'addition ne modifie pas",
+          "code": "a = Fraction(1, 2)\nb = a + Fraction(1, 4)\nassert (a.num, a.den) == (1, 2)\nassert b == Fraction(3, 4)\n"
+        }
+      ]
+    },
+    {
+      "id": "prog-ex02",
+      "kind": "code",
+      "title": "Aplatir une liste imbriquée (récursivité)",
+      "difficulty": 2,
+      "tags": [
+        "récursivité",
+        "listes"
+      ],
+      "validated": false,
+      "prompt": "Écrivez la fonction **récursive** `aplatir(l)` qui renvoie une **nouvelle** liste contenant tous les éléments de `l`, en remplaçant chaque sous-liste par ses éléments (à toute profondeur), dans l'ordre. La liste `l` ne doit pas être modifiée.\n\n```python\n>>> aplatir([1, [2, 3], [[4]], 5])\n[1, 2, 3, 4, 5]\n```\n\nIndice : `isinstance(x, list)` teste si `x` est une liste.",
+      "starter": "def aplatir(l):\n    \"\"\"Nouvelle liste des éléments de l, sous-listes dépliées.\"\"\"\n    return l\n",
+      "solution": "def aplatir(l):\n    \"\"\"Nouvelle liste des éléments de l, sous-listes dépliées.\"\"\"\n    res = []\n    for x in l:\n        if isinstance(x, list):\n            res.extend(aplatir(x))\n        else:\n            res.append(x)\n    return res\n",
+      "explanation": "Cas de base implicite : une liste sans sous-liste ne déclenche aucun appel récursif. Chaque appel porte sur une sous-liste strictement plus petite (en profondeur), ce qui garantit la terminaison. La liste de départ n'est jamais modifiée : on construit `res`.",
+      "tests": [
+        {
+          "name": "exemple",
+          "code": "assert aplatir([1, [2, 3], [[4]], 5]) == [1, 2, 3, 4, 5]\n"
+        },
+        {
+          "name": "listes vides",
+          "code": "assert aplatir([]) == []\nassert aplatir([[[]]]) == []\n"
+        },
+        {
+          "name": "chaînes",
+          "code": "assert aplatir([\"a\", [\"b\", [\"c\"]]]) == [\"a\", \"b\", \"c\"]\n"
+        },
+        {
+          "name": "pas de modification",
+          "code": "l = [1, [2]]\naplatir(l)\nassert l == [1, [2]], \"la liste de départ a été modifiée\"\n"
+        },
+        {
+          "name": "profondeur 200",
+          "code": "l = [0]\nfor i in range(1, 200):\n    l = [i, l]\nassert aplatir(l) == list(range(199, -1, -1))\n"
+        }
+      ]
+    },
+    {
+      "id": "prog-ex03",
+      "kind": "code",
+      "title": "Fréquence des mots (dictionnaires)",
+      "difficulty": 1,
+      "tags": [
+        "dictionnaires",
+        "chaînes"
+      ],
+      "validated": false,
+      "prompt": "Écrivez :\n\n- `frequences(texte)` : un dictionnaire qui associe à chaque mot (en **minuscules**) son nombre d'apparitions. Les mots sont séparés par des espaces ; retirez les signes `.,;:!?` au début et à la fin de chaque mot ; ignorez les mots devenus vides ;\n- `plus_frequent(texte)` : le mot le plus fréquent ; en cas d'égalité, le premier dans l'ordre alphabétique ; `None` si le texte ne contient aucun mot.\n\n```python\n>>> frequences(\"Oui, oui ! Non.\")\n{'oui': 2, 'non': 1}\n```",
+      "starter": "def frequences(texte):\n    \"\"\"Dictionnaire mot -> nombre d'apparitions.\"\"\"\n    return {}\n\n\ndef plus_frequent(texte):\n    \"\"\"Mot le plus fréquent (ordre alphabétique en cas d'égalité), ou None.\"\"\"\n    return None\n",
+      "solution": "def frequences(texte):\n    \"\"\"Dictionnaire mot -> nombre d'apparitions.\"\"\"\n    compte = {}\n    for mot in texte.split():\n        mot = mot.strip(\".,;:!?\").lower()\n        if mot:\n            compte[mot] = compte.get(mot, 0) + 1\n    return compte\n\n\ndef plus_frequent(texte):\n    \"\"\"Mot le plus fréquent (ordre alphabétique en cas d'égalité), ou None.\"\"\"\n    compte = frequences(texte)\n    meilleur = None\n    for mot, n in compte.items():\n        if meilleur is None or n > compte[meilleur] or (n == compte[meilleur] and mot < meilleur):\n            meilleur = mot\n    return meilleur\n",
+      "explanation": "`compte.get(mot, 0)` évite de tester si la clé existe. Pour `plus_frequent`, on parcourt les **couples** (clé, valeur) avec `items()` : la clé est le mot, la valeur le nombre. Variante : `min(compte, key=lambda m: (-compte[m], m))`.",
+      "tests": [
+        {
+          "name": "exemple",
+          "code": "assert frequences(\"Le chat et le chien\") == {\"le\": 2, \"chat\": 1, \"et\": 1, \"chien\": 1}\n"
+        },
+        {
+          "name": "ponctuation",
+          "code": "assert frequences(\"Oui, oui ! Non.\") == {\"oui\": 2, \"non\": 1}\n"
+        },
+        {
+          "name": "texte vide",
+          "code": "assert frequences(\"\") == {}\nassert frequences(\"   \") == {}\n"
+        },
+        {
+          "name": "égalité : ordre alphabétique",
+          "code": "assert plus_frequent(\"b a b a c\") == \"a\"\n"
+        },
+        {
+          "name": "casse",
+          "code": "assert plus_frequent(\"Python python PYTHON java\") == \"python\"\n"
+        },
+        {
+          "name": "aucun mot",
+          "code": "assert plus_frequent(\"\") is None\nassert plus_frequent(\"! ?\") is None\n"
+        }
+      ]
+    }
+  ]
+}

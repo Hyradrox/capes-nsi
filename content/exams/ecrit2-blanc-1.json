@@ -1,0 +1,137 @@
+{
+  "id": "ecrit2-blanc-1",
+  "title": "Écrit 2 blanc n° 1 : un réseau de vélos en libre-service",
+  "kind": "ecrit2",
+  "durationMin": 240,
+  "phases": [
+    {
+      "label": "Épreuve écrite",
+      "min": 240
+    }
+  ],
+  "validated": false,
+  "intro": "**Sujet original** construit sur le modèle de l'épreuve disciplinaire appliquée de 2026 : quatre exercices indépendants autour d'une même situation, avec des **documents annexes** (à ouvrir ci-dessous). Durée : 4 heures. Barème indicatif sur 20.\n\nOn vous demande d'analyser des solutions existantes, de les compléter et de les faire évoluer. Le jury attend des explications simples, claires, illustrées par des exemples.\n\n- Exercice 1 : représentation binaire, opérations bit à bit (5 points)\n- Exercice 2 : graphes, programmation objet, Dijkstra (6 points)\n- Exercice 3 : logique propositionnelle (4 points)\n- Exercice 4 : modélisation, algèbre relationnelle et SQL (5 points)",
+  "parts": [
+    {
+      "id": "ex1",
+      "title": "Exercice 1 : l'état d'une station (document 1)",
+      "questions": [
+        {
+          "id": "q1-1",
+          "points": 1.5,
+          "prompt": "Une station envoie l'état `0xA14B`. Donner son écriture binaire, puis décoder chaque information du document 1.",
+          "corrige": "`0xA14B` = `1010 0001 0100 1011`.\n\n- bits 0 à 5 : `001011` = **11 vélos** ;\n- bits 6 à 11 : `000101` = **5 places libres** ;\n- bit 12 : 0 : **pas en maintenance** ;\n- bit 13 : 1 : **paiement par carte opérationnel** ;\n- bits 14-15 : `10` = **niveau de charge 2**.\n\nBarème : conversion (0,5) ; décodage (1)."
+        },
+        {
+          "id": "q1-2",
+          "points": 1,
+          "prompt": "Écrire les fonctions `nb_velos(etat)` et `places_libres(etat)`, en n'utilisant que des opérateurs bit à bit.",
+          "corrige": "```python\ndef nb_velos(etat):\n    return etat & 0x3F            # 0x3F = 0b111111\n\ndef places_libres(etat):\n    return (etat >> 6) & 0x3F\n```\n\nBarème : masque (0,5) ; décalage (0,5). Le rapport 2026 relève des lacunes sur ces opérateurs."
+        },
+        {
+          "id": "q1-3",
+          "points": 1,
+          "prompt": "Écrire `debut_maintenance(etat)` et `fin_maintenance(etat)` qui renvoient le nouvel état avec le bit 12 respectivement mis à 1 et mis à 0, sans modifier les autres bits.",
+          "corrige": "```python\ndef debut_maintenance(etat):\n    return etat | (1 << 12)\n\ndef fin_maintenance(etat):\n    return etat & ~(1 << 12)\n```\n\nPour rester sur 16 bits, on peut écrire `etat & (0xFFFF ^ (1 << 12))`. Barème : 0,5 + 0,5."
+        },
+        {
+          "id": "q1-4",
+          "points": 1.5,
+          "prompt": "Écrire `encoder(velos, places, maintenance, carte, charge)` qui construit l'état (les deux booléens sont des `bool`). La fonction lève `ValueError` si une valeur ne tient pas dans son champ. Pourquoi une station de 70 places ne peut-elle pas être décrite avec ce format ?",
+          "corrige": "```python\ndef encoder(velos, places, maintenance, carte, charge):\n    if not (0 <= velos <= 63 and 0 <= places <= 63 and 0 <= charge <= 3):\n        raise ValueError(\"valeur hors du champ\")\n    return (velos | (places << 6) | (int(maintenance) << 12)\n            | (int(carte) << 13) | (charge << 14))\n```\n\nUn champ de 6 bits code au plus `2⁶ − 1 = 63` : une station de 70 places peut avoir plus de 63 vélos ou places libres. Il faudrait au moins 7 bits par champ (donc revoir le format).\n\nBarème : code (1) ; justification (0,5)."
+        }
+      ]
+    },
+    {
+      "id": "ex2",
+      "title": "Exercice 2 : temps de trajet entre stations (documents 2 et 3)",
+      "questions": [
+        {
+          "id": "q2-1",
+          "points": 1,
+          "prompt": "Écrire les instructions qui créent l'objet `r` représentant le réseau du document 2. Dessiner le graphe obtenu.",
+          "corrige": "```python\nr = Reseau()\nfor a, b, m in [(\"Gare\", \"Mairie\", 4), (\"Gare\", \"Lycée\", 7), (\"Mairie\", \"Lycée\", 2),\n                (\"Mairie\", \"Parc\", 6), (\"Lycée\", \"Parc\", 3), (\"Parc\", \"Stade\", 5)]:\n    r.ajouter_trajet(a, b, m)\n```\n\nGraphe non orienté pondéré à 5 sommets et 6 arêtes, avec les durées sur les arêtes.\n\nBarème : code (0,5) ; schéma lisible et pondéré (0,5)."
+        },
+        {
+          "id": "q2-2",
+          "points": 1.5,
+          "prompt": "On exécute `accessibles(r, \"Stade\")` (document 2). Que se passe-t-il ? Corriger la fonction, puis donner sa complexité.",
+          "corrige": "La fonction ne mémorise pas les stations déjà découvertes : depuis Stade on empile Parc, depuis Parc on réempile Stade, etc. La pile ne se vide jamais : **boucle infinie** (et `vus` grossit sans fin).\n\n```python\ndef accessibles(reseau, depart):\n    vus = {depart}\n    a_voir = [depart]\n    while a_voir:\n        s = a_voir.pop()\n        for v, _ in reseau.adj[s]:\n            if v not in vus:\n                vus.add(v)\n                a_voir.append(v)\n    return vus\n```\n\nAvec un ensemble, le test `v not in vus` est en temps constant en moyenne : complexité O(n + m). Avec une liste, chaque test coûterait O(n).\n\nBarème : diagnostic (0,5) ; correction (0,5) ; complexité justifiée (0,5)."
+        },
+        {
+          "id": "q2-3",
+          "points": 2,
+          "prompt": "Appliquer **à la main** l'algorithme de Dijkstra (document 3) depuis `Gare`. Présenter les étapes dans un tableau, puis donner la durée minimale et le trajet de Gare à Stade.",
+          "corrige": "| Étape | Station fixée | Gare | Mairie | Lycée | Parc | Stade |\n| --- | --- | --- | --- | --- | --- | --- |\n| 0 | — | 0 | ∞ | ∞ | ∞ | ∞ |\n| 1 | Gare (0) | 0 | 4 | 7 | ∞ | ∞ |\n| 2 | Mairie (4) | | 4 | **6** | 10 | ∞ |\n| 3 | Lycée (6) | | | 6 | **9** | ∞ |\n| 4 | Parc (9) | | | | 9 | 14 |\n| 5 | Stade (14) | | | | | 14 |\n\nDurée minimale : **14 minutes**, par Gare → Mairie → Lycée → Parc → Stade (4 + 2 + 3 + 5). Le trajet direct Gare → Lycée (7) est battu par le détour par la Mairie (6).\n\nBarème : tableau correct (1,25) ; résultat et trajet (0,75). Le jury attend une explication illustrée par l'exemple."
+        },
+        {
+          "id": "q2-4",
+          "points": 1.5,
+          "prompt": "Modifier `dijkstra` pour qu'elle renvoie aussi un dictionnaire `pred` (station précédente sur un plus court chemin), puis écrire `chemin(pred, depart, arrivee)` qui renvoie la liste des stations du trajet.",
+          "corrige": "Dans `dijkstra` : initialiser `pred = {}` ; lors d'une amélioration, ajouter `pred[v] = s` ; renvoyer `dist, pred`.\n\n```python\ndef chemin(pred, depart, arrivee):\n    res = [arrivee]\n    while res[-1] != depart:\n        res.append(pred[res[-1]])\n    res.reverse()\n    return res\n```\n\nSur l'exemple : `['Gare', 'Mairie', 'Lycée', 'Parc', 'Stade']`. Si `arrivee` n'est pas accessible, `pred[...]` lève `KeyError` : on peut le tester avant.\n\nBarème : mise à jour de `pred` (0,5) ; reconstruction (0,75) ; cas inaccessible (0,25)."
+        }
+      ]
+    },
+    {
+      "id": "ex3",
+      "title": "Exercice 3 : règles de régulation (document 4)",
+      "questions": [
+        {
+          "id": "q3-1",
+          "points": 1,
+          "prompt": "Traduire les règles 1, 2 et 3 en formules de logique propositionnelle.",
+          "corrige": "- R1 : `(P ∨ V) ∧ ¬M → R`\n- R2 : `M → ¬R`\n- R3 : `¬(P ∧ V)`\n\nBarème : R1 (0,5) ; R2 et R3 (0,25 chacune)."
+        },
+        {
+          "id": "q3-2",
+          "points": 1.5,
+          "prompt": "On suppose la station **non vide** (V faux). Construire la table de vérité de `R1 ∧ R2` en fonction de P, M et R, et indiquer les situations autorisées.",
+          "corrige": "Avec V faux, R1 devient `(P ∧ ¬M) → R`.\n\n| P | M | R | R1 | R2 | R1 ∧ R2 |\n| --- | --- | --- | --- | --- | --- |\n| 0 | 0 | 0 | 1 | 1 | 1 |\n| 0 | 0 | 1 | 1 | 1 | 1 |\n| 0 | 1 | 0 | 1 | 1 | 1 |\n| 0 | 1 | 1 | 1 | 0 | 0 |\n| 1 | 0 | 0 | 0 | 1 | 0 |\n| 1 | 0 | 1 | 1 | 1 | 1 |\n| 1 | 1 | 0 | 1 | 1 | 1 |\n| 1 | 1 | 1 | 1 | 0 | 0 |\n\nInterdit : une station pleine hors maintenance sans camion ; un camion vers une station en maintenance.\n\nBarème : 8 lignes correctes (1) ; interprétation (0,5)."
+        },
+        {
+          "id": "q3-3",
+          "points": 1.5,
+          "prompt": "Montrer que les règles 2 et 4 sont **incompatibles** dès qu'une station est en maintenance. Quelle conséquence aurait l'ajout de la règle 4 ? Proposer une solution adaptée.",
+          "corrige": "R4 : `M → R`. Si M est vrai, R2 impose ¬R et R4 impose R : contradiction. Donc `R2 ∧ R4` n'est satisfiable qu'avec M faux : ajouter R4 reviendrait à **interdire toute maintenance**, ce qui n'est évidemment pas l'intention.\n\nSolution : distinguer deux actions. Par exemple, une variable **C** « un camion de maintenance est envoyé » et la règle `M → C`, en gardant `M → ¬R`. Ou fixer une priorité explicite entre les règles.\n\nBarème : démonstration (0,75) ; conséquence (0,25) ; solution argumentée (0,5)."
+        }
+      ]
+    },
+    {
+      "id": "ex4",
+      "title": "Exercice 4 : la base de données du service (document 5)",
+      "questions": [
+        {
+          "id": "q4-1",
+          "points": 1.5,
+          "prompt": "Proposer un schéma relationnel (ou un diagramme entité-association avec cardinalités) répondant au document 5. Souligner les clés primaires et indiquer les clés étrangères.",
+          "corrige": "```text\nFormule(#id_formule, libelle, prix_mensuel)\nUsager(#id_u, nom, courriel, date_inscription, id_formule → Formule)\nVelo(#num_velo, modele, mise_en_service)\nStation(#id_s, nom, capacite)\nLocation(#id_loc, id_u → Usager, num_velo → Velo,\n         depart → Station, h_depart, arrivee → Station, h_arrivee)\n```\n\n`id_formule` peut être `NULL` (au plus une formule). `Location` référence deux fois `Station` (départ et arrivée).\n\nBarème : tables et attributs (0,5) ; clés primaires (0,5) ; clés étrangères dont la double référence à `Station` (0,5)."
+        },
+        {
+          "id": "q4-2",
+          "points": 1,
+          "prompt": "Exprimer en algèbre relationnelle : « nom des usagers ayant loué un vélo au départ de la station nommée `'Gare'` ».",
+          "corrige": "`π_{nom}( Usager ⋈ Location ⋈_{depart = id_s} ρ_{nom → nom_station}(σ_{nom = 'Gare'}(Station)) )`\n\nLe renommage évite de confondre le `nom` de l'usager et celui de la station.\n\nBarème : sélection (0,25) ; jointures et condition (0,5) ; projection (0,25)."
+        },
+        {
+          "id": "q4-3",
+          "points": 1,
+          "prompt": "Écrire une requête SQL donnant, pour chaque station, son nom et le nombre de locations parties de cette station, de la plus utilisée à la moins utilisée.",
+          "corrige": "```sql\nSELECT S.nom, COUNT(*) AS nb\nFROM Location AS L\nJOIN Station AS S ON L.depart = S.id_s\nGROUP BY S.id_s, S.nom\nORDER BY nb DESC;\n```\n\nPour inclure les stations sans location : `Station LEFT JOIN Location` et `COUNT(L.id_loc)`."
+        },
+        {
+          "id": "q4-4",
+          "points": 1,
+          "prompt": "Écrire une requête SQL donnant le numéro des vélos qui n'ont **pas** été loués depuis le 1er janvier 2027.",
+          "corrige": "```sql\nSELECT num_velo FROM Velo\nWHERE num_velo NOT IN (\n    SELECT num_velo FROM Location\n    WHERE h_depart >= '2027-01-01'\n);\n```\n\nBarème : sous-requête (0,5) ; condition de date et négation (0,5)."
+        },
+        {
+          "id": "q4-5",
+          "points": 0.5,
+          "prompt": "Écrire une requête SQL donnant le nom et le courriel des usagers sans formule d'abonnement.",
+          "corrige": "```sql\nSELECT nom, courriel FROM Usager WHERE id_formule IS NULL;\n```\n\n`= NULL` ne renvoie aucune ligne."
+        }
+      ]
+    }
+  ],
+  "documents": "### Document 1 : codage de l'état d'une station\n\nL'état d'une station est un entier sur 16 bits (bit 0 = bit de poids faible) :\n\n| Bits | Information |\n| --- | --- |\n| 0 à 5 | nombre de vélos disponibles (0 à 63) |\n| 6 à 11 | nombre de places libres (0 à 63) |\n| 12 | 1 si la station est en maintenance |\n| 13 | 1 si le paiement par carte fonctionne |\n| 14 et 15 | niveau de charge de la borne (0 à 3) |\n\n### Document 2 : extrait du code du réseau\n\n```python\nclass Reseau:\n    def __init__(self):\n        self.adj = {}   # station -> liste de couples (voisine, minutes)\n\n    def ajouter_station(self, s):\n        if s not in self.adj:\n            self.adj[s] = []\n\n    def ajouter_trajet(self, a, b, minutes):\n        self.ajouter_station(a)\n        self.ajouter_station(b)\n        self.adj[a].append((b, minutes))\n        self.adj[b].append((a, minutes))\n\n\ndef accessibles(reseau, depart):\n    vus = []\n    a_voir = [depart]\n    while a_voir:\n        s = a_voir.pop()\n        vus.append(s)\n        for v, _ in reseau.adj[s]:\n            a_voir.append(v)\n    return vus\n```\n\nTrajets du réseau étudié (durées en minutes) : Gare–Mairie 4, Gare–Lycée 7, Mairie–Lycée 2, Mairie–Parc 6, Lycée–Parc 3, Parc–Stade 5.\n\n### Document 3 : principe de l'algorithme de Dijkstra\n\nOn maintient une distance provisoire pour chaque station (0 pour le départ, l'infini pour les autres). À chaque étape, on choisit la station non encore fixée de plus petite distance provisoire, on la fixe, puis on essaie d'améliorer la distance de chacune de ses voisines en passant par elle. Les durées étant positives, une distance fixée ne peut plus diminuer.\n\n```python\nimport heapq\n\ndef dijkstra(reseau, depart):\n    dist = {depart: 0}\n    tas = [(0, depart)]\n    fixees = set()\n    while tas:\n        d, s = heapq.heappop(tas)\n        if s in fixees:\n            continue\n        fixees.add(s)\n        for v, m in reseau.adj[s]:\n            if v not in dist or d + m < dist[v]:\n                dist[v] = d + m\n                heapq.heappush(tas, (d + m, v))\n    return dist\n```\n\n### Document 4 : règles de régulation\n\nVariables : **P** « la station est pleine », **V** « la station est vide », **M** « la station est en maintenance », **R** « un camion de régulation est envoyé ».\n\n- Règle 1 : si la station est pleine ou vide, et qu'elle n'est pas en maintenance, on envoie un camion de régulation.\n- Règle 2 : on n'envoie jamais de camion de régulation à une station en maintenance.\n- Règle 3 : une station ne peut pas être à la fois pleine et vide.\n- Règle 4 (proposée par un employé) : si une station est en maintenance, on lui envoie un camion de régulation pour récupérer ses vélos.\n\n### Document 5 : besoins de gestion\n\nLe service enregistre les usagers (nom, courriel, date d'inscription) et les formules d'abonnement (libellé, prix mensuel). Un usager a au plus une formule en cours. Les vélos ont un numéro, un modèle et une date de mise en service. Les stations ont un nom et une capacité. Chaque location concerne un usager et un vélo, avec une station et une heure de départ, une station et une heure d'arrivée."
+}

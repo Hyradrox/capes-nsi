@@ -1,0 +1,90 @@
+{
+  "id": "oral2-blanc-1",
+  "title": "Oral 2 blanc : entretien avec le jury",
+  "kind": "oral2",
+  "durationMin": 35,
+  "phases": [
+    {
+      "label": "Présentation",
+      "min": 5
+    },
+    {
+      "label": "Échange sur la présentation",
+      "min": 10
+    },
+    {
+      "label": "Entretien (deux questions)",
+      "min": 20
+    }
+  ],
+  "validated": false,
+  "intro": "**Simulation originale** de l'épreuve d'entretien (35 minutes, sans préparation). Idéalement, demandez à une personne de jouer le jury et de lire les questions ; sinon, répondez à voix haute en vous chronométrant.\n\nLe jury évalue votre connaissance des valeurs et principes de la République, votre compréhension du service public d'éducation et des droits et devoirs des agents, votre regard sur la transition écologique et l'épanouissement des élèves, et votre capacité à vous projeter dans le métier.\n\nLes questions marquées « banque » servent à s'entraîner lors d'autres passages.",
+  "parts": [
+    {
+      "id": "presentation",
+      "title": "Présentation et échange",
+      "questions": [
+        {
+          "id": "p1",
+          "points": 4,
+          "prompt": "Présentez en **5 minutes** votre parcours, vos expériences et votre motivation pour devenir professeur de NSI.",
+          "corrige": "Grille : structure annoncée (parcours, expériences, motivation, projection) ; exemples **concrets** (stage, tutorat, projet, engagement) ; lien entre compétences de développeur et enseignement (projets, tests, accessibilité, travail en équipe) ; motivation objectivée (pas seulement « j'aime l'informatique ») ; temps respecté. Le jury 2026 rappelle qu'« objectiver sa motivation est un des attendus »."
+        },
+        {
+          "id": "p2",
+          "points": 3,
+          "prompt": "Échange : « Qu'est-ce qui, dans votre formation de développeur web et mobile, vous servira en classe ? Et qu'allez-vous devoir apprendre ? »",
+          "corrige": "Pistes : démarche de projet, gestion de versions, tests, accessibilité, sens de l'utilisateur. À apprendre : la didactique (comment les élèves apprennent), la gestion de classe, les parties plus théoriques du programme (algorithmique, preuves, réseaux). Montrer une posture de **futur professeur** qui continue à se former (formation initiale, inspection, communauté des enseignants de NSI)."
+        },
+        {
+          "id": "p3",
+          "points": 2,
+          "prompt": "Échange : « Citez les personnels d'un lycée avec lesquels vous travaillerez, et leur rôle. »",
+          "corrige": "Proviseur et adjoint ; CPE (vie scolaire, suivi des élèves) ; assistants d'éducation ; professeur principal ; psychologue de l'Éducation nationale (orientation) ; infirmier ou infirmière ; assistant ou assistante de service social ; adjoint gestionnaire ; référent numérique. Le jury 2026 note que « la connaissance fine de l'établissement scolaire et de ses différents personnels fait défaut »."
+        }
+      ]
+    },
+    {
+      "id": "entretien",
+      "title": "Entretien : question générale et question contextualisée",
+      "questions": [
+        {
+          "id": "g1",
+          "points": 5,
+          "prompt": "**Question générale (valeurs de la République).** « En quoi la laïcité protège-t-elle les élèves ? »",
+          "corrige": "Pistes : liberté de conscience de chaque élève ; égalité de traitement quelles que soient les convictions ; protection contre le prosélytisme (loi de 2004 pour les élèves, neutralité stricte des personnels) ; un espace commun pour apprendre et débattre de façon argumentée ; aucun enseignement ne peut être contesté au nom de convictions. Références : loi de 1905, lois Ferry, loi de 2004, Charte de la laïcité à l'École (2013). Montrer comment on la fait vivre en classe : explication, dialogue, exemplarité."
+        },
+        {
+          "id": "c1",
+          "points": 6,
+          "prompt": "**Question contextualisée.** « Pendant une recherche sur l'histoire de l'informatique en NSI, un élève affirme à voix haute que \" l'informatique, ce n'est pas pour les filles \". Plusieurs élèves rient. Quels enjeux identifiez-vous ? Comment réagissez-vous ? »",
+          "corrige": "Enjeux : égalité filles-garçons, lutte contre les stéréotypes et les discriminations, climat de classe, orientation des élèves (les filles sont très minoritaires en NSI), respect d'autrui.\n\nRéponse graduée : rappel immédiat et calme de la règle, sans humilier ; rebond pédagogique (Ada Lovelace, Grace Hopper, Margaret Hamilton… cf. leçon) ; échange individuel avec l'élève ; information du professeur principal ou du CPE si cela se répète ; action plus large en équipe (intervenantes, concours ou stages pour les filles, attention aux conseils d'orientation). La question « n'appelle pas une réponse pratique » unique : l'essentiel est d'**identifier les enjeux** et de montrer qu'on agit en équipe."
+        },
+        {
+          "id": "b1",
+          "points": 0.5,
+          "prompt": "**Banque — contextualisée.** « Vous découvrez sur un réseau social des messages humiliants visant un élève de votre classe. »",
+          "corrige": "Enjeux : cyberharcèlement, protection de l'élève, dignité. Agir : ne pas rester seul, informer la direction et le CPE, protocole du programme pHARe, écoute de l'élève, conservation des preuves, famille, 3018. Le harcèlement scolaire est un délit (loi du 2 mars 2022). Le cas échéant, signalement (article 40)."
+        },
+        {
+          "id": "b2",
+          "points": 0.5,
+          "prompt": "**Banque — générale.** « Comment l'enseignement de l'informatique peut-il contribuer à la transition écologique ? »",
+          "corrige": "Empreinte du numérique (fabrication des terminaux), sobriété, durée de vie du matériel, projets avec des capteurs et des données ouvertes sur l'environnement, esprit critique sur les usages, lien avec les éco-délégués et les projets d'établissement (E3D)."
+        },
+        {
+          "id": "b3",
+          "points": 0.5,
+          "prompt": "**Banque — générale.** « Qu'implique pour vous l'obligation de neutralité ? »",
+          "corrige": "Pas de signe religieux ni de propagande politique ou religieuse dans le service ; égalité de traitement des élèves ; réserve dans l'expression publique ; mais liberté d'opinion préservée. La neutralité protège les élèves et la confiance des familles dans le service public."
+        },
+        {
+          "id": "b4",
+          "points": 0.5,
+          "prompt": "**Banque — contextualisée.** « Lors d'une séance sur les données personnelles, un élève refuse d'en parler car \" ses parents lui interdisent les réseaux sociaux \". »",
+          "corrige": "Enjeux : obligation scolaire (le programme de SNT s'applique à tous), respect du choix familial sur les usages privés, éducation aux médias et à l'information. Réponse : expliquer que la séance n'oblige pas à utiliser un réseau social mais à le comprendre ; adapter l'activité (études de cas) ; dialogue avec la famille si besoin, avec le professeur principal."
+        }
+      ]
+    }
+  ]
+}

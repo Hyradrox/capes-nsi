@@ -1,0 +1,170 @@
+{
+  "topicId": "algo",
+  "questions": [
+    {
+      "id": "algo-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["complexité", "dichotomie"],
+      "validated": false,
+      "prompt": "Quelle est la complexité dans le pire cas d'une recherche dichotomique dans un tableau **trié** de `n` éléments ?",
+      "choices": [
+        { "id": "a", "text": "O(1)" },
+        { "id": "b", "text": "O(log n)", "correct": true },
+        { "id": "c", "text": "O(n)" },
+        { "id": "d", "text": "O(n log n)" }
+      ],
+      "explanation": "À chaque tour, la zone de recherche est au moins divisée par deux. Après `k` tours il reste au plus `n / 2^k` éléments : il faut environ `log₂(n)` tours pour arriver à une zone vide."
+    },
+    {
+      "id": "algo-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["complexité", "tris"],
+      "validated": false,
+      "prompt": "On applique le tri par insertion à un tableau de `n` éléments **déjà trié**. Combien de comparaisons entre éléments effectue-t-il ?",
+      "choices": [
+        { "id": "a", "text": "Environ `n` (exactement `n − 1`)", "correct": true },
+        { "id": "b", "text": "Environ `n log n`" },
+        { "id": "c", "text": "Environ `n² / 2`" },
+        { "id": "d", "text": "Aucune" }
+      ],
+      "explanation": "Pour chaque élément à partir du deuxième, une seule comparaison suffit : l'élément précédent est déjà plus petit, la boucle interne s'arrête aussitôt. C'est le meilleur cas, linéaire."
+    },
+    {
+      "id": "algo-q03",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["tris", "diviser pour régner"],
+      "validated": false,
+      "prompt": "Quelles affirmations sur le **tri fusion** (version classique) sont vraies ?",
+      "choices": [
+        { "id": "a", "text": "Sa complexité dans le pire cas est O(n log n).", "correct": true },
+        { "id": "b", "text": "Il est stable.", "correct": true },
+        { "id": "c", "text": "Il trie en place, sans mémoire supplémentaire proportionnelle à `n`." },
+        { "id": "d", "text": "Il applique la méthode « diviser pour régner ».", "correct": true }
+      ],
+      "explanation": "Le tri fusion découpe en deux, trie récursivement et fusionne : O(n log n) dans tous les cas. La fusion prend l'élément de gauche en cas d'égalité, ce qui le rend stable. En revanche, la fusion classique utilise un tableau auxiliaire : mémoire O(n)."
+    },
+    {
+      "id": "algo-q04",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["complexité"],
+      "validated": false,
+      "prompt": "Combien de fois l'instruction `c += 1` est-elle exécutée ?\n\n```python\nc = 0\nfor i in range(n):\n    for j in range(i, n):\n        c += 1\n```",
+      "choices": [
+        { "id": "a", "text": "`n`" },
+        { "id": "b", "text": "`n²`" },
+        { "id": "c", "text": "`n(n + 1) / 2`", "correct": true },
+        { "id": "d", "text": "`n(n − 1) / 2`" }
+      ],
+      "explanation": "Pour `i` donné, la boucle interne fait `n − i` tours. Total : `n + (n − 1) + … + 1 = n(n + 1)/2`. La complexité est donc quadratique."
+    },
+    {
+      "id": "algo-q05",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["terminaison", "variant", "dichotomie"],
+      "validated": false,
+      "prompt": "Dans la recherche dichotomique ci-dessous, quelle quantité est un **variant** qui prouve la terminaison ?\n\n```python\ng, d = 0, len(t) - 1\nwhile g <= d:\n    m = (g + d) // 2\n    if t[m] == x:\n        return m\n    elif t[m] < x:\n        g = m + 1\n    else:\n        d = m - 1\nreturn -1\n```",
+      "choices": [
+        { "id": "a", "text": "`m`" },
+        { "id": "b", "text": "`d − g + 1`", "correct": true },
+        { "id": "c", "text": "`g`" },
+        { "id": "d", "text": "`x − t[m]`" }
+      ],
+      "explanation": "`d − g + 1` est la taille de la zone de recherche : c'est un entier positif tant que la boucle tourne, et il diminue strictement à chaque tour (soit `g` augmente, soit `d` diminue). `g` augmente mais n'est pas un entier qui décroît vers 0 ; `x − t[m]` n'a pas de raison de décroître."
+    },
+    {
+      "id": "algo-q06",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["glouton", "rendu de monnaie"],
+      "validated": false,
+      "prompt": "Avec les pièces {1, 3, 4}, on rend la somme 6 par l'algorithme **glouton** (toujours la plus grande pièce possible). Que se passe-t-il ?",
+      "choices": [
+        { "id": "a", "text": "Il rend 3 + 3, ce qui est optimal." },
+        { "id": "b", "text": "Il rend 4 + 1 + 1, alors que 3 + 3 utilise moins de pièces.", "correct": true },
+        { "id": "c", "text": "Il échoue car 6 n'est pas une pièce." },
+        { "id": "d", "text": "Il rend 4 + 1 + 1, ce qui est optimal." }
+      ],
+      "explanation": "Le glouton prend 4, reste 2, puis 1 et 1 : 3 pièces. Or 3 + 3 n'en utilise que 2. Ce contre-exemple montre que le glouton n'est pas optimal pour tout système de pièces ; la programmation dynamique, elle, donne toujours l'optimum."
+    },
+    {
+      "id": "algo-q07",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["programmation dynamique"],
+      "validated": false,
+      "prompt": "Quelles propriétés d'un problème rendent la **programmation dynamique** pertinente ?",
+      "choices": [
+        { "id": "a", "text": "Les mêmes sous-problèmes reviennent plusieurs fois (ils se chevauchent).", "correct": true },
+        { "id": "b", "text": "Une solution optimale se construit à partir de solutions optimales de sous-problèmes.", "correct": true },
+        { "id": "c", "text": "Les données d'entrée doivent être triées." },
+        { "id": "d", "text": "Le problème doit pouvoir se résoudre par un algorithme glouton." }
+      ],
+      "explanation": "Chevauchement des sous-problèmes (sinon, diviser pour régner suffit) et sous-structure optimale : ce sont les deux conditions. On mémorise alors les résultats (mémoïsation ou tabulation) pour ne les calculer qu'une fois."
+    },
+    {
+      "id": "algo-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["récursivité", "complexité"],
+      "validated": false,
+      "prompt": "Quelle est la complexité de cette fonction ?\n\n```python\ndef fibo(n):\n    if n <= 1:\n        return n\n    return fibo(n - 1) + fibo(n - 2)\n```",
+      "choices": [
+        { "id": "a", "text": "Linéaire" },
+        { "id": "b", "text": "Quadratique" },
+        { "id": "c", "text": "Exponentielle", "correct": true },
+        { "id": "d", "text": "Logarithmique" }
+      ],
+      "explanation": "Le coût vérifie `T(n) = T(n − 1) + T(n − 2) + c` : il croît comme la suite de Fibonacci elle-même, environ `1,618ⁿ`. Les mêmes valeurs sont recalculées de nombreuses fois ; la mémoïsation rend le calcul linéaire."
+    },
+    {
+      "id": "algo-q09",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["invariant", "tris"],
+      "validated": false,
+      "prompt": "Tri par **sélection** : à chaque tour `i`, on cherche le minimum de `t[i..n−1]` et on l'échange avec `t[i]`. Quel est l'invariant au début du tour `i` ?",
+      "choices": [
+        { "id": "a", "text": "`t[0..i−1]` est trié et contient les `i` plus petits éléments du tableau.", "correct": true },
+        { "id": "b", "text": "`t[i..n−1]` est trié." },
+        { "id": "c", "text": "`t[0..i−1]` contient les `i` plus grands éléments du tableau." },
+        { "id": "d", "text": "Le tableau entier est trié." }
+      ],
+      "explanation": "Chaque tour place le plus petit élément restant à la position `i`. La partie gauche est donc triée **et** définitive : elle contient les plus petits éléments. C'est la différence avec le tri par insertion, où `t[0..i−1]` est trié mais pas définitif."
+    },
+    {
+      "id": "algo-q10",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["complexité", "python"],
+      "validated": false,
+      "prompt": "Quelles affirmations sur le coût des opérations Python sont vraies (`n` = nombre d'éléments) ?",
+      "choices": [
+        { "id": "a", "text": "`x in liste` coûte O(n).", "correct": true },
+        { "id": "b", "text": "`x in ensemble` (un `set`) coûte O(1) en moyenne.", "correct": true },
+        { "id": "c", "text": "`liste.append(x)` coûte O(n) à chaque appel." },
+        { "id": "d", "text": "`liste.pop(0)` coûte O(n).", "correct": true }
+      ],
+      "explanation": "Le test d'appartenance parcourt une liste, mais utilise le hachage pour un `set` ou un `dict`. `append` est en O(1) amorti. `pop(0)` décale tous les éléments suivants : pour une file, utilisez `collections.deque`."
+    },
+    {
+      "id": "algo-q11",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["diviser pour régner", "complexité"],
+      "validated": false,
+      "prompt": "Combien de multiplications environ l'**exponentiation rapide** fait-elle pour calculer `x^n` ?",
+      "choices": [
+        { "id": "a", "text": "Environ `n`" },
+        { "id": "b", "text": "Environ `log₂(n)` (au plus `2 log₂(n)`)", "correct": true },
+        { "id": "c", "text": "Environ `n / 2`" },
+        { "id": "d", "text": "Environ `√n`" }
+      ],
+      "explanation": "On calcule `x^(n//2)` une seule fois puis on l'élève au carré (et on multiplie par `x` si `n` est impair). L'exposant est divisé par deux à chaque appel : environ `log₂(n)` appels, chacun avec une ou deux multiplications."
+    }
+  ]
+}

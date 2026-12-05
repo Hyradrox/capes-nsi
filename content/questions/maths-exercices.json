@@ -1,0 +1,78 @@
+{
+  "topicId": "maths",
+  "questions": [
+    {
+      "id": "maths-ex01",
+      "kind": "code",
+      "title": "Simuler et concevoir un automate",
+      "difficulty": 2,
+      "tags": [
+        "automates"
+      ],
+      "validated": false,
+      "prompt": "Un automate déterministe est un dictionnaire :\n\n```python\n{\"initial\": \"P\", \"acceptants\": {\"P\"}, \"transitions\": {(\"P\", \"0\"): \"P\", (\"P\", \"1\"): \"I\", (\"I\", \"0\"): \"I\", (\"I\", \"1\"): \"P\"}}\n```\n\n1. Écrivez `reconnait(automate, mot)` : `True` si le mot est accepté. Si une transition manque, le mot est rejeté.\n2. Écrivez `automate_finit_par_ab()` qui renvoie un automate sur l'alphabet `{a, b}` reconnaissant exactement les mots qui **se terminent par `ab`**.",
+      "starter": "def reconnait(automate, mot):\n    \"\"\"True si l'automate (déterministe) accepte le mot.\"\"\"\n    return False\n\n\ndef automate_finit_par_ab():\n    \"\"\"Automate sur {a, b} des mots qui se terminent par ab.\"\"\"\n    return {\"initial\": 0, \"acceptants\": set(), \"transitions\": {}}\n",
+      "solution": "def reconnait(automate, mot):\n    \"\"\"True si l'automate (déterministe) accepte le mot.\"\"\"\n    etat = automate[\"initial\"]\n    for symbole in mot:\n        cle = (etat, symbole)\n        if cle not in automate[\"transitions\"]:\n            return False\n        etat = automate[\"transitions\"][cle]\n    return etat in automate[\"acceptants\"]\n\n\ndef automate_finit_par_ab():\n    \"\"\"Automate sur {a, b} des mots qui se terminent par ab.\"\"\"\n    # 0 : rien d'utile ; 1 : le mot finit par a ; 2 : le mot finit par ab\n    return {\n        \"initial\": 0,\n        \"acceptants\": {2},\n        \"transitions\": {\n            (0, \"a\"): 1, (0, \"b\"): 0,\n            (1, \"a\"): 1, (1, \"b\"): 2,\n            (2, \"a\"): 1, (2, \"b\"): 0,\n        },\n    }\n",
+      "explanation": "Chaque état mémorise ce qu'il faut savoir de la fin du mot lu : « rien d'utile », « finit par a », « finit par ab ». Après un `b` dans l'état 2, on retombe à 0 (le mot finit par `bb`) ; après un `a`, on va en 1 quel que soit l'état.",
+      "tests": [
+        {
+          "name": "parité des 1",
+          "code": "A = {\"initial\": \"P\", \"acceptants\": {\"P\"}, \"transitions\": {(\"P\", \"0\"): \"P\", (\"P\", \"1\"): \"I\", (\"I\", \"0\"): \"I\", (\"I\", \"1\"): \"P\"}}\nfor mot, attendu in [(\"\", True), (\"11\", True), (\"101\", True), (\"1\", False), (\"10110\", False), (\"0110\", True)]:\n    assert reconnait(A, mot) == attendu, f\"mot {mot!r}\"\n"
+        },
+        {
+          "name": "transition absente",
+          "code": "B = {\"initial\": 0, \"acceptants\": {1}, \"transitions\": {(0, \"a\"): 1, (1, \"a\"): 1}}\nassert reconnait(B, \"aa\")\nassert not reconnait(B, \"ab\")\n"
+        },
+        {
+          "name": "multiples de 3",
+          "code": "M3 = {\"initial\": 0, \"acceptants\": {0}, \"transitions\": {(r, b): (2 * r + int(b)) % 3 for r in range(3) for b in \"01\"}}\nfor n in range(60):\n    assert reconnait(M3, format(n, \"b\")) == (n % 3 == 0), n\n"
+        },
+        {
+          "name": "automate « finit par ab »",
+          "code": "from itertools import product\nA = automate_finit_par_ab()\nfor k in range(7):\n    for lettres in product(\"ab\", repeat=k):\n        mot = \"\".join(lettres)\n        assert reconnait(A, mot) == mot.endswith(\"ab\"), f\"mot {mot!r}\"\n"
+        }
+      ]
+    },
+    {
+      "id": "maths-ex02",
+      "kind": "code",
+      "title": "Tables de vérité et règles incompatibles",
+      "difficulty": 2,
+      "tags": [
+        "logique",
+        "table de vérité"
+      ],
+      "validated": false,
+      "prompt": "Une formule à `n` variables est représentée par une fonction Python à `n` paramètres booléens, par exemple `lambda p, q: (not p) or q` pour `p → q`.\n\nÉcrivez :\n\n- `table_verite(f, n)` : la liste des couples `(valuation, résultat)`, les valuations étant dans l'ordre de `itertools.product([False, True], repeat=n)` ;\n- `est_tautologie(f, n)` ;\n- `sont_incompatibles(f, g, n)` : `True` si aucune valuation ne rend `f` et `g` vraies en même temps.\n\nAppel d'une fonction avec un tuple de valeurs : `f(*valuation)`.",
+      "starter": "from itertools import product\n\n\ndef table_verite(f, n):\n    return []\n\n\ndef est_tautologie(f, n):\n    return False\n\n\ndef sont_incompatibles(f, g, n):\n    return False\n",
+      "solution": "from itertools import product\n\n\ndef table_verite(f, n):\n    return [(v, f(*v)) for v in product([False, True], repeat=n)]\n\n\ndef est_tautologie(f, n):\n    return all(r for _, r in table_verite(f, n))\n\n\ndef sont_incompatibles(f, g, n):\n    return not any(f(*v) and g(*v) for v in product([False, True], repeat=n))\n",
+      "explanation": "La table a `2ⁿ` lignes : ces fonctions sont exponentielles en `n`, ce qui est acceptable pour quelques variables. Deux règles sont incompatibles si leur conjonction est une contradiction.",
+      "tests": [
+        {
+          "name": "table du ET",
+          "code": "assert table_verite(lambda p, q: p and q, 2) == [((False, False), False), ((False, True), False), ((True, False), False), ((True, True), True)]\n"
+        },
+        {
+          "name": "nombre de lignes",
+          "code": "assert len(table_verite(lambda a, b, c: a, 3)) == 8\n"
+        },
+        {
+          "name": "tautologies",
+          "code": "assert est_tautologie(lambda p: p or not p, 1)\nassert not est_tautologie(lambda p, q: (not p) or q, 2)\n"
+        },
+        {
+          "name": "De Morgan",
+          "code": "assert est_tautologie(lambda p, q: (not (p and q)) == ((not p) or (not q)), 2)\n"
+        },
+        {
+          "name": "incompatibilité",
+          "code": "assert sont_incompatibles(lambda p, q: p and q, lambda p, q: not p, 2)\nassert not sont_incompatibles(lambda p, q: p or q, lambda p, q: not p, 2)\n"
+        },
+        {
+          "name": "système d'arrosage",
+          "code": "r2 = lambda s, p, a: (not p) or (not a)\nr3 = lambda s, p, a: s and p and a\nassert sont_incompatibles(r2, r3, 3)\n"
+        }
+      ]
+    }
+  ]
+}

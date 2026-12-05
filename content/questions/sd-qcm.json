@@ -1,0 +1,170 @@
+{
+  "topicId": "sd",
+  "questions": [
+    {
+      "id": "sd-q01",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["pile"],
+      "validated": false,
+      "prompt": "On part d'une pile vide. On empile 1, 2, 3, on dépile une fois, on empile 4, puis on dépile une deuxième fois. Quelle valeur renvoie ce **deuxième** dépilement ?",
+      "choices": [
+        { "id": "a", "text": "1" },
+        { "id": "b", "text": "2" },
+        { "id": "c", "text": "3" },
+        { "id": "d", "text": "4", "correct": true }
+      ],
+      "explanation": "Pile = dernier entré, premier sorti. Après 1, 2, 3, le premier dépilement renvoie 3. On empile 4 sur 1, 2 : le sommet est 4, c'est lui qui sort."
+    },
+    {
+      "id": "sd-q02",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["file"],
+      "validated": false,
+      "prompt": "On part d'une file vide. On enfile 1, 2, 3, on défile une fois, on enfile 4, puis on défile une deuxième fois. Quelle valeur renvoie ce **deuxième** défilement ?",
+      "choices": [
+        { "id": "a", "text": "1" },
+        { "id": "b", "text": "2", "correct": true },
+        { "id": "c", "text": "3" },
+        { "id": "d", "text": "4" }
+      ],
+      "explanation": "File = premier entré, premier sorti. Le premier défilement renvoie 1, le second renvoie 2 ; 4 est en fin de file."
+    },
+    {
+      "id": "sd-q03",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["tas", "file à priorité"],
+      "validated": false,
+      "prompt": "Un tas binaire est rangé dans un tableau indicé à partir de 0. Où sont les enfants de la case `i` ?",
+      "choices": [
+        { "id": "a", "text": "Cases `2i` et `2i + 1`" },
+        { "id": "b", "text": "Cases `2i + 1` et `2i + 2`", "correct": true },
+        { "id": "c", "text": "Cases `i + 1` et `i + 2`" },
+        { "id": "d", "text": "Cases `i // 2` et `i // 2 + 1`" }
+      ],
+      "explanation": "Avec une racine en case 0, les enfants de `i` sont en `2i + 1` et `2i + 2`, et le parent de `i` est en `(i − 1) // 2`. La formule `2i`, `2i + 1` correspond à une numérotation qui commence à 1."
+    },
+    {
+      "id": "sd-q04",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["arbres", "hauteur"],
+      "validated": false,
+      "prompt": "Un arbre binaire a 15 nœuds. Quelle est sa hauteur **minimale**, en comptant les arêtes (un arbre réduit à sa racine a une hauteur 0) ?",
+      "choices": [
+        { "id": "a", "text": "3", "correct": true },
+        { "id": "b", "text": "4" },
+        { "id": "c", "text": "7" },
+        { "id": "d", "text": "14" }
+      ],
+      "explanation": "Un arbre de hauteur `h` a au plus `2^(h+1) − 1` nœuds. Avec `h = 3`, on atteint exactement 15 (arbre parfait sur 4 niveaux). Avec l'autre convention (on compte les nœuds), la réponse serait 4 : lisez toujours la convention de l'énoncé."
+    },
+    {
+      "id": "sd-q05",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["ABR", "parcours"],
+      "validated": false,
+      "prompt": "Quel parcours d'un **arbre binaire de recherche** donne ses valeurs dans l'ordre croissant ?",
+      "choices": [
+        { "id": "a", "text": "Préfixe" },
+        { "id": "b", "text": "Infixe", "correct": true },
+        { "id": "c", "text": "Suffixe" },
+        { "id": "d", "text": "En largeur" }
+      ],
+      "explanation": "Infixe : sous-arbre gauche (valeurs plus petites), puis le nœud, puis sous-arbre droit (valeurs plus grandes). Par récurrence, la liste obtenue est triée."
+    },
+    {
+      "id": "sd-q06",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["ABR", "complexité"],
+      "validated": false,
+      "prompt": "Quelle est la complexité **dans le pire cas** de la recherche d'une valeur dans un arbre binaire de recherche **quelconque** (non équilibré) de `n` nœuds ?",
+      "choices": [
+        { "id": "a", "text": "O(1)" },
+        { "id": "b", "text": "O(log n)" },
+        { "id": "c", "text": "O(n)", "correct": true },
+        { "id": "d", "text": "O(n log n)" }
+      ],
+      "explanation": "La recherche coûte O(h), où h est la hauteur. Si on a inséré des valeurs déjà triées, l'arbre est dégénéré en « peigne » et h = n − 1. O(log n) n'est garanti que pour un arbre équilibré."
+    },
+    {
+      "id": "sd-q07",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["graphes", "représentation"],
+      "validated": false,
+      "prompt": "Graphe à `n` sommets et `m` arêtes. Quelles affirmations sont vraies ?",
+      "choices": [
+        { "id": "a", "text": "Une matrice d'adjacence occupe une mémoire O(n²).", "correct": true },
+        { "id": "b", "text": "Avec une matrice d'adjacence, tester si u et v sont voisins coûte O(1).", "correct": true },
+        { "id": "c", "text": "Les listes d'adjacence conviennent bien aux graphes peu denses, comme un réseau routier.", "correct": true },
+        { "id": "d", "text": "Avec une matrice d'adjacence, un parcours en largeur coûte O(n + m)." }
+      ],
+      "explanation": "Avec une matrice, trouver les voisins d'un sommet demande de lire toute sa ligne (n cases) : le parcours coûte O(n²). Avec des listes d'adjacence, il coûte O(n + m)."
+    },
+    {
+      "id": "sd-q08",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["graphes", "parcours"],
+      "validated": false,
+      "prompt": "Quelle structure utilise un **parcours en largeur** pour mémoriser les sommets à visiter ?",
+      "choices": [
+        { "id": "a", "text": "Une pile" },
+        { "id": "b", "text": "Une file", "correct": true },
+        { "id": "c", "text": "Un tas" },
+        { "id": "d", "text": "Un arbre binaire de recherche" }
+      ],
+      "explanation": "La file traite les sommets dans l'ordre de découverte : d'abord tous ceux à distance 1, puis 2, etc. Remplacer la file par une pile donne un parcours en profondeur."
+    },
+    {
+      "id": "sd-q09",
+      "kind": "single",
+      "difficulty": 2,
+      "tags": ["graphes", "Dijkstra"],
+      "validated": false,
+      "prompt": "Quelle condition doit vérifier un graphe pondéré pour que l'algorithme de **Dijkstra** donne à coup sûr les plus courts chemins ?",
+      "choices": [
+        { "id": "a", "text": "Le graphe doit être non orienté." },
+        { "id": "b", "text": "Les poids doivent être positifs ou nuls.", "correct": true },
+        { "id": "c", "text": "Le graphe doit être sans cycle." },
+        { "id": "d", "text": "Tous les poids doivent être égaux." }
+      ],
+      "explanation": "Dijkstra fixe définitivement la distance d'un sommet quand il sort de la file à priorité. Avec un poids négatif, un chemin découvert plus tard pourrait être plus court : le résultat peut être faux. (Si tous les poids sont égaux, un parcours en largeur suffit.)"
+    },
+    {
+      "id": "sd-q10",
+      "kind": "single",
+      "difficulty": 1,
+      "tags": ["dictionnaires", "python"],
+      "validated": false,
+      "prompt": "Qu'affiche ce code ?\n\n```python\nd = {\"a\": 1, \"b\": 2}\nfor x in d:\n    print(x)\n```",
+      "choices": [
+        { "id": "a", "text": "`a` puis `b`", "correct": true },
+        { "id": "b", "text": "`1` puis `2`" },
+        { "id": "c", "text": "`('a', 1)` puis `('b', 2)`" },
+        { "id": "d", "text": "Une erreur" }
+      ],
+      "explanation": "Parcourir un dictionnaire parcourt ses **clés**. Pour les valeurs : `d.values()` ; pour les couples : `d.items()`. Le jury 2026 a relevé des confusions entre clés et valeurs."
+    },
+    {
+      "id": "sd-q11",
+      "kind": "multiple",
+      "difficulty": 2,
+      "tags": ["dictionnaires", "hachage"],
+      "validated": false,
+      "prompt": "Lesquelles de ces valeurs peuvent servir de **clé** dans un dictionnaire Python ?",
+      "choices": [
+        { "id": "a", "text": "`(1, 2)`", "correct": true },
+        { "id": "b", "text": "`\"abc\"`", "correct": true },
+        { "id": "c", "text": "`[1, 2]`" },
+        { "id": "d", "text": "`3.5`", "correct": true }
+      ],
+      "explanation": "Une clé doit être **hachable**, c'est-à-dire en pratique immuable : nombres, chaînes, tuples de valeurs immuables. Une liste est mutable : `{[1, 2]: 0}` lève `TypeError: unhashable type: 'list'`."
+    }
+  ]
+}
