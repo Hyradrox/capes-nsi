@@ -196,8 +196,17 @@ kbd {
   margin: 1em 0 0.3em;
 }
 .loading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   color: var(--muted);
   padding: 2rem 0;
+}
+.boot {
+  font-family: var(--font);
+  color: var(--muted);
+  text-align: center;
+  padding: 30vh 1rem 0;
 }
 .stack > * + * {
   margin-top: 0.85rem;
@@ -1149,7 +1158,6 @@ textarea {
   margin: 0.9rem 0 0;
 }
 .editor-body {
-  display: flex;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--code-bg);
@@ -1159,39 +1167,9 @@ textarea {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-soft);
 }
-.editor-gutter,
-.editor-input {
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  padding: 0.75rem 0.6rem;
-  margin: 0;
-}
-.editor-gutter {
-  flex: 0 0 auto;
-  min-width: 2.6rem;
-  text-align: right;
-  color: var(--muted);
-  background: var(--surface-2);
-  border-right: 1px solid var(--border);
-  overflow: hidden;
-  user-select: none;
-  white-space: pre;
-}
-.editor-input {
-  flex: 1 1 auto;
+.editor-body .cm-editor {
   min-height: 16rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--code-text);
-  white-space: pre;
-  overflow: auto;
-  resize: vertical;
-  tab-size: 4;
-}
-.editor-input:focus {
-  outline: none;
+  max-height: 70vh;
 }
 .editor-help {
   font-size: 0.78rem;

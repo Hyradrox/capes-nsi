@@ -1,15 +1,15 @@
-# Dossier publié (généré par tools/prepare.py --dist _site)
-_site/
-
-# Python
-__pycache__/
-*.pyc
+node_modules/
+dist/
+dev-dist/
+playwright-report/
+test-results/
+blob-report/
+*.tsbuildinfo
 
 # Éditeurs et systèmes
-.vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Sauvegardes personnelles exportées depuis l'application (données de progression)
+# Sauvegardes personnelles exportées depuis l'application
 capes-nsi-sauvegarde-*.json
