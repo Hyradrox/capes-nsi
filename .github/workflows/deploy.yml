@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -18,23 +18,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
-      - name: Contenu valide, corrections exécutées, fichiers générés à jour
-        run: python tools/prepare.py --check
-      - name: Tests dans Chrome sans fenêtre (avec Python réel)
-        run: python tools/run_tests.py --python --browser "$(command -v google-chrome)"
-      - name: Préparer le site
-        run: python tools/prepare.py --dist _site --skip-exec
+          node-version: lts/*
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Vérification des types (TypeScript strict)
+        run: npm run typecheck
+      - name: Tests unitaires et exécution de chaque correction (Python, SQL)
+        run: npm test
+      - name: Construction
+        run: npm run build
+      - name: Installer Chromium pour les tests de bout en bout
+        run: npx playwright install --with-deps chromium
+      - name: Tests de bout en bout (téléphone et ordinateur, accessibilité, hors ligne)
+        run: npm run test:e2e
+      - name: Rapport Playwright en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-playwright
+          path: playwright-report
+          retention-days: 7
       - name: Publier l'artefact Pages
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deployer:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: verifier
     runs-on: ubuntu-latest
     permissions:
